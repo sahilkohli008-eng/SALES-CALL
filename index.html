@@ -461,6 +461,108 @@
     .error { color: #dc2626; }
     html:not([data-theme="light"]) .success { color: #4ade80; }
     html:not([data-theme="light"]) .error { color: #f87171; }
+
+    /* In-App Searchable Contact Picker Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 100;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 75vh;
+      background: var(--dropdown-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--heading);
+    }
+
+    .modal-close {
+      background: var(--btn-surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal-search-wrap {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-list {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      min-height: 140px;
+    }
+
+    .contact-row {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .contact-row:active,
+    .contact-row:hover {
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .contact-row-name {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .contact-row-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .modal-empty {
+      padding: 24px 16px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
   </style>
 </head>
 <body>
@@ -545,7 +647,7 @@
             <label for="contactPhone">Contact No.</label>
             <div class="phone-row">
               <input type="tel" id="contactPhone" inputmode="tel" autocomplete="tel" />
-              <button type="button" class="contact-btn" id="pickContactBtn" title="AutoFill Contact No. only">
+              <button type="button" class="contact-btn" id="pickContactBtn" title="Search and pick Contact No.">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                   <circle cx="12" cy="7" r="4"></circle>
@@ -789,9 +891,24 @@
     </form>
   </div>
 
+  <!-- Searchable Contact Picker Modal (iOS Safari Friendly) -->
+  <div class="modal-backdrop" id="contactModal" aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+      <div class="modal-header">
+        <div class="modal-title" id="contactModalTitle">Pick Contact Number</div>
+        <button type="button" class="modal-close" id="closeContactModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-search-wrap">
+        <input type="search" id="contactSearchInput" placeholder="Search name, company, or number..." autocomplete="off" />
+      </div>
+      <div class="modal-list" id="contactModalList"></div>
+    </div>
+  </div>
+
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzm9TdVDMIPiEt2jTjWZA94UOwUMMp34pf_SJ-NCN5ZMjatHOqQggmK15BJypp94XEa/exec";
     let companyList = [];
+    let googleContactsList = [];
 
     // Theme Toggle (Dark / Light mode) with persistence
     const htmlEl = document.documentElement;
@@ -1203,8 +1320,118 @@
     });
     phoneInput.addEventListener("change", restoreIfOverwrittenByAutoFill);
 
+    // Searchable Contact Picker Modal (ONLY fills Contact No.)
+    const contactModal = document.getElementById("contactModal");
+    const contactSearchInput = document.getElementById("contactSearchInput");
+    const contactModalList = document.getElementById("contactModalList");
+    const closeContactModalBtn = document.getElementById("closeContactModal");
+
+    function getAllSearchableContacts() {
+      const seen = new Set();
+      const combined = [];
+
+      // 1. Add Google Contacts (if returned by Apps Script People API)
+      googleContactsList.forEach((c) => {
+        const phone = (c.phone || "").trim();
+        if (!phone) return;
+        const key = phone.replace(/\D/g, "");
+        if (!seen.has(key)) {
+          seen.add(key);
+          combined.push({
+            name: (c.name || "Unknown").trim(),
+            subtitle: phone,
+            phone: phone
+          });
+        }
+      });
+
+      // 2. Add saved contacts from Google Sheet Visits history
+      companyList.forEach((item) => {
+        const phone = (item.contactPhone || "").trim();
+        if (!phone) return;
+        const key = phone.replace(/\D/g, "");
+        if (!seen.has(key)) {
+          seen.add(key);
+          const nameLabel = [item.personMet, item.companyName].filter(Boolean).join(" • ") || "Saved Contact";
+          combined.push({
+            name: nameLabel,
+            subtitle: phone,
+            phone: phone
+          });
+        }
+      });
+
+      return combined;
+    }
+
+    function renderContactModalList(query) {
+      const q = (query || "").trim().toLowerCase();
+      const all = getAllSearchableContacts();
+      const matches = q
+        ? all.filter((c) => c.name.toLowerCase().includes(q) || c.phone.toLowerCase().includes(q))
+        : all;
+
+      contactModalList.innerHTML = "";
+
+      if (matches.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "modal-empty";
+        empty.textContent = all.length === 0
+          ? "No saved contacts loaded yet. Add entries or connect Google Contacts in Apps Script."
+          : "No matching contact found.";
+        contactModalList.appendChild(empty);
+        return;
+      }
+
+      matches.slice(0, 50).forEach((c) => {
+        const row = document.createElement("div");
+        row.className = "contact-row";
+
+        const nameEl = document.createElement("div");
+        nameEl.className = "contact-row-name";
+        nameEl.textContent = c.name;
+        row.appendChild(nameEl);
+
+        const subEl = document.createElement("div");
+        subEl.className = "contact-row-sub";
+        subEl.textContent = c.subtitle;
+        row.appendChild(subEl);
+
+        row.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          // ONLY fill Contact No. — never touch company, person, designation, or email
+          phoneInput.value = c.phone;
+          closeContactModal();
+        });
+
+        contactModalList.appendChild(row);
+      });
+    }
+
+    function openContactModal() {
+      contactSearchInput.value = "";
+      renderContactModalList("");
+      contactModal.classList.add("open");
+      contactModal.setAttribute("aria-hidden", "false");
+      setTimeout(() => contactSearchInput.focus(), 80);
+    }
+
+    function closeContactModal() {
+      contactModal.classList.remove("open");
+      contactModal.setAttribute("aria-hidden", "true");
+    }
+
+    closeContactModalBtn.addEventListener("click", closeContactModal);
+    contactModal.addEventListener("click", (e) => {
+      if (e.target === contactModal) closeContactModal();
+    });
+    contactSearchInput.addEventListener("input", () => {
+      renderContactModalList(contactSearchInput.value);
+    });
+
     document.getElementById("pickContactBtn").addEventListener("click", async () => {
       captureSnapshot();
+      // Native Contact Picker on Android Chrome
       if ("contacts" in navigator && "ContactsManager" in window) {
         try {
           const picked = await navigator.contacts.select(["tel"], { multiple: false });
@@ -1213,10 +1440,11 @@
           }
           return;
         } catch (err) {
-          // User canceled or unsupported
+          // Fallback to in-app searchable modal
         }
       }
-      phoneInput.focus();
+      // iOS Safari: open searchable in-app contact picker modal
+      openContactModal();
     });
 
     async function loadCompanies() {
@@ -1224,8 +1452,9 @@
       try {
         const res = await fetch(SCRIPT_URL);
         const data = await res.json();
-        if (data.result === "success" && Array.isArray(data.companies)) {
-          companyList = data.companies;
+        if (data.result === "success") {
+          if (Array.isArray(data.companies)) companyList = data.companies;
+          if (Array.isArray(data.contacts)) googleContactsList = data.contacts;
         }
       } catch (err) {
         // Silent fail so the form remains usable offline

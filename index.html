@@ -180,6 +180,16 @@
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
+    /* Keep dark theme styling on iOS AutoFill instead of bright yellow */
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus {
+      -webkit-box-shadow: 0 0 0 1000px #0f172a inset !important;
+      -webkit-text-fill-color: #f8fafc !important;
+      caret-color: #f8fafc;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+
     /* Refined custom Date Picker wrapper for iOS */
     .date-wrapper {
       position: relative;
@@ -365,7 +375,7 @@
       <h1>Sales Entry</h1>
     </div>
 
-    <form id="visitForm">
+    <form id="visitForm" autocomplete="off">
       <!-- Section 1: Visit Details -->
       <div class="section">
         <div class="section-title">Visit Information</div>
@@ -399,7 +409,7 @@
         <div class="grid">
           <div class="field">
             <label for="customerName">Name of the Company<span class="req">*</span></label>
-            <input type="text" id="customerName" autocomplete="off" required />
+            <input type="text" id="customerName" name="company_entry" autocomplete="off" data-lpignore="true" required />
             <div class="suggestions-box" id="companySuggestions"></div>
             <div class="autofill-hint" id="autofillHint">Auto-filled from previous visit</div>
           </div>
@@ -407,18 +417,18 @@
         <div class="grid grid-2" style="margin-top: 12px;">
           <div class="field">
             <label for="personMet">Name of Person Met<span class="req">*</span></label>
-            <input type="text" id="personMet" autocomplete="name" required />
+            <input type="text" id="personMet" name="person_met_entry" autocomplete="off" data-lpignore="true" required />
           </div>
           <div class="field">
             <label for="designation">Designation</label>
-            <input type="text" id="designation" />
+            <input type="text" id="designation" name="designation_entry" autocomplete="off" data-lpignore="true" />
           </div>
         </div>
         <div class="grid grid-2" style="margin-top: 12px;">
           <div class="field">
             <div class="label-row">
               <label for="contactPhone">Contact No.</label>
-              <button type="button" class="contact-btn" id="pickContactBtn" title="AutoFill from Contacts">
+              <button type="button" class="contact-btn" id="pickContactBtn" title="AutoFill Contact No. only">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                   <circle cx="12" cy="7" r="4"></circle>
@@ -430,7 +440,7 @@
           </div>
           <div class="field">
             <label for="contactEmail">E-Mail Address</label>
-            <input type="email" id="contactEmail" inputmode="email" autocomplete="email" />
+            <input type="email" id="contactEmail" name="email_entry" inputmode="email" autocomplete="off" data-lpignore="true" />
           </div>
         </div>
       </div>
@@ -445,7 +455,7 @@
           </div>
           <div class="field">
             <label for="sector">Sector</label>
-            <input type="text" id="sector" />
+            <input type="text" id="sector" autocomplete="off" />
           </div>
         </div>
         <div class="grid grid-2" style="margin-top: 12px;">
@@ -475,7 +485,7 @@
         <div class="grid" style="margin-top: 12px;">
           <div class="field">
             <label for="cargoDescription">Cargo Description</label>
-            <input type="text" id="cargoDescription" />
+            <input type="text" id="cargoDescription" autocomplete="off" />
           </div>
           <div class="field">
             <label for="tradeLanes">Trade Lanes (descending volume order)</label>
@@ -494,17 +504,17 @@
         <div class="grid grid-2">
           <div class="field">
             <label for="currentCarriers">Current Carriers</label>
-            <input type="text" id="currentCarriers" />
+            <input type="text" id="currentCarriers" autocomplete="off" />
           </div>
           <div class="field">
             <label for="currentService">Current Service Loading On</label>
-            <input type="text" id="currentService" />
+            <input type="text" id="currentService" autocomplete="off" />
           </div>
         </div>
         <div class="grid grid-2" style="margin-top: 12px;">
           <div class="field">
             <label for="freightRate">Indicative Freight Rate</label>
-            <input type="text" id="freightRate" />
+            <input type="text" id="freightRate" autocomplete="off" />
           </div>
           <div class="field">
             <label for="nextFollowup">Next Follow-up Visit Date</label>
@@ -572,26 +582,52 @@
       return { phone: raw.trim(), email: "" };
     }
 
-    // Contacts button: opens browser Contact Picker if supported, otherwise focuses phone field for iOS AutoFill Contact
+    // Protect other fields from being overwritten by iOS Safari Contact AutoFill
+    const protectedIds = ["customerName", "personMet", "designation", "contactEmail"];
+    let phoneFocusSnapshot = null;
+
+    function captureSnapshot() {
+      phoneFocusSnapshot = {};
+      protectedIds.forEach((id) => {
+        phoneFocusSnapshot[id] = document.getElementById(id).value;
+      });
+    }
+
+    function restoreIfOverwrittenByAutoFill() {
+      if (!phoneFocusSnapshot) return;
+      protectedIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (document.activeElement !== el && el.value !== phoneFocusSnapshot[id]) {
+          el.value = phoneFocusSnapshot[id];
+        }
+      });
+    }
+
+    const phoneInput = document.getElementById("contactPhone");
+    phoneInput.addEventListener("focus", captureSnapshot);
+    phoneInput.addEventListener("input", () => {
+      // iOS Safari may apply AutoFill to adjacent fields just after the phone input fires
+      setTimeout(restoreIfOverwrittenByAutoFill, 0);
+      setTimeout(restoreIfOverwrittenByAutoFill, 120);
+    });
+    phoneInput.addEventListener("change", restoreIfOverwrittenByAutoFill);
+
+    // Contacts button: ONLY fills Contact No. (never touches company, person, designation, or email)
     document.getElementById("pickContactBtn").addEventListener("click", async () => {
+      captureSnapshot();
       if ("contacts" in navigator && "ContactsManager" in window) {
         try {
-          const picked = await navigator.contacts.select(["name", "tel", "email"], { multiple: false });
-          if (picked && picked.length > 0) {
-            const c = picked[0];
-            if (c.name && c.name[0] && !document.getElementById("personMet").value.trim()) {
-              document.getElementById("personMet").value = c.name[0];
-            }
-            if (c.tel && c.tel[0]) document.getElementById("contactPhone").value = c.tel[0];
-            if (c.email && c.email[0]) document.getElementById("contactEmail").value = c.email[0];
-            return;
+          const picked = await navigator.contacts.select(["tel"], { multiple: false });
+          if (picked && picked.length > 0 && picked[0].tel && picked[0].tel[0]) {
+            phoneInput.value = picked[0].tel[0];
           }
+          return;
         } catch (err) {
           // User canceled or unsupported
         }
       }
       // iOS Safari fallback: focus the telephone field to surface "AutoFill Contact" above the keyboard
-      document.getElementById("contactPhone").focus();
+      phoneInput.focus();
     });
 
     // Load previous companies from Google Sheet

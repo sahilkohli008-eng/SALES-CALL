@@ -115,6 +115,45 @@
       margin-bottom: 5px;
     }
 
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    .label-row label {
+      margin-bottom: 0;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      height: auto;
+      width: auto;
+      margin: 0;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 8px;
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .contact-btn:hover,
+    .contact-btn:active {
+      background: rgba(56, 189, 248, 0.25);
+    }
+
+    .contact-btn svg {
+      width: 13px;
+      height: 13px;
+    }
+
     .req {
       color: #f87171;
       margin-left: 2px;
@@ -280,7 +319,7 @@
       display: block;
     }
 
-    button {
+    button[type="submit"] {
       width: 100%;
       height: 50px;
       margin-top: 6px;
@@ -294,15 +333,15 @@
       transition: background 0.2s ease, transform 0.1s ease;
     }
 
-    button:hover {
+    button[type="submit"]:hover {
       background: var(--accent-hover);
     }
 
-    button:active {
+    button[type="submit"]:active {
       transform: scale(0.99);
     }
 
-    button:disabled {
+    button[type="submit"]:disabled {
       opacity: 0.6;
       cursor: not-allowed;
     }
@@ -368,17 +407,30 @@
         <div class="grid grid-2" style="margin-top: 12px;">
           <div class="field">
             <label for="personMet">Name of Person Met<span class="req">*</span></label>
-            <input type="text" id="personMet" required />
+            <input type="text" id="personMet" autocomplete="name" required />
           </div>
           <div class="field">
             <label for="designation">Designation</label>
             <input type="text" id="designation" />
           </div>
         </div>
-        <div class="grid" style="margin-top: 12px;">
+        <div class="grid grid-2" style="margin-top: 12px;">
           <div class="field">
-            <label for="contactInfo">Contact No. & E-Mail Address</label>
-            <input type="text" id="contactInfo" />
+            <div class="label-row">
+              <label for="contactPhone">Contact No.</label>
+              <button type="button" class="contact-btn" id="pickContactBtn" title="AutoFill from Contacts">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                Contacts
+              </button>
+            </div>
+            <input type="tel" id="contactPhone" inputmode="tel" autocomplete="tel" />
+          </div>
+          <div class="field">
+            <label for="contactEmail">E-Mail Address</label>
+            <input type="email" id="contactEmail" inputmode="email" autocomplete="email" />
           </div>
         </div>
       </div>
@@ -507,6 +559,41 @@
     dateInput.addEventListener("change", () => syncDateDisplay("dateOfVisit", "dateOfVisitDisplay", "Select date"));
     document.getElementById("nextFollowup").addEventListener("change", () => syncDateDisplay("nextFollowup", "nextFollowupDisplay", "Select date"));
 
+    // Split saved "phone | email" back into separate fields
+    function splitContactInfo(raw) {
+      if (!raw) return { phone: "", email: "" };
+      if (raw.includes("|")) {
+        const [p, e] = raw.split("|");
+        return { phone: (p || "").trim(), email: (e || "").trim() };
+      }
+      if (raw.includes("@")) {
+        return { phone: "", email: raw.trim() };
+      }
+      return { phone: raw.trim(), email: "" };
+    }
+
+    // Contacts button: opens browser Contact Picker if supported, otherwise focuses phone field for iOS AutoFill Contact
+    document.getElementById("pickContactBtn").addEventListener("click", async () => {
+      if ("contacts" in navigator && "ContactsManager" in window) {
+        try {
+          const picked = await navigator.contacts.select(["name", "tel", "email"], { multiple: false });
+          if (picked && picked.length > 0) {
+            const c = picked[0];
+            if (c.name && c.name[0] && !document.getElementById("personMet").value.trim()) {
+              document.getElementById("personMet").value = c.name[0];
+            }
+            if (c.tel && c.tel[0]) document.getElementById("contactPhone").value = c.tel[0];
+            if (c.email && c.email[0]) document.getElementById("contactEmail").value = c.email[0];
+            return;
+          }
+        } catch (err) {
+          // User canceled or unsupported
+        }
+      }
+      // iOS Safari fallback: focus the telephone field to surface "AutoFill Contact" above the keyboard
+      document.getElementById("contactPhone").focus();
+    });
+
     // Load previous companies from Google Sheet
     async function loadCompanies() {
       if (!SCRIPT_URL || SCRIPT_URL.includes("YOUR_APPS_SCRIPT")) return;
@@ -568,7 +655,9 @@
           companyInput.value = item.companyName;
           document.getElementById("personMet").value = item.personMet || "";
           document.getElementById("designation").value = item.designation || "";
-          document.getElementById("contactInfo").value = item.contactInfo || "";
+          const { phone, email } = splitContactInfo(item.contactInfo || "");
+          document.getElementById("contactPhone").value = phone;
+          document.getElementById("contactEmail").value = email;
           autofillHint.classList.add("show");
           suggestionsBox.classList.remove("open");
         });
@@ -611,7 +700,9 @@
       const companyName = companyInput.value.trim();
       const personMet = document.getElementById("personMet").value.trim();
       const designation = document.getElementById("designation").value.trim();
-      const contactInfo = document.getElementById("contactInfo").value.trim();
+      const phoneVal = document.getElementById("contactPhone").value.trim();
+      const emailVal = document.getElementById("contactEmail").value.trim();
+      const contactInfo = [phoneVal, emailVal].filter(Boolean).join(" | ");
 
       const payload = {
         dateOfVisit: document.getElementById("dateOfVisit").value,

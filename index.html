@@ -103,30 +103,100 @@
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 14px;
+      position: relative;
     }
 
-    h1 {
-      margin: 0;
-      font-size: 1.4rem;
+    /* Title Dropdown Switcher (Sales Entry / Report) */
+    .title-menu-wrap {
+      position: relative;
+    }
+
+    .title-dropdown-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: none;
+      padding: 4px 6px 4px 0;
+      color: var(--heading);
+      font-size: 1.38rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: var(--heading);
+      cursor: pointer;
+    }
+
+    .title-dropdown-btn svg {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
+      transition: transform 0.2s ease;
+    }
+
+    .title-dropdown-btn.open svg {
+      transform: rotate(180deg);
+    }
+
+    .title-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 165px;
+      background: var(--dropdown-bg);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 13px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+      z-index: 80;
+      overflow: hidden;
+    }
+
+    .title-menu.open {
+      display: block;
+    }
+
+    .title-menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 11px 14px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .title-menu-item:last-child {
+      border-bottom: none;
+    }
+
+    .title-menu-item:active,
+    .title-menu-item:hover {
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .title-menu-item.active {
+      color: var(--accent);
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .icon-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       padding: 0;
-      border-radius: 11px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--btn-surface);
       color: var(--text);
@@ -144,8 +214,8 @@
     }
 
     .icon-btn svg {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
     }
 
     @keyframes spinOnce {
@@ -210,7 +280,6 @@
       text-overflow: ellipsis;
     }
 
-    /* Inline phone + compact Contacts button row */
     .phone-row {
       display: flex;
       align-items: center;
@@ -422,7 +491,8 @@
       display: block;
     }
 
-    button[type="submit"] {
+    button[type="submit"],
+    .primary-btn {
       width: 100%;
       height: 48px;
       margin-top: 4px;
@@ -436,15 +506,18 @@
       transition: background 0.2s ease, transform 0.1s ease;
     }
 
-    button[type="submit"]:hover {
+    button[type="submit"]:hover,
+    .primary-btn:hover {
       background: var(--accent-hover);
     }
 
-    button[type="submit"]:active {
+    button[type="submit"]:active,
+    .primary-btn:active {
       transform: scale(0.99);
     }
 
-    button[type="submit"]:disabled {
+    button[type="submit"]:disabled,
+    .primary-btn:disabled {
       opacity: 0.6;
       cursor: not-allowed;
     }
@@ -462,7 +535,106 @@
     html:not([data-theme="light"]) .success { color: #4ade80; }
     html:not([data-theme="light"]) .error { color: #f87171; }
 
-    /* In-App Searchable Contact Picker Modal */
+    /* Report View Styles */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .kpi-card {
+      background: var(--section-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .kpi-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--heading);
+      margin-top: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 0.72rem;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .bar-row {
+      margin-bottom: 9px;
+    }
+
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .bar-track {
+      height: 7px;
+      border-radius: 99px;
+      background: var(--btn-surface);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--accent);
+    }
+
+    .inquiry-card {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--input-bg);
+      margin-bottom: 8px;
+    }
+
+    .inquiry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .inquiry-company {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--heading);
+    }
+
+    .inquiry-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .inquiry-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    /* Modals */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -484,7 +656,7 @@
     .modal-sheet {
       width: 100%;
       max-width: 520px;
-      max-height: 75vh;
+      max-height: 82vh;
       background: var(--dropdown-bg);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -563,20 +735,138 @@
       color: var(--muted);
       line-height: 1.45;
     }
+
+    /* Calendar Multi-Date Picker */
+    .cal-body {
+      padding: 12px 14px 16px;
+      overflow-y: auto;
+    }
+
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .cal-month {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--heading);
+    }
+
+    .cal-weekdays,
+    .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+
+    .cal-weekdays div {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding-bottom: 4px;
+    }
+
+    .cal-day {
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: var(--btn-surface);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .cal-day.empty {
+      background: transparent;
+      cursor: default;
+    }
+
+    .cal-day.has-data::after {
+      content: "";
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .cal-day.selected {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .cal-day.selected::after {
+      background: var(--accent-text);
+    }
+
+    .cal-quick {
+      display: flex;
+      gap: 6px;
+      margin: 12px 0 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--btn-surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .share-summary {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
   </style>
 </head>
 <body>
 
   <div class="container">
     <div class="header">
-      <h1>Sales Entry</h1>
+      <div class="title-menu-wrap">
+        <button type="button" class="title-dropdown-btn" id="pageMenuBtn" aria-haspopup="true" aria-expanded="false">
+          <span id="currentPageTitle">Sales Entry</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <div class="title-menu" id="pageMenu">
+          <button type="button" class="title-menu-item active" data-view="entry">Sales Entry</button>
+          <button type="button" class="title-menu-item" data-view="report">Report</button>
+        </div>
+      </div>
+
       <div class="header-actions">
-        <button type="button" class="icon-btn" id="refreshBtn" title="Clear form" aria-label="Clear form">
+        <!-- iOS-style Share Button -->
+        <button type="button" class="icon-btn" id="shareBtn" title="Share Excel report by email" aria-label="Share Excel report">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+            <polyline points="16 6 12 2 8 6"></polyline>
+            <line x1="12" y1="2" x2="12" y2="15"></line>
+          </svg>
+        </button>
+        <!-- Refresh / Clear Button -->
+        <button type="button" class="icon-btn" id="refreshBtn" title="Clear form / Refresh" aria-label="Clear form">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
             <polyline points="21 3 21 9 15 9"></polyline>
           </svg>
         </button>
+        <!-- Dark / Light Mode Toggle -->
         <button type="button" class="icon-btn" id="themeToggleBtn" title="Switch dark/light mode" aria-label="Switch dark or light mode">
           <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4"></circle>
@@ -589,309 +879,353 @@
       </div>
     </div>
 
-    <form id="visitForm" autocomplete="off">
-      <!-- Section 1: Visit Details -->
-      <div class="section">
-        <div class="section-title">Visit Information</div>
-        <div class="grid-2">
-          <div class="field">
-            <label for="dateOfVisit">Date of Visit<span class="req">*</span></label>
-            <div class="date-wrapper">
-              <span class="date-display" id="dateOfVisitDisplay"></span>
-              <svg class="date-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                <line x1="16" y1="2" x2="16" y2="6"></line>
-                <line x1="8" y1="2" x2="8" y2="6"></line>
-                <line x1="3" y1="10" x2="21" y2="10"></line>
-              </svg>
-              <input type="date" id="dateOfVisit" required />
-            </div>
-          </div>
-          <div class="field">
-            <label for="meetingType">Meeting Type<span class="req">*</span></label>
-            <select id="meetingType" required>
-              <option value="Visit">Visit</option>
-              <option value="Telecom">Telecom</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <!-- Section 2: Customer Details -->
-      <div class="section">
-        <div class="section-title">Customer & Contact</div>
-        <div class="grid">
-          <div class="field">
-            <label for="customerName">Name of the Company<span class="req">*</span></label>
-            <input type="text" id="customerName" name="company_entry" autocomplete="off" data-lpignore="true" required />
-            <div class="suggestions-box" id="companySuggestions"></div>
-            <div class="autofill-hint" id="autofillHint">Auto-filled from previous visit</div>
-          </div>
-        </div>
-        <div class="grid-2 mt-10">
-          <div class="field">
-            <label for="personMet">Person Met<span class="req">*</span></label>
-            <input type="text" id="personMet" name="person_met_entry" autocomplete="off" data-lpignore="true" required />
-          </div>
-          <div class="field">
-            <label for="designation">Designation</label>
-            <select id="designation" name="designation_entry">
-              <option value="">Select</option>
-              <option value="Owner">Owner</option>
-              <option value="Employee">Employee</option>
-            </select>
-          </div>
-        </div>
-        <div class="grid mt-10">
-          <div class="field">
-            <label for="contactPhone">Contact No.</label>
-            <div class="phone-row">
-              <input type="tel" id="contactPhone" inputmode="tel" autocomplete="tel" />
-              <button type="button" class="contact-btn" id="pickContactBtn" title="Search and pick Contact No.">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="12" cy="7" r="4"></circle>
+    <!-- VIEW 1: SALES ENTRY FORM -->
+    <div id="entryView">
+      <form id="visitForm" autocomplete="off">
+        <div class="section">
+          <div class="section-title">Visit Information</div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="dateOfVisit">Date of Visit<span class="req">*</span></label>
+              <div class="date-wrapper">
+                <span class="date-display" id="dateOfVisitDisplay"></span>
+                <svg class="date-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
                 </svg>
-                Contacts
-              </button>
+                <input type="date" id="dateOfVisit" required />
+              </div>
             </div>
-          </div>
-          <div class="field">
-            <label for="contactEmail">E-Mail Address</label>
-            <input type="email" id="contactEmail" name="email_entry" inputmode="email" autocomplete="off" data-lpignore="true" />
-          </div>
-        </div>
-      </div>
-
-      <!-- Section 3: Compact Volume & Service Fit -->
-      <div class="section">
-        <div class="section-title">Volume & Service Fit</div>
-
-        <div class="grid-compact-left">
-          <div class="field">
-            <label for="monthlyVolume">Volume (TEUs)</label>
-            <input type="number" id="monthlyVolume" inputmode="numeric" pattern="[0-9]*" min="0" step="1" />
-          </div>
-          <div class="field">
-            <label for="containerSize">Primarily moves in</label>
-            <select id="containerSize">
-              <option value="20ft">20ft</option>
-              <option value="40ft">40ft</option>
-              <option value="Both (20ft & 40ft)">Both (20ft & 40ft)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid-2 mt-10">
-          <div class="field">
-            <label for="coscoService">COSCO Service</label>
-            <select id="coscoService">
-              <option value="">Select</option>
-              <option value="IPE">IPE</option>
-              <option value="EAX8">EAX8</option>
-              <option value="AGI2">AGI2</option>
-              <option value="AGI">AGI</option>
-              <option value="PMX">PMX</option>
-              <option value="AIS">AIS</option>
-              <option value="AS1">AS1</option>
-              <option value="CI1">CI1</option>
-              <option value="CIX3">CIX3</option>
-              <option value="SEI1">SEI1</option>
-              <option value="SEI2">SEI2</option>
-              <option value="MINA">MINA</option>
-              <option value="EPIC3">EPIC3</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="tradeLanes">Trade Lane</label>
-            <select id="tradeLanes">
-              <option value="">Select</option>
-              <option value="USEC">USEC</option>
-              <option value="LATD">LATD</option>
-              <option value="APTD">APTD</option>
-              <option value="NGS">NGS</option>
-              <option value="ETD">ETD</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid mt-10">
-          <div class="field">
-            <label for="pods">Port of Delivery</label>
-            <input type="text" id="pods" autocomplete="off" />
-            <div class="suggestions-box" id="podSuggestions"></div>
-          </div>
-        </div>
-
-        <div class="grid-2 mt-10">
-          <div class="field">
-            <label for="sector">Sector</label>
-            <select id="sector">
-              <option value="">Select</option>
-              <option value="Gulf / Middle East">Gulf / Middle East</option>
-              <option value="Upper Gulf">Upper Gulf</option>
-              <option value="Red Sea">Red Sea</option>
-              <option value="Indian Subcontinent">Indian Subcontinent</option>
-              <option value="China">China</option>
-              <option value="Far East / North East Asia">Far East / North East Asia</option>
-              <option value="South East Asia">South East Asia</option>
-              <option value="Australia & New Zealand">Australia & New Zealand</option>
-              <option value="Oceania & Pacific Islands">Oceania & Pacific Islands</option>
-              <option value="Europe">Europe</option>
-              <option value="North Europe">North Europe</option>
-              <option value="Mediterranean">Mediterranean</option>
-              <option value="Black Sea & Baltic">Black Sea & Baltic</option>
-              <option value="North Africa">North Africa</option>
-              <option value="West Africa">West Africa</option>
-              <option value="East Africa">East Africa</option>
-              <option value="South Africa">South Africa</option>
-              <option value="USA (East Coast)">USA (East Coast)</option>
-              <option value="USA (West Coast)">USA (West Coast)</option>
-              <option value="USA (Gulf)">USA (Gulf)</option>
-              <option value="Canada">Canada</option>
-              <option value="Central America">Central America</option>
-              <option value="Caribbean">Caribbean</option>
-              <option value="East Coast South America">East Coast South America</option>
-              <option value="West Coast South America">West Coast South America</option>
-              <option value="Global / Multiple Sectors">Global / Multiple Sectors</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="cargoDescription">Cargo</label>
-            <input type="text" id="cargoDescription" autocomplete="off" />
-          </div>
-        </div>
-      </div>
-
-      <!-- Section 4: Commercial & Follow-up -->
-      <div class="section">
-        <div class="section-title">Commercial & Follow-Up</div>
-        <div class="grid-2">
-          <div class="field">
-            <label for="currentCarriers">Current Carriers</label>
-            <select id="currentCarriers">
-              <option value="">Select</option>
-              <optgroup label="MLOs / Global Carriers">
-                <option value="MSC">MSC</option>
-                <option value="Maersk">Maersk</option>
-                <option value="CMA CGM">CMA CGM</option>
-                <option value="COSCO Shipping">COSCO Shipping</option>
-                <option value="OOCL">OOCL</option>
-                <option value="Hapag-Lloyd">Hapag-Lloyd</option>
-                <option value="ONE (Ocean Network Express)">ONE (Ocean Network Express)</option>
-                <option value="Evergreen Line">Evergreen Line</option>
-                <option value="HMM">HMM</option>
-                <option value="Yang Ming">Yang Ming</option>
-                <option value="ZIM">ZIM</option>
-                <option value="Wan Hai Lines">Wan Hai Lines</option>
-                <option value="PIL (Pacific International Lines)">PIL (Pacific International Lines)</option>
-              </optgroup>
-              <optgroup label="Regional & Feeder Operators">
-                <option value="X-Press Feeders">X-Press Feeders</option>
-                <option value="Unifeeder / DP World">Unifeeder / DP World</option>
-                <option value="SITC">SITC</option>
-                <option value="KMTC">KMTC</option>
-                <option value="Global Feeder Shipping (GFS)">Global Feeder Shipping (GFS)</option>
-                <option value="Emirates Shipping Line (ESL)">Emirates Shipping Line (ESL)</option>
-                <option value="TS Lines">TS Lines</option>
-                <option value="Sinokor">Sinokor</option>
-                <option value="RCL (Regional Container Lines)">RCL (Regional Container Lines)</option>
-                <option value="CULines (China United Lines)">CULines (China United Lines)</option>
-                <option value="Interasia Lines">Interasia Lines</option>
-                <option value="SM Line">SM Line</option>
-                <option value="SCI (Shipping Corporation of India)">SCI (Shipping Corporation of India)</option>
-                <option value="IRISL / HDSL">IRISL / HDSL</option>
-                <option value="Milaha">Milaha</option>
-                <option value="QNL (Qatar Navigation)">QNL (Qatar Navigation)</option>
-                <option value="Bahri">Bahri</option>
-                <option value="Samudera Shipping Line">Samudera Shipping Line</option>
-                <option value="Heung-A Line">Heung-A Line</option>
-                <option value="Namsung Shipping">Namsung Shipping</option>
-                <option value="Bengal Tiger Line (BTL)">Bengal Tiger Line (BTL)</option>
-                <option value="Transworld / Shreyas Shipping">Transworld / Shreyas Shipping</option>
-                <option value="Avana / Unifeeder">Avana / Unifeeder</option>
-                <option value="Grimaldi Lines">Grimaldi Lines</option>
-                <option value="Sinotrans">Sinotrans</option>
-              </optgroup>
-              <optgroup label="Major NVOCCs (India)">
-                <option value="Econship">Econship</option>
-                <option value="Goodrich Maritime">Goodrich Maritime</option>
-                <option value="Perma Shipping Line">Perma Shipping Line</option>
-                <option value="Sarjak Container Lines">Sarjak Container Lines</option>
-                <option value="Lancer Container Lines">Lancer Container Lines</option>
-                <option value="Baggou / BTL">Baggou / BTL</option>
-                <option value="GGlobal Logistics">GGlobal Logistics</option>
-                <option value="AMI Global Logistics">AMI Global Logistics</option>
-                <option value="Forin Container Line">Forin Container Line</option>
-                <option value="MAGIK Cargo">MAGIK Cargo</option>
-                <option value="HUB & Links Logistics">HUB & Links Logistics</option>
-                <option value="Winwin Maritime">Winwin Maritime</option>
-                <option value="United Liner Shipping (ULSS)">United Liner Shipping (ULSS)</option>
-                <option value="King Star Freight">King Star Freight</option>
-                <option value="Teamworld / Teamglobal">Teamworld / Teamglobal</option>
-                <option value="SKY Bliss Shipping">SKY Bliss Shipping</option>
-                <option value="Matrix Freight Systems">Matrix Freight Systems</option>
-                <option value="KN Oceans">KN Oceans</option>
-                <option value="Seashell Logistics">Seashell Logistics</option>
-                <option value="Seaways Shipping & Logistics">Seaways Shipping & Logistics</option>
-                <option value="Sical Logistics">Sical Logistics</option>
-                <option value="Bay Lines">Bay Lines</option>
-                <option value="Blue Water Lines">Blue Water Lines</option>
-                <option value="Maxicon Container Line">Maxicon Container Line</option>
-                <option value="Sea Lead Shipping">Sea Lead Shipping</option>
-                <option value="M-Line">M-Line</option>
-                <option value="BTL / Feeders">BTL / Feeders</option>
-                <option value="Other / Multiple">Other / Multiple</option>
-              </optgroup>
-            </select>
-          </div>
-          <div class="field">
-            <label for="currentService">Current Service</label>
-            <select id="currentService">
-              <option value="">Select</option>
-              <option value="IPE">IPE</option>
-              <option value="EAX8">EAX8</option>
-              <option value="AGI2">AGI2</option>
-              <option value="AGI">AGI</option>
-              <option value="PMX">PMX</option>
-              <option value="AIS">AIS</option>
-              <option value="AS1">AS1</option>
-              <option value="CI1">CI1</option>
-              <option value="CIX3">CIX3</option>
-              <option value="SEI1">SEI1</option>
-              <option value="SEI2">SEI2</option>
-              <option value="MINA">MINA</option>
-              <option value="EPIC3">EPIC3</option>
-            </select>
-          </div>
-        </div>
-        <div class="grid-compact-left mt-10">
-          <div class="field">
-            <label for="freightRate">Indicative Rate</label>
-            <input type="number" id="freightRate" inputmode="numeric" pattern="[0-9]*" min="0" step="1" />
-          </div>
-          <div class="field">
-            <label for="nextFollowup">Next Follow-up</label>
-            <div class="date-wrapper">
-              <span class="date-display placeholder" id="nextFollowupDisplay">Select date</span>
-              <svg class="date-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                <line x1="16" y1="2" x2="16" y2="6"></line>
-                <line x1="8" y1="2" x2="8" y2="6"></line>
-                <line x1="3" y1="10" x2="21" y2="10"></line>
-              </svg>
-              <input type="date" id="nextFollowup" />
+            <div class="field">
+              <label for="meetingType">Meeting Type<span class="req">*</span></label>
+              <select id="meetingType" required>
+                <option value="Visit">Visit</option>
+                <option value="Telecom">Telecom</option>
+              </select>
             </div>
           </div>
         </div>
+
+        <div class="section">
+          <div class="section-title">Customer & Contact</div>
+          <div class="grid">
+            <div class="field">
+              <label for="customerName">Name of the Company<span class="req">*</span></label>
+              <input type="text" id="customerName" name="company_entry" autocomplete="off" data-lpignore="true" required />
+              <div class="suggestions-box" id="companySuggestions"></div>
+              <div class="autofill-hint" id="autofillHint">Auto-filled from previous visit</div>
+            </div>
+          </div>
+          <div class="grid-2 mt-10">
+            <div class="field">
+              <label for="personMet">Person Met<span class="req">*</span></label>
+              <input type="text" id="personMet" name="person_met_entry" autocomplete="off" data-lpignore="true" required />
+            </div>
+            <div class="field">
+              <label for="designation">Designation</label>
+              <select id="designation" name="designation_entry">
+                <option value="">Select</option>
+                <option value="Owner">Owner</option>
+                <option value="Employee">Employee</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid mt-10">
+            <div class="field">
+              <label for="contactPhone">Contact No.</label>
+              <div class="phone-row">
+                <input type="tel" id="contactPhone" inputmode="tel" autocomplete="tel" />
+                <button type="button" class="contact-btn" id="pickContactBtn" title="Search and pick Contact No.">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                  Contacts
+                </button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="contactEmail">E-Mail Address</label>
+              <input type="email" id="contactEmail" name="email_entry" inputmode="email" autocomplete="off" data-lpignore="true" />
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Volume & Service Fit</div>
+
+          <div class="grid-compact-left">
+            <div class="field">
+              <label for="monthlyVolume">Volume (TEUs)</label>
+              <input type="number" id="monthlyVolume" inputmode="numeric" pattern="[0-9]*" min="0" step="1" />
+            </div>
+            <div class="field">
+              <label for="containerSize">Primarily moves in</label>
+              <select id="containerSize">
+                <option value="20ft">20ft</option>
+                <option value="40ft">40ft</option>
+                <option value="Both (20ft & 40ft)">Both (20ft & 40ft)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2 mt-10">
+            <div class="field">
+              <label for="coscoService">COSCO Service</label>
+              <select id="coscoService">
+                <option value="">Select</option>
+                <option value="IPE">IPE</option>
+                <option value="EAX8">EAX8</option>
+                <option value="AGI2">AGI2</option>
+                <option value="AGI">AGI</option>
+                <option value="PMX">PMX</option>
+                <option value="AIS">AIS</option>
+                <option value="AS1">AS1</option>
+                <option value="CI1">CI1</option>
+                <option value="CIX3">CIX3</option>
+                <option value="SEI1">SEI1</option>
+                <option value="SEI2">SEI2</option>
+                <option value="MINA">MINA</option>
+                <option value="EPIC3">EPIC3</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="tradeLanes">Trade Lane</label>
+              <select id="tradeLanes">
+                <option value="">Select</option>
+                <option value="USEC">USEC</option>
+                <option value="LATD">LATD</option>
+                <option value="APTD">APTD</option>
+                <option value="NGS">NGS</option>
+                <option value="ETD">ETD</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid mt-10">
+            <div class="field">
+              <label for="pods">Port of Delivery</label>
+              <input type="text" id="pods" autocomplete="off" />
+              <div class="suggestions-box" id="podSuggestions"></div>
+            </div>
+          </div>
+
+          <div class="grid-2 mt-10">
+            <div class="field">
+              <label for="sector">Sector</label>
+              <select id="sector">
+                <option value="">Select</option>
+                <option value="Gulf / Middle East">Gulf / Middle East</option>
+                <option value="Upper Gulf">Upper Gulf</option>
+                <option value="Red Sea">Red Sea</option>
+                <option value="Indian Subcontinent">Indian Subcontinent</option>
+                <option value="China">China</option>
+                <option value="Far East / North East Asia">Far East / North East Asia</option>
+                <option value="South East Asia">South East Asia</option>
+                <option value="Australia & New Zealand">Australia & New Zealand</option>
+                <option value="Oceania & Pacific Islands">Oceania & Pacific Islands</option>
+                <option value="Europe">Europe</option>
+                <option value="North Europe">North Europe</option>
+                <option value="Mediterranean">Mediterranean</option>
+                <option value="Black Sea & Baltic">Black Sea & Baltic</option>
+                <option value="North Africa">North Africa</option>
+                <option value="West Africa">West Africa</option>
+                <option value="East Africa">East Africa</option>
+                <option value="South Africa">South Africa</option>
+                <option value="USA (East Coast)">USA (East Coast)</option>
+                <option value="USA (West Coast)">USA (West Coast)</option>
+                <option value="USA (Gulf)">USA (Gulf)</option>
+                <option value="Canada">Canada</option>
+                <option value="Central America">Central America</option>
+                <option value="Caribbean">Caribbean</option>
+                <option value="East Coast South America">East Coast South America</option>
+                <option value="West Coast South America">West Coast South America</option>
+                <option value="Global / Multiple Sectors">Global / Multiple Sectors</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cargoDescription">Cargo</label>
+              <input type="text" id="cargoDescription" autocomplete="off" />
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Commercial & Follow-Up</div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="currentCarriers">Current Carriers</label>
+              <select id="currentCarriers">
+                <option value="">Select</option>
+                <optgroup label="MLOs / Global Carriers">
+                  <option value="MSC">MSC</option>
+                  <option value="Maersk">Maersk</option>
+                  <option value="CMA CGM">CMA CGM</option>
+                  <option value="COSCO Shipping">COSCO Shipping</option>
+                  <option value="OOCL">OOCL</option>
+                  <option value="Hapag-Lloyd">Hapag-Lloyd</option>
+                  <option value="ONE (Ocean Network Express)">ONE (Ocean Network Express)</option>
+                  <option value="Evergreen Line">Evergreen Line</option>
+                  <option value="HMM">HMM</option>
+                  <option value="Yang Ming">Yang Ming</option>
+                  <option value="ZIM">ZIM</option>
+                  <option value="Wan Hai Lines">Wan Hai Lines</option>
+                  <option value="PIL (Pacific International Lines)">PIL (Pacific International Lines)</option>
+                </optgroup>
+                <optgroup label="Regional & Feeder Operators">
+                  <option value="X-Press Feeders">X-Press Feeders</option>
+                  <option value="Unifeeder / DP World">Unifeeder / DP World</option>
+                  <option value="SITC">SITC</option>
+                  <option value="KMTC">KMTC</option>
+                  <option value="Global Feeder Shipping (GFS)">Global Feeder Shipping (GFS)</option>
+                  <option value="Emirates Shipping Line (ESL)">Emirates Shipping Line (ESL)</option>
+                  <option value="TS Lines">TS Lines</option>
+                  <option value="Sinokor">Sinokor</option>
+                  <option value="RCL (Regional Container Lines)">RCL (Regional Container Lines)</option>
+                  <option value="CULines (China United Lines)">CULines (China United Lines)</option>
+                  <option value="Interasia Lines">Interasia Lines</option>
+                  <option value="SM Line">SM Line</option>
+                  <option value="SCI (Shipping Corporation of India)">SCI (Shipping Corporation of India)</option>
+                  <option value="IRISL / HDSL">IRISL / HDSL</option>
+                  <option value="Milaha">Milaha</option>
+                  <option value="QNL (Qatar Navigation)">QNL (Qatar Navigation)</option>
+                  <option value="Bahri">Bahri</option>
+                  <option value="Samudera Shipping Line">Samudera Shipping Line</option>
+                  <option value="Heung-A Line">Heung-A Line</option>
+                  <option value="Namsung Shipping">Namsung Shipping</option>
+                  <option value="Bengal Tiger Line (BTL)">Bengal Tiger Line (BTL)</option>
+                  <option value="Transworld / Shreyas Shipping">Transworld / Shreyas Shipping</option>
+                  <option value="Avana / Unifeeder">Avana / Unifeeder</option>
+                  <option value="Grimaldi Lines">Grimaldi Lines</option>
+                  <option value="Sinotrans">Sinotrans</option>
+                </optgroup>
+                <optgroup label="Major NVOCCs (India)">
+                  <option value="Econship">Econship</option>
+                  <option value="Goodrich Maritime">Goodrich Maritime</option>
+                  <option value="Perma Shipping Line">Perma Shipping Line</option>
+                  <option value="Sarjak Container Lines">Sarjak Container Lines</option>
+                  <option value="Lancer Container Lines">Lancer Container Lines</option>
+                  <option value="Baggou / BTL">Baggou / BTL</option>
+                  <option value="GGlobal Logistics">GGlobal Logistics</option>
+                  <option value="AMI Global Logistics">AMI Global Logistics</option>
+                  <option value="Forin Container Line">Forin Container Line</option>
+                  <option value="MAGIK Cargo">MAGIK Cargo</option>
+                  <option value="HUB & Links Logistics">HUB & Links Logistics</option>
+                  <option value="Winwin Maritime">Winwin Maritime</option>
+                  <option value="United Liner Shipping (ULSS)">United Liner Shipping (ULSS)</option>
+                  <option value="King Star Freight">King Star Freight</option>
+                  <option value="Teamworld / Teamglobal">Teamworld / Teamglobal</option>
+                  <option value="SKY Bliss Shipping">SKY Bliss Shipping</option>
+                  <option value="Matrix Freight Systems">Matrix Freight Systems</option>
+                  <option value="KN Oceans">KN Oceans</option>
+                  <option value="Seashell Logistics">Seashell Logistics</option>
+                  <option value="Seaways Shipping & Logistics">Seaways Shipping & Logistics</option>
+                  <option value="Sical Logistics">Sical Logistics</option>
+                  <option value="Bay Lines">Bay Lines</option>
+                  <option value="Blue Water Lines">Blue Water Lines</option>
+                  <option value="Maxicon Container Line">Maxicon Container Line</option>
+                  <option value="Sea Lead Shipping">Sea Lead Shipping</option>
+                  <option value="M-Line">M-Line</option>
+                  <option value="BTL / Feeders">BTL / Feeders</option>
+                  <option value="Other / Multiple">Other / Multiple</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="field">
+              <label for="currentService">Current Service</label>
+              <select id="currentService">
+                <option value="">Select</option>
+                <option value="IPE">IPE</option>
+                <option value="EAX8">EAX8</option>
+                <option value="AGI2">AGI2</option>
+                <option value="AGI">AGI</option>
+                <option value="PMX">PMX</option>
+                <option value="AIS">AIS</option>
+                <option value="AS1">AS1</option>
+                <option value="CI1">CI1</option>
+                <option value="CIX3">CIX3</option>
+                <option value="SEI1">SEI1</option>
+                <option value="SEI2">SEI2</option>
+                <option value="MINA">MINA</option>
+                <option value="EPIC3">EPIC3</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-compact-left mt-10">
+            <div class="field">
+              <label for="freightRate">Indicative Rate</label>
+              <input type="number" id="freightRate" inputmode="numeric" pattern="[0-9]*" min="0" step="1" />
+            </div>
+            <div class="field">
+              <label for="nextFollowup">Next Follow-up</label>
+              <div class="date-wrapper">
+                <span class="date-display placeholder" id="nextFollowupDisplay">Select date</span>
+                <svg class="date-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <input type="date" id="nextFollowup" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" id="submitBtn">Save</button>
+        <div id="status"></div>
+      </form>
+    </div>
+
+    <!-- VIEW 2: REPORT SUMMARY -->
+    <div id="reportView" style="display:none;">
+      <div class="field" style="margin-bottom: 12px;">
+        <input type="search" id="reportSearch" placeholder="Search company, port, sector, service..." autocomplete="off" />
       </div>
 
-      <button type="submit" id="submitBtn">Save</button>
-      <div id="status"></div>
-    </form>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Inquiries</div>
+          <div class="kpi-value" id="kpiTotalEntries">0</div>
+          <div class="kpi-sub" id="kpiMeetingSplit">0 Visit • 0 Telecom</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Potential TEUs</div>
+          <div class="kpi-value" id="kpiTotalTeus">0</div>
+          <div class="kpi-sub">Monthly volume</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Unique Customers</div>
+          <div class="kpi-value" id="kpiUniqueCompanies">0</div>
+          <div class="kpi-sub">Accounts covered</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Avg Indicative Rate</div>
+          <div class="kpi-value" id="kpiAvgRate">—</div>
+          <div class="kpi-sub">USD quoted</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">TEUs by Sector</div>
+        <div id="reportSectorBars"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Inquiries by COSCO Service</div>
+        <div id="reportServiceBars"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Customer Inquiries</div>
+        <div id="reportInquiryList"></div>
+      </div>
+    </div>
   </div>
 
-  <!-- Searchable Contact Picker Modal (iOS Safari Friendly) -->
+  <!-- Searchable Contact Picker Modal -->
   <div class="modal-backdrop" id="contactModal" aria-hidden="true">
     <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
       <div class="modal-header">
@@ -905,12 +1239,44 @@
     </div>
   </div>
 
+  <!-- Share / Multi-Date Calendar Email Modal -->
+  <div class="modal-backdrop" id="shareModal" aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+      <div class="modal-header">
+        <div class="modal-title" id="shareModalTitle">Email Excel Report</div>
+        <button type="button" class="modal-close" id="closeShareModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="cal-body">
+        <div class="cal-nav">
+          <button type="button" class="icon-btn" id="calPrevBtn" aria-label="Previous month">&lsaquo;</button>
+          <div class="cal-month" id="calMonthLabel"></div>
+          <button type="button" class="icon-btn" id="calNextBtn" aria-label="Next month">&rsaquo;</button>
+        </div>
+        <div class="cal-weekdays">
+          <div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
+        </div>
+        <div class="cal-days" id="calDaysGrid"></div>
+
+        <div class="cal-quick">
+          <button type="button" class="chip-btn" id="calTodayBtn">Today</button>
+          <button type="button" class="chip-btn" id="calAllDataBtn">All Data Dates</button>
+          <button type="button" class="chip-btn" id="calClearBtn">Clear</button>
+        </div>
+        <div class="share-summary" id="shareSummaryText">Select one or more dates to email to sahilkohli@dbclogistics.net</div>
+        <button type="button" class="primary-btn" id="confirmSendReportBtn">Send Excel to Email</button>
+        <div id="shareStatus" style="margin-top:8px;text-align:center;font-size:0.84rem;font-weight:600;min-height:18px;"></div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzm9TdVDMIPiEt2jTjWZA94UOwUMMp34pf_SJ-NCN5ZMjatHOqQggmK15BJypp94XEa/exec";
+    const REPORT_EMAIL = "sahilkohli@dbclogistics.net";
     let companyList = [];
+    let allRecords = [];
     let googleContactsList = [];
 
-    // Theme Toggle (Dark / Light mode) with persistence
+    // Theme Toggle
     const htmlEl = document.documentElement;
     const themeToggleBtn = document.getElementById("themeToggleBtn");
     const themeIconSun = document.getElementById("themeIconSun");
@@ -941,7 +1307,55 @@
       applyTheme(nextTheme);
     });
 
-    // Service -> Trade Lane mapping from Excel sheet
+    // Page Dropdown Switcher (Sales Entry / Report)
+    const pageMenuBtn = document.getElementById("pageMenuBtn");
+    const pageMenu = document.getElementById("pageMenu");
+    const currentPageTitle = document.getElementById("currentPageTitle");
+    const entryView = document.getElementById("entryView");
+    const reportView = document.getElementById("reportView");
+    const refreshBtn = document.getElementById("refreshBtn");
+
+    function switchView(view) {
+      pageMenu.classList.remove("open");
+      pageMenuBtn.classList.remove("open");
+      pageMenuBtn.setAttribute("aria-expanded", "false");
+
+      document.querySelectorAll(".title-menu-item").forEach((item) => {
+        item.classList.toggle("active", item.dataset.view === view);
+      });
+
+      if (view === "report") {
+        currentPageTitle.textContent = "Report";
+        entryView.style.display = "none";
+        reportView.style.display = "block";
+        renderReport();
+      } else {
+        currentPageTitle.textContent = "Sales Entry";
+        reportView.style.display = "none";
+        entryView.style.display = "block";
+      }
+    }
+
+    pageMenuBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = pageMenu.classList.toggle("open");
+      pageMenuBtn.classList.toggle("open", isOpen);
+      pageMenuBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.querySelectorAll(".title-menu-item").forEach((item) => {
+      item.addEventListener("click", () => switchView(item.dataset.view));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".title-menu-wrap")) {
+        pageMenu.classList.remove("open");
+        pageMenuBtn.classList.remove("open");
+        pageMenuBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    // Service -> Trade Lane mapping
     const SERVICE_TO_TRADE = {
       "IPE": "USEC",
       "EAX8": "LATD",
@@ -966,9 +1380,8 @@
       tradeLanesSelect.value = mappedTrade || "";
     });
 
-    // Expanded Global Seaport Directory (Name | Country | UN/LOCODE | Sector)
+    // Global Seaport Directory (Name | Country | UN/LOCODE | Sector)
     const WORLD_PORTS = [
-      // Gulf / Middle East
       ["Jebel Ali", "UAE", "AEJEA", "Gulf / Middle East"], ["Abu Dhabi (Khalifa Port)", "UAE", "AEAUH", "Gulf / Middle East"],
       ["Sharjah (Khalid)", "UAE", "AESHJ", "Gulf / Middle East"], ["Khor Fakkan", "UAE", "AEKLF", "Gulf / Middle East"],
       ["Fujairah", "UAE", "AEFJR", "Gulf / Middle East"], ["Ras Al Khaimah (Saqr)", "UAE", "AERKT", "Gulf / Middle East"],
@@ -976,23 +1389,17 @@
       ["Sohar", "Oman", "OMSOH", "Gulf / Middle East"], ["Salalah", "Oman", "OMSLL", "Gulf / Middle East"],
       ["Muscat (Sultan Qaboos)", "Oman", "OMMCT", "Gulf / Middle East"], ["Duqm", "Oman", "OMDQM", "Gulf / Middle East"],
       ["Bandar Abbas", "Iran", "IRBND", "Gulf / Middle East"], ["Chabahar", "Iran", "IRZBR", "Gulf / Middle East"],
-
-      // Upper Gulf
       ["Dammam", "Saudi Arabia", "SADMM", "Upper Gulf"], ["Jubail", "Saudi Arabia", "SAJUB", "Upper Gulf"], ["Ras Al Khair", "Saudi Arabia", "SARAK", "Upper Gulf"],
       ["Doha (Hamad)", "Qatar", "QADOH", "Upper Gulf"], ["Mesaieed", "Qatar", "QAMES", "Upper Gulf"], ["Ras Laffan", "Qatar", "QARLF", "Upper Gulf"],
       ["Bahrain (Khalifa Bin Salman)", "Bahrain", "BHBAH", "Upper Gulf"], ["Mina Sulman", "Bahrain", "BHMIN", "Upper Gulf"],
       ["Shuwaikh", "Kuwait", "KWSWK", "Upper Gulf"], ["Shuaiba", "Kuwait", "KWSAA", "Upper Gulf"], ["Mina Al Ahmadi", "Kuwait", "KWMAA", "Upper Gulf"],
       ["Umm Qasr", "Iraq", "IQUQR", "Upper Gulf"], ["Khor Al Zubair", "Iraq", "IQKAZ", "Upper Gulf"],
       ["Bandar Imam Khomeini", "Iran", "IRBKM", "Upper Gulf"], ["Bushehr", "Iran", "IRBUZ", "Upper Gulf"],
-
-      // Red Sea
       ["Jeddah", "Saudi Arabia", "SAJED", "Red Sea"], ["Yanbu", "Saudi Arabia", "SAYNB", "Red Sea"],
       ["King Abdullah Port", "Saudi Arabia", "SAKAC", "Red Sea"], ["Jizan", "Saudi Arabia", "SAGIZ", "Red Sea"],
       ["Aqaba", "Jordan", "JOAQJ", "Red Sea"], ["Sokhna", "Egypt", "EGSOK", "Red Sea"], ["Suez", "Egypt", "EGSUZ", "Red Sea"],
       ["Port Sudan", "Sudan", "SDPZU", "Red Sea"], ["Aden", "Yemen", "YEADE", "Red Sea"], ["Hodeidah", "Yemen", "YEHOD", "Red Sea"],
       ["Djibouti", "Djibouti", "DJJIB", "Red Sea"], ["Massawa", "Eritrea", "ERMSW", "Red Sea"], ["Berbera", "Somalia", "SOBBO", "Red Sea"],
-
-      // Indian Subcontinent
       ["Mundra", "India", "INMUN", "Indian Subcontinent"], ["Nhava Sheva (JNPT)", "India", "INNSA", "Indian Subcontinent"],
       ["Mumbai", "India", "INBOM", "Indian Subcontinent"], ["Pipavav", "India", "INPAV", "Indian Subcontinent"],
       ["Hazira", "India", "INHZA", "Indian Subcontinent"], ["Kandla", "India", "INIXY", "Indian Subcontinent"],
@@ -1007,8 +1414,6 @@
       ["Chittagong (Chattogram)", "Bangladesh", "BDCGP", "Indian Subcontinent"], ["Mongla", "Bangladesh", "BDMGL", "Indian Subcontinent"], ["Pangaon", "Bangladesh", "BDPGN", "Indian Subcontinent"],
       ["Karachi", "Pakistan", "PKKHI", "Indian Subcontinent"], ["Port Qasim", "Pakistan", "PKBQM", "Indian Subcontinent"], ["Gwadar", "Pakistan", "PKGWD", "Indian Subcontinent"],
       ["Male", "Maldives", "MVMLE", "Indian Subcontinent"],
-
-      // China
       ["Shanghai", "China", "CNSHA", "China"], ["Ningbo-Zhoushan", "China", "CNNGB", "China"], ["Shenzhen", "China", "CNSZX", "China"], ["Yantian", "China", "CNYTN", "China"],
       ["Shekou", "China", "CNSHK", "China"], ["Chiwan", "China", "CNCWN", "China"], ["Da Chan Bay", "China", "CNDCB", "China"],
       ["Qingdao", "China", "CNTAO", "China"], ["Tianjin (Xingang)", "China", "CNTXG", "China"], ["Xiamen", "China", "CNXMN", "China"],
@@ -1020,8 +1425,6 @@
       ["Wenzhou", "China", "CNWNZ", "China"], ["Taizhou", "China", "CNTAZ", "China"], ["Nantong", "China", "CNNTG", "China"], ["Zhangjiagang", "China", "CNZJG", "China"],
       ["Jiangyin", "China", "CNJIA", "China"], ["Nanjing", "China", "CNNKG", "China"], ["Wuhan", "China", "CNWUH", "China"], ["Chongqing", "China", "CNCKG", "China"],
       ["Haikou", "China", "CNHAK", "China"], ["Hong Kong", "Hong Kong", "HKHKG", "China"], ["Macau", "Macau", "MOMFM", "China"],
-
-      // Far East / North East Asia
       ["Busan", "South Korea", "KRPUS", "Far East / North East Asia"], ["Incheon", "South Korea", "KRINC", "Far East / North East Asia"],
       ["Gwangyang", "South Korea", "KRKAN", "Far East / North East Asia"], ["Pyeongtaek", "South Korea", "KRPTK", "Far East / North East Asia"], ["Ulsan", "South Korea", "KRUSN", "Far East / North East Asia"],
       ["Tokyo", "Japan", "JPTYO", "Far East / North East Asia"], ["Yokohama", "Japan", "JPYOK", "Far East / North East Asia"],
@@ -1033,8 +1436,6 @@
       ["Kaohsiung", "Taiwan", "TWKHH", "Far East / North East Asia"], ["Keelung", "Taiwan", "TWKEL", "Far East / North East Asia"],
       ["Taichung", "Taiwan", "TWTXG", "Far East / North East Asia"], ["Taipei", "Taiwan", "TWTPE", "Far East / North East Asia"],
       ["Vladivostok", "Russia", "RUVVO", "Far East / North East Asia"], ["Vostochny", "Russia", "RUVYP", "Far East / North East Asia"], ["Nakhodka", "Russia", "RUNJK", "Far East / North East Asia"],
-
-      // South East Asia
       ["Singapore", "Singapore", "SGSIN", "South East Asia"],
       ["Port Klang", "Malaysia", "MYPKG", "South East Asia"], ["Tanjung Pelepas", "Malaysia", "MYTPP", "South East Asia"],
       ["Penang", "Malaysia", "MYPEN", "South East Asia"], ["Pasir Gudang", "Malaysia", "MYPGU", "South East Asia"],
@@ -1054,8 +1455,6 @@
       ["Batangas", "Philippines", "PHBTG", "South East Asia"], ["Cagayan de Oro", "Philippines", "PHCGY", "South East Asia"], ["General Santos", "Philippines", "PHGES", "South East Asia"],
       ["Yangon", "Myanmar", "MMRGN", "South East Asia"], ["Sihanoukville", "Cambodia", "KHSIH", "South East Asia"],
       ["Phnom Penh", "Cambodia", "KHPNH", "South East Asia"], ["Muara", "Brunei", "BNMUA", "South East Asia"], ["Dili", "Timor-Leste", "TLDIL", "South East Asia"],
-
-      // Australia & New Zealand
       ["Melbourne", "Australia", "AUMEL", "Australia & New Zealand"], ["Sydney (Port Botany)", "Australia", "AUSYD", "Australia & New Zealand"],
       ["Brisbane", "Australia", "AUBNE", "Australia & New Zealand"], ["Fremantle (Perth)", "Australia", "AUFRE", "Australia & New Zealand"],
       ["Adelaide", "Australia", "AUADL", "Australia & New Zealand"], ["Darwin", "Australia", "AUDRW", "Australia & New Zealand"],
@@ -1066,16 +1465,12 @@
       ["Napier", "New Zealand", "NZNPE", "Australia & New Zealand"], ["Port Chalmers (Dunedin)", "New Zealand", "NZPOE", "Australia & New Zealand"],
       ["Nelson", "New Zealand", "NZNSN", "Australia & New Zealand"], ["New Plymouth", "New Zealand", "NZNPL", "Australia & New Zealand"],
       ["Timaru", "New Zealand", "NZTIU", "Australia & New Zealand"], ["Bluff", "New Zealand", "NZBLU", "Australia & New Zealand"],
-
-      // Oceania & Pacific Islands
       ["Suva", "Fiji", "FJSUV", "Oceania & Pacific Islands"], ["Lautoka", "Fiji", "FJLTK", "Oceania & Pacific Islands"],
       ["Port Moresby", "Papua New Guinea", "PGPOM", "Oceania & Pacific Islands"], ["Lae", "Papua New Guinea", "PGLAE", "Oceania & Pacific Islands"],
       ["Noumea", "New Caledonia", "NCNOU", "Oceania & Pacific Islands"], ["Papeete", "French Polynesia", "PFPPT", "Oceania & Pacific Islands"],
       ["Apia", "Samoa", "WSAPW", "Oceania & Pacific Islands"], ["Pago Pago", "American Samoa", "ASPPG", "Oceania & Pacific Islands"],
       ["Nuku'alofa", "Tonga", "TOTBU", "Oceania & Pacific Islands"], ["Port Vila", "Vanuatu", "VUVLI", "Oceania & Pacific Islands"],
       ["Honiara", "Solomon Islands", "SBHIR", "Oceania & Pacific Islands"], ["Apra (Guam)", "Guam", "GUGUM", "Oceania & Pacific Islands"],
-
-      // North Europe & Europe
       ["Rotterdam", "Netherlands", "NLRTM", "North Europe"], ["Amsterdam", "Netherlands", "NLAMS", "North Europe"], ["Vlissingen", "Netherlands", "NLVLI", "North Europe"],
       ["Antwerp", "Belgium", "BEANR", "North Europe"], ["Zeebrugge", "Belgium", "BEZEE", "North Europe"], ["Ghent", "Belgium", "BEGNE", "North Europe"],
       ["Hamburg", "Germany", "DEHAM", "North Europe"], ["Bremerhaven", "Germany", "DEBRV", "North Europe"],
@@ -1097,8 +1492,6 @@
       ["Bilbao", "Spain", "ESBIO", "Europe"], ["Vigo", "Spain", "ESVGO", "Europe"], ["Gijon", "Spain", "ESGIJ", "Europe"],
       ["Lisbon", "Portugal", "PTLIS", "Europe"], ["Leixoes (Porto)", "Portugal", "PTLEI", "Europe"],
       ["Sines", "Portugal", "PTSIE", "Europe"], ["Setubal", "Portugal", "PTSET", "Europe"], ["Reykjavik", "Iceland", "ISREY", "Europe"],
-
-      // Black Sea & Baltic
       ["Gdansk", "Poland", "PLGDN", "Black Sea & Baltic"], ["Gdynia", "Poland", "PLGDY", "Black Sea & Baltic"], ["Szczecin", "Poland", "PLSZZ", "Black Sea & Baltic"],
       ["Helsinki", "Finland", "FIHEL", "Black Sea & Baltic"], ["Kotka", "Finland", "FIKTK", "Black Sea & Baltic"],
       ["Turku", "Finland", "FITKU", "Black Sea & Baltic"], ["Rauma", "Finland", "FIRAU", "Black Sea & Baltic"],
@@ -1108,8 +1501,6 @@
       ["Constanta", "Romania", "ROCND", "Black Sea & Baltic"], ["Varna", "Bulgaria", "BGVAR", "Black Sea & Baltic"], ["Burgas", "Bulgaria", "BGBOJ", "Black Sea & Baltic"],
       ["Odesa", "Ukraine", "UAODS", "Black Sea & Baltic"], ["Chornomorsk", "Ukraine", "UAILK", "Black Sea & Baltic"],
       ["Poti", "Georgia", "GEPTI", "Black Sea & Baltic"], ["Batumi", "Georgia", "GEBUS", "Black Sea & Baltic"], ["Samsun", "Turkey", "TRSSX", "Black Sea & Baltic"],
-
-      // Mediterranean
       ["Valencia", "Spain", "ESVLC", "Mediterranean"], ["Barcelona", "Spain", "ESBCN", "Mediterranean"], ["Algeciras", "Spain", "ESALG", "Mediterranean"],
       ["Malaga", "Spain", "ESAGP", "Mediterranean"], ["Tarragona", "Spain", "ESTAR", "Mediterranean"], ["Alicante", "Spain", "ESALC", "Mediterranean"], ["Cartagena", "Spain", "ESCAR", "Mediterranean"],
       ["Fos-sur-Mer", "France", "FRFOS", "Mediterranean"], ["Marseille", "France", "FRMRS", "Mediterranean"], ["Sete", "France", "FRSET", "Mediterranean"],
@@ -1128,15 +1519,11 @@
       ["Koper", "Slovenia", "SIKOP", "Mediterranean"], ["Rijeka", "Croatia", "HRRJK", "Mediterranean"], ["Ploce", "Croatia", "HRPLE", "Mediterranean"],
       ["Bar", "Montenegro", "MEBAR", "Mediterranean"], ["Durres", "Albania", "ALDRZ", "Mediterranean"],
       ["Limassol", "Cyprus", "CYLMS", "Mediterranean"], ["Malta (Marsaxlokk)", "Malta", "MTMAR", "Mediterranean"],
-
-      // North Africa
       ["Tangier Med", "Morocco", "MAPTM", "North Africa"], ["Casablanca", "Morocco", "MACAS", "North Africa"], ["Agadir", "Morocco", "MAAGA", "North Africa"],
       ["Algiers", "Algeria", "DZALG", "North Africa"], ["Oran", "Algeria", "DZORN", "North Africa"], ["Bejaia", "Algeria", "DZBJA", "North Africa"],
       ["Skikda", "Algeria", "DZSKI", "North Africa"], ["Annaba", "Algeria", "DZAAE", "North Africa"],
       ["Tunis (Rades)", "Tunisia", "TNRAD", "North Africa"], ["Sfax", "Tunisia", "TNSFA", "North Africa"], ["Sousse", "Tunisia", "TNSUS", "North Africa"],
       ["Tripoli", "Libya", "LYTIP", "North Africa"], ["Misurata", "Libya", "LYMRA", "North Africa"], ["Benghazi", "Libya", "LYBEN", "North Africa"], ["Khoms", "Libya", "LYKHO", "North Africa"],
-
-      // West Africa
       ["Lagos (Apapa)", "Nigeria", "NGLOS", "West Africa"], ["Tin Can Island", "Nigeria", "NGTIN", "West Africa"], ["Onne", "Nigeria", "NGONN", "West Africa"],
       ["Lekki", "Nigeria", "NGLKE", "West Africa"], ["Calabar", "Nigeria", "NGCBQ", "West Africa"],
       ["Tema", "Ghana", "GHTEM", "West Africa"], ["Takoradi", "Ghana", "GHTKD", "West Africa"],
@@ -1149,8 +1536,6 @@
       ["Monrovia", "Liberia", "LRMLW", "West Africa"], ["Banjul", "Gambia", "GMBJL", "West Africa"],
       ["Nouakchott", "Mauritania", "MRNKC", "West Africa"], ["Mindelo", "Cape Verde", "CVMIN", "West Africa"],
       ["Luanda", "Angola", "AOLAD", "West Africa"], ["Lobito", "Angola", "AOLOB", "West Africa"], ["Namibe", "Angola", "AOMSZ", "West Africa"],
-
-      // East Africa
       ["Mombasa", "Kenya", "KEMBA", "East Africa"], ["Dar es Salaam", "Tanzania", "TZDAR", "East Africa"],
       ["Tanga", "Tanzania", "TZTGT", "East Africa"], ["Zanzibar", "Tanzania", "TZZNZ", "East Africa"],
       ["Mogadishu", "Somalia", "SOMGQ", "East Africa"], ["Beira", "Mozambique", "MZBEW", "East Africa"],
@@ -1158,13 +1543,9 @@
       ["Toamasina", "Madagascar", "MGTMM", "East Africa"], ["Longoni", "Mayotte", "YTLON", "East Africa"],
       ["Pointe des Galets", "Reunion", "REPDG", "East Africa"], ["Port Louis", "Mauritius", "MUPLU", "East Africa"],
       ["Port Victoria", "Seychelles", "SCPOV", "East Africa"], ["Moroni", "Comoros", "KMYVA", "East Africa"],
-
-      // South Africa
       ["Durban", "South Africa", "ZADUR", "South Africa"], ["Cape Town", "South Africa", "ZACPT", "South Africa"],
       ["Port Elizabeth (Gqeberha)", "South Africa", "ZAPLZ", "South Africa"], ["Ngqura (Coega)", "South Africa", "ZANGQ", "South Africa"],
       ["East London", "South Africa", "ZAELS", "South Africa"], ["Walvis Bay", "Namibia", "NAWVB", "South Africa"],
-
-      // USA (East Coast / West Coast / Gulf)
       ["New York / New Jersey", "USA", "USNYC", "USA (East Coast)"], ["Savannah", "USA", "USSAV", "USA (East Coast)"],
       ["Charleston", "USA", "USCHS", "USA (East Coast)"], ["Norfolk", "USA", "USORF", "USA (East Coast)"],
       ["Baltimore", "USA", "USBAL", "USA (East Coast)"], ["Philadelphia", "USA", "USPHL", "USA (East Coast)"],
@@ -1180,14 +1561,10 @@
       ["Atlanta", "USA", "USATL", "USA (East Coast)"], ["Memphis", "USA", "USMEM", "USA (Gulf)"],
       ["Kansas City", "USA", "USMKC", "USA (West Coast)"], ["Columbus", "USA", "USCMH", "USA (East Coast)"],
       ["Detroit", "USA", "USDET", "USA (East Coast)"], ["Minneapolis", "USA", "USMSP", "USA (East Coast)"],
-
-      // Canada
       ["Vancouver", "Canada", "CAVAN", "Canada"], ["Prince Rupert", "Canada", "CAPRR", "Canada"],
       ["Montreal", "Canada", "CAMTR", "Canada"], ["Toronto", "Canada", "CATOR", "Canada"],
       ["Halifax", "Canada", "CAHAL", "Canada"], ["Saint John", "Canada", "CASJB", "Canada"],
       ["Calgary", "Canada", "CACAL", "Canada"], ["Edmonton", "Canada", "CAEDM", "Canada"],
-
-      // Central America
       ["Manzanillo", "Mexico", "MXZLO", "Central America"], ["Lazaro Cardenas", "Mexico", "MXLZC", "Central America"],
       ["Ensenada", "Mexico", "MXESE", "Central America"], ["Veracruz", "Mexico", "MXVER", "Central America"],
       ["Altamira", "Mexico", "MXATM", "Central America"], ["Progreso", "Mexico", "MXPGO", "Central America"], ["Coatzacoalcos", "Mexico", "MXCOA", "Central America"],
@@ -1197,8 +1574,6 @@
       ["Puerto Quetzal", "Guatemala", "GTPRQ", "Central America"], ["Santo Tomas de Castilla", "Guatemala", "GTSTC", "Central America"],
       ["Puerto Cortes", "Honduras", "HNPCR", "Central America"], ["San Lorenzo", "Honduras", "HNSLO", "Central America"],
       ["Acajutla", "El Salvador", "SVAQJ", "Central America"], ["Corinto", "Nicaragua", "NICIO", "Central America"], ["Belize City", "Belize", "BZBZE", "Central America"],
-
-      // Caribbean
       ["Kingston", "Jamaica", "JMKIN", "Caribbean"], ["Montego Bay", "Jamaica", "JMMBJ", "Caribbean"],
       ["Caucedo", "Dominican Republic", "DOCAU", "Caribbean"], ["Rio Haina", "Dominican Republic", "DOHAI", "Caribbean"],
       ["Port of Spain", "Trinidad & Tobago", "TTPOS", "Caribbean"], ["Point Lisas", "Trinidad & Tobago", "TTPTS", "Caribbean"],
@@ -1208,8 +1583,6 @@
       ["Willemstad", "Curacao", "CWWIL", "Caribbean"], ["Oranjestad", "Aruba", "AWORJ", "Caribbean"],
       ["Pointe-a-Pitre", "Guadeloupe", "GPPTP", "Caribbean"], ["Fort-de-France", "Martinique", "MQFDF", "Caribbean"],
       ["Georgetown", "Guyana", "GYGEO", "Caribbean"], ["Paramaribo", "Suriname", "SRPBM", "Caribbean"],
-
-      // East Coast South America
       ["Santos", "Brazil", "BRSSZ", "East Coast South America"], ["Paranagua", "Brazil", "BRPNG", "East Coast South America"],
       ["Itajai", "Brazil", "BRITJ", "East Coast South America"], ["Navegantes", "Brazil", "BRNVT", "East Coast South America"], ["Itapoa", "Brazil", "BRIOA", "East Coast South America"],
       ["Rio Grande", "Brazil", "BRRIG", "East Coast South America"], ["Rio de Janeiro", "Brazil", "BRRIO", "East Coast South America"],
@@ -1219,8 +1592,6 @@
       ["Manaus", "Brazil", "BRMAO", "East Coast South America"], ["Vila do Conde", "Brazil", "BRVDC", "East Coast South America"],
       ["Buenos Aires", "Argentina", "ARBUE", "East Coast South America"], ["Zarate", "Argentina", "ARZAE", "East Coast South America"],
       ["Rosario", "Argentina", "ARROS", "East Coast South America"], ["Montevideo", "Uruguay", "UYMVD", "East Coast South America"], ["Asuncion", "Paraguay", "PYASU", "East Coast South America"],
-
-      // West Coast South America
       ["San Antonio", "Chile", "CLSAI", "West Coast South America"], ["Valparaiso", "Chile", "CLVAP", "West Coast South America"],
       ["Iquique", "Chile", "CLIQQ", "West Coast South America"], ["Antofagasta", "Chile", "CLANF", "West Coast South America"],
       ["Coronel", "Chile", "CLCNL", "West Coast South America"], ["San Vicente", "Chile", "CLSVE", "West Coast South America"], ["Arica", "Chile", "CLARI", "West Coast South America"],
@@ -1239,6 +1610,13 @@
       const [y, m, d] = isoStr.split("-");
       const dt = new Date(Number(y), Number(m) - 1, Number(d));
       return dt.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+    }
+
+    function toIsoDate(dt) {
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, "0");
+      const d = String(dt.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
     }
 
     function syncDateDisplay(inputId, displayId, fallbackText) {
@@ -1260,7 +1638,6 @@
     dateInput.addEventListener("change", () => syncDateDisplay("dateOfVisit", "dateOfVisitDisplay", "Select date"));
     document.getElementById("nextFollowup").addEventListener("change", () => syncDateDisplay("nextFollowup", "nextFollowupDisplay", "Select date"));
 
-    // Reset / Refresh helper to wipe all form inputs cleanly
     const formEl = document.getElementById("visitForm");
     const statusEl = document.getElementById("status");
     const companyInput = document.getElementById("customerName");
@@ -1283,15 +1660,18 @@
       syncDateDisplay("nextFollowup", "nextFollowupDisplay", "Select date");
     }
 
-    const refreshBtn = document.getElementById("refreshBtn");
     refreshBtn.addEventListener("click", () => {
       refreshBtn.classList.remove("spinning");
       void refreshBtn.offsetWidth;
       refreshBtn.classList.add("spinning");
-      resetAllInputs();
+      if (reportView.style.display === "block") {
+        loadData().then(renderReport);
+      } else {
+        resetAllInputs();
+      }
     });
 
-    // Protect other fields from being overwritten by iOS Safari Contact AutoFill
+    // Protect other fields from iOS Safari AutoFill overwrite
     const protectedIds = ["customerName", "personMet", "designation", "contactEmail"];
     let phoneFocusSnapshot = null;
 
@@ -1330,22 +1710,16 @@
       const seen = new Set();
       const combined = [];
 
-      // 1. Add Google Contacts (if returned by Apps Script People API)
       googleContactsList.forEach((c) => {
         const phone = (c.phone || "").trim();
         if (!phone) return;
         const key = phone.replace(/\D/g, "");
         if (!seen.has(key)) {
           seen.add(key);
-          combined.push({
-            name: (c.name || "Unknown").trim(),
-            subtitle: phone,
-            phone: phone
-          });
+          combined.push({ name: (c.name || "Unknown").trim(), subtitle: phone, phone });
         }
       });
 
-      // 2. Add saved contacts from Google Sheet Visits history
       companyList.forEach((item) => {
         const phone = (item.contactPhone || "").trim();
         if (!phone) return;
@@ -1353,11 +1727,7 @@
         if (!seen.has(key)) {
           seen.add(key);
           const nameLabel = [item.personMet, item.companyName].filter(Boolean).join(" • ") || "Saved Contact";
-          combined.push({
-            name: nameLabel,
-            subtitle: phone,
-            phone: phone
-          });
+          combined.push({ name: nameLabel, subtitle: phone, phone });
         }
       });
 
@@ -1399,7 +1769,6 @@
 
         row.addEventListener("pointerdown", (e) => {
           e.preventDefault();
-          // ONLY fill Contact No. — never touch company, person, designation, or email
           phoneInput.value = c.phone;
           closeContactModal();
         });
@@ -1431,7 +1800,6 @@
 
     document.getElementById("pickContactBtn").addEventListener("click", async () => {
       captureSnapshot();
-      // Native Contact Picker on Android Chrome
       if ("contacts" in navigator && "ContactsManager" in window) {
         try {
           const picked = await navigator.contacts.select(["tel"], { multiple: false });
@@ -1439,43 +1807,283 @@
             phoneInput.value = picked[0].tel[0];
           }
           return;
-        } catch (err) {
-          // Fallback to in-app searchable modal
-        }
+        } catch (err) {}
       }
-      // iOS Safari: open searchable in-app contact picker modal
       openContactModal();
     });
 
-    async function loadCompanies() {
+    // Load Companies, Records & Contacts from Google Sheet
+    async function loadData() {
       if (!SCRIPT_URL || SCRIPT_URL.includes("YOUR_APPS_SCRIPT")) return;
       try {
         const res = await fetch(SCRIPT_URL);
         const data = await res.json();
         if (data.result === "success") {
           if (Array.isArray(data.companies)) companyList = data.companies;
+          if (Array.isArray(data.records)) allRecords = data.records;
           if (Array.isArray(data.contacts)) googleContactsList = data.contacts;
         }
-      } catch (err) {
-        // Silent fail so the form remains usable offline
+      } catch (err) {}
+    }
+
+    loadData();
+
+    // Report Rendering
+    const reportSearch = document.getElementById("reportSearch");
+    reportSearch.addEventListener("input", renderReport);
+
+    function renderBars(containerId, countMap) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = "";
+      const entries = Object.entries(countMap).sort((a, b) => b[1] - a[1]).slice(0, 8);
+      if (entries.length === 0) {
+        el.innerHTML = '<div style="font-size:0.8rem;color:var(--muted);">No data yet</div>';
+        return;
+      }
+      const maxVal = Math.max(...entries.map((e) => e[1]), 1);
+      entries.forEach(([label, val]) => {
+        const pct = Math.round((val / maxVal) * 100);
+        const row = document.createElement("div");
+        row.className = "bar-row";
+        row.innerHTML = `
+          <div class="bar-head"><span>${label}</span><span>${val}</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        `;
+        el.appendChild(row);
+      });
+    }
+
+    function renderReport() {
+      const q = reportSearch.value.trim().toLowerCase();
+      const filtered = q
+        ? allRecords.filter((r) =>
+            [r.customerName, r.personMet, r.sector, r.coscoService, r.pods, r.currentCarriers, r.dateOfVisit]
+              .join(" ")
+              .toLowerCase()
+              .includes(q)
+          )
+        : allRecords;
+
+      let totalTeus = 0;
+      let visitCount = 0;
+      let telecomCount = 0;
+      let rateSum = 0;
+      let rateCount = 0;
+      const companySet = new Set();
+      const sectorTeus = {};
+      const serviceCounts = {};
+
+      filtered.forEach((r) => {
+        const teus = parseFloat(r.monthlyVolume) || 0;
+        totalTeus += teus;
+        if (r.meetingType === "Telecom") telecomCount++;
+        else visitCount++;
+        if (r.customerName) companySet.add(r.customerName.toLowerCase());
+
+        const rate = parseFloat(r.freightRate);
+        if (!isNaN(rate) && rate > 0) {
+          rateSum += rate;
+          rateCount++;
+        }
+
+        const sec = r.sector || "Unspecified";
+        sectorTeus[sec] = (sectorTeus[sec] || 0) + (teus || 1);
+
+        const svc = r.coscoService || "Unspecified";
+        serviceCounts[svc] = (serviceCounts[svc] || 0) + 1;
+      });
+
+      document.getElementById("kpiTotalEntries").textContent = filtered.length;
+      document.getElementById("kpiMeetingSplit").textContent = `${visitCount} Visit • ${telecomCount} Telecom`;
+      document.getElementById("kpiTotalTeus").textContent = Math.round(totalTeus).toLocaleString();
+      document.getElementById("kpiUniqueCompanies").textContent = companySet.size;
+      document.getElementById("kpiAvgRate").textContent = rateCount > 0 ? `$${Math.round(rateSum / rateCount)}` : "—";
+
+      renderBars("reportSectorBars", sectorTeus);
+      renderBars("reportServiceBars", serviceCounts);
+
+      const listEl = document.getElementById("reportInquiryList");
+      listEl.innerHTML = "";
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div style="font-size:0.82rem;color:var(--muted);text-align:center;padding:12px;">No inquiries found.</div>';
+        return;
+      }
+
+      filtered.slice().reverse().forEach((r) => {
+        const card = document.createElement("div");
+        card.className = "inquiry-card";
+        const details = [
+          r.dateOfVisit,
+          r.personMet,
+          r.monthlyVolume ? `${r.monthlyVolume} TEU` : "",
+          r.pods,
+          r.sector,
+          r.freightRate ? `$${r.freightRate}` : ""
+        ].filter(Boolean).join(" • ");
+
+        card.innerHTML = `
+          <div class="inquiry-top">
+            <div class="inquiry-company">${r.customerName || "Unnamed Company"}</div>
+            <div class="inquiry-badge">${r.coscoService || r.meetingType || "Inquiry"}</div>
+          </div>
+          <div class="inquiry-meta">${details}</div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    // Share / Calendar Multi-Date Email Modal
+    const shareBtn = document.getElementById("shareBtn");
+    const shareModal = document.getElementById("shareModal");
+    const closeShareModalBtn = document.getElementById("closeShareModal");
+    const calMonthLabel = document.getElementById("calMonthLabel");
+    const calDaysGrid = document.getElementById("calDaysGrid");
+    const shareSummaryText = document.getElementById("shareSummaryText");
+    const confirmSendReportBtn = document.getElementById("confirmSendReportBtn");
+    const shareStatus = document.getElementById("shareStatus");
+
+    let calCursor = new Date();
+    let selectedDates = new Set([toIsoDate(new Date())]);
+
+    function updateShareSummary() {
+      if (selectedDates.size === 0) {
+        shareSummaryText.textContent = `Select one or more dates to email to ${REPORT_EMAIL}`;
+      } else {
+        const sorted = Array.from(selectedDates).sort();
+        const count = allRecords.filter((r) => selectedDates.has(r.dateOfVisit)).length;
+        shareSummaryText.textContent = `${sorted.length} date(s) selected • ${count} entry(ies) → ${REPORT_EMAIL}`;
       }
     }
 
-    loadCompanies();
+    function renderCalendar() {
+      const year = calCursor.getFullYear();
+      const month = calCursor.getMonth();
+      calMonthLabel.textContent = calCursor.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
 
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const dataDates = new Set(allRecords.map((r) => r.dateOfVisit).filter(Boolean));
+
+      calDaysGrid.innerHTML = "";
+      for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement("div");
+        empty.className = "cal-day empty";
+        calDaysGrid.appendChild(empty);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "cal-day";
+        cell.textContent = day;
+        if (dataDates.has(iso)) cell.classList.add("has-data");
+        if (selectedDates.has(iso)) cell.classList.add("selected");
+
+        cell.addEventListener("click", () => {
+          if (selectedDates.has(iso)) selectedDates.delete(iso);
+          else selectedDates.add(iso);
+          cell.classList.toggle("selected");
+          updateShareSummary();
+        });
+
+        calDaysGrid.appendChild(cell);
+      }
+
+      updateShareSummary();
+    }
+
+    shareBtn.addEventListener("click", () => {
+      shareStatus.textContent = "";
+      shareStatus.className = "";
+      calCursor = new Date();
+      renderCalendar();
+      shareModal.classList.add("open");
+      shareModal.setAttribute("aria-hidden", "false");
+    });
+
+    closeShareModalBtn.addEventListener("click", () => {
+      shareModal.classList.remove("open");
+      shareModal.setAttribute("aria-hidden", "true");
+    });
+
+    shareModal.addEventListener("click", (e) => {
+      if (e.target === shareModal) {
+        shareModal.classList.remove("open");
+        shareModal.setAttribute("aria-hidden", "true");
+      }
+    });
+
+    document.getElementById("calPrevBtn").addEventListener("click", () => {
+      calCursor.setMonth(calCursor.getMonth() - 1);
+      renderCalendar();
+    });
+
+    document.getElementById("calNextBtn").addEventListener("click", () => {
+      calCursor.setMonth(calCursor.getMonth() + 1);
+      renderCalendar();
+    });
+
+    document.getElementById("calTodayBtn").addEventListener("click", () => {
+      selectedDates = new Set([toIsoDate(new Date())]);
+      calCursor = new Date();
+      renderCalendar();
+    });
+
+    document.getElementById("calAllDataBtn").addEventListener("click", () => {
+      selectedDates = new Set(allRecords.map((r) => r.dateOfVisit).filter(Boolean));
+      renderCalendar();
+    });
+
+    document.getElementById("calClearBtn").addEventListener("click", () => {
+      selectedDates.clear();
+      renderCalendar();
+    });
+
+    confirmSendReportBtn.addEventListener("click", async () => {
+      if (selectedDates.size === 0) {
+        shareStatus.textContent = "Please select at least one date.";
+        shareStatus.className = "error";
+        return;
+      }
+
+      confirmSendReportBtn.disabled = true;
+      confirmSendReportBtn.textContent = "Sending Excel...";
+      shareStatus.textContent = "";
+      shareStatus.className = "";
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "sendReport",
+            email: REPORT_EMAIL,
+            dates: Array.from(selectedDates).sort()
+          })
+        });
+        shareStatus.textContent = "Excel report sent to " + REPORT_EMAIL;
+        shareStatus.className = "success";
+      } catch (err) {
+        shareStatus.textContent = "Error sending report. Check your script URL.";
+        shareStatus.className = "error";
+      } finally {
+        confirmSendReportBtn.disabled = false;
+        confirmSendReportBtn.textContent = "Send Excel to Email";
+      }
+    });
+
+    // Company Suggestions
     function renderSuggestions(query) {
       const q = query.trim().toLowerCase();
       suggestionsBox.innerHTML = "";
-
       if (!q) {
         suggestionsBox.classList.remove("open");
         return;
       }
 
-      const matches = companyList.filter((item) =>
-        item.companyName.toLowerCase().includes(q)
-      );
-
+      const matches = companyList.filter((item) => item.companyName.toLowerCase().includes(q));
       if (matches.length === 0) {
         suggestionsBox.classList.remove("open");
         return;
@@ -1484,7 +2092,6 @@
       matches.forEach((item) => {
         const div = document.createElement("div");
         div.className = "suggestion-item";
-
         const title = document.createElement("div");
         title.className = "suggestion-company";
         title.textContent = item.companyName;
@@ -1520,28 +2127,23 @@
     });
 
     companyInput.addEventListener("focus", () => {
-      if (companyInput.value.trim()) {
-        renderSuggestions(companyInput.value);
-      }
+      if (companyInput.value.trim()) renderSuggestions(companyInput.value);
     });
 
+    // Port of Delivery Suggestions
     function updateSectorFromPodValue(rawVal) {
       const firstPort = rawVal.split(",")[0].trim().toLowerCase();
       if (!firstPort) return;
-
       const exactMatch = WORLD_PORTS.find(([name, , code]) =>
         name.toLowerCase() === firstPort || code.toLowerCase() === firstPort
       );
-      if (exactMatch && exactMatch[3]) {
-        sectorSelect.value = exactMatch[3];
-      }
+      if (exactMatch && exactMatch[3]) sectorSelect.value = exactMatch[3];
     }
 
     function renderPodSuggestions() {
       const fullVal = podInput.value;
       const parts = fullVal.split(",");
       const currentTerm = parts[parts.length - 1].trim().toLowerCase();
-
       updateSectorFromPodValue(fullVal);
 
       podBox.innerHTML = "";
@@ -1564,17 +2166,7 @@
       matches.forEach(([name, country, code, sector]) => {
         const div = document.createElement("div");
         div.className = "suggestion-item";
-
-        const title = document.createElement("div");
-        title.className = "suggestion-company";
-        title.textContent = name;
-        div.appendChild(title);
-
-        const meta = document.createElement("div");
-        meta.className = "suggestion-meta";
-        meta.textContent = `${country} • ${code} • ${sector}`;
-        div.appendChild(meta);
-
+        div.innerHTML = `<div class="suggestion-company">${name}</div><div class="suggestion-meta">${country} • ${code} • ${sector}</div>`;
         div.addEventListener("pointerdown", (e) => {
           e.preventDefault();
           const prefixParts = podInput.value.split(",").slice(0, -1).map((p) => p.trim()).filter(Boolean);
@@ -1584,7 +2176,6 @@
           podBox.classList.remove("open");
           podInput.focus();
         });
-
         podBox.appendChild(div);
       });
 
@@ -1605,6 +2196,7 @@
       }
     });
 
+    // Save Entry
     formEl.addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("submitBtn");
@@ -1614,20 +2206,14 @@
       statusEl.textContent = "";
       statusEl.className = "";
 
-      const companyName = companyInput.value.trim();
-      const personMet = document.getElementById("personMet").value.trim();
-      const designation = document.getElementById("designation").value.trim();
-      const contactPhone = document.getElementById("contactPhone").value.trim();
-      const contactEmail = document.getElementById("contactEmail").value.trim();
-
       const payload = {
         dateOfVisit: document.getElementById("dateOfVisit").value,
         meetingType: document.getElementById("meetingType").value,
-        customerName: companyName,
-        personMet: personMet,
-        designation: designation,
-        contactPhone: contactPhone,
-        contactEmail: contactEmail,
+        customerName: companyInput.value.trim(),
+        personMet: document.getElementById("personMet").value.trim(),
+        designation: document.getElementById("designation").value.trim(),
+        contactPhone: document.getElementById("contactPhone").value.trim(),
+        contactEmail: document.getElementById("contactEmail").value.trim(),
         monthlyVolume: document.getElementById("monthlyVolume").value,
         sector: sectorSelect.value,
         coscoService: coscoServiceSelect.value,
@@ -1649,15 +2235,19 @@
           body: JSON.stringify(payload)
         });
 
+        allRecords.push(payload);
         const existingIdx = companyList.findIndex(
-          (item) => item.companyName.toLowerCase() === companyName.toLowerCase()
+          (item) => item.companyName.toLowerCase() === payload.customerName.toLowerCase()
         );
-        const updatedRecord = { companyName, personMet, designation, contactPhone, contactEmail };
-        if (existingIdx >= 0) {
-          companyList[existingIdx] = updatedRecord;
-        } else {
-          companyList.push(updatedRecord);
-        }
+        const updatedRecord = {
+          companyName: payload.customerName,
+          personMet: payload.personMet,
+          designation: payload.designation,
+          contactPhone: payload.contactPhone,
+          contactEmail: payload.contactEmail
+        };
+        if (existingIdx >= 0) companyList[existingIdx] = updatedRecord;
+        else companyList.push(updatedRecord);
 
         resetAllInputs();
         statusEl.textContent = "Saved successfully!";

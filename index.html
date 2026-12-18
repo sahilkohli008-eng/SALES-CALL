@@ -485,14 +485,19 @@
             <label for="coscoService">COSCO Service (Supportable)</label>
             <select id="coscoService">
               <option value="">Select service</option>
-              <option value="MINA">MINA</option>
-              <option value="AGI">AGI</option>
+              <option value="IPE">IPE</option>
+              <option value="EAX8">EAX8</option>
               <option value="AGI2">AGI2</option>
-              <option value="CI1">CI1</option>
-              <option value="EPIC3">EPIC3</option>
-              <option value="AS1">AS1</option>
+              <option value="AGI">AGI</option>
+              <option value="PMX">PMX</option>
               <option value="AIS">AIS</option>
-              <option value="Multiple / Other">Multiple / Other</option>
+              <option value="AS1">AS1</option>
+              <option value="CI1">CI1</option>
+              <option value="CIX3">CIX3</option>
+              <option value="SEI1">SEI1</option>
+              <option value="SEI2">SEI2</option>
+              <option value="MINA">MINA</option>
+              <option value="EPIC3">EPIC3</option>
             </select>
           </div>
           <div class="field">
@@ -511,7 +516,14 @@
           </div>
           <div class="field">
             <label for="tradeLanes">Trade Lanes</label>
-            <input type="text" id="tradeLanes" autocomplete="off" />
+            <select id="tradeLanes">
+              <option value="">Select trade lane</option>
+              <option value="USEC">USEC</option>
+              <option value="LATD">LATD</option>
+              <option value="APTD">APTD</option>
+              <option value="NGS">NGS</option>
+              <option value="ETD">ETD</option>
+            </select>
           </div>
           <div class="field">
             <label for="pods">Port of Delivery</label>
@@ -563,6 +575,35 @@
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzm9TdVDMIPiEt2jTjWZA94UOwUMMp34pf_SJ-NCN5ZMjatHOqQggmK15BJypp94XEa/exec";
     let companyList = [];
+
+    // Service -> Trade Lane mapping from Excel sheet
+    const SERVICE_TO_TRADE = {
+      "IPE": "USEC",
+      "EAX8": "LATD",
+      "AGI2": "APTD",
+      "AGI": "NGS",
+      "PMX": "NGS",
+      "AIS": "NGS",
+      "AS1": "NGS",
+      "CI1": "NGS",
+      "CIX3": "NGS",
+      "SEI1": "NGS",
+      "SEI2": "NGS",
+      "MINA": "ETD",
+      "EPIC3": "ETD"
+    };
+
+    const coscoServiceSelect = document.getElementById("coscoService");
+    const tradeLanesSelect = document.getElementById("tradeLanes");
+
+    coscoServiceSelect.addEventListener("change", () => {
+      const mappedTrade = SERVICE_TO_TRADE[coscoServiceSelect.value];
+      if (mappedTrade) {
+        tradeLanesSelect.value = mappedTrade;
+      } else {
+        tradeLanesSelect.value = "";
+      }
+    });
 
     // Expanded Global Seaport Directory (Name | Country | UN/LOCODE | Sector)
     const WORLD_PORTS = [
@@ -1116,10 +1157,10 @@
         contactInfo: contactInfo,
         monthlyVolume: document.getElementById("monthlyVolume").value,
         sector: sectorSelect.value,
-        coscoService: document.getElementById("coscoService").value,
+        coscoService: coscoServiceSelect.value,
         cargoDescription: document.getElementById("cargoDescription").value.trim(),
         containerSize: document.getElementById("containerSize").value,
-        tradeLanes: document.getElementById("tradeLanes").value.trim(),
+        tradeLanes: tradeLanesSelect.value,
         pods: document.getElementById("pods").value.trim(),
         freightRate: document.getElementById("freightRate").value.trim(),
         currentCarriers: document.getElementById("currentCarriers").value.trim(),

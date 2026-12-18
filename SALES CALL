@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sales Visit Logger</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: rgba(30, 41, 59, 0.72);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --input-bg: rgba(15, 23, 42, 0.65);
+    }
+
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+    body {
+      margin: 0;
+      padding: 20px 16px 40px;
+      background: radial-gradient(circle at top left, #1e293b, #0f172a 60%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    p.subtitle {
+      margin: 0 0 22px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    textarea { resize: vertical; min-height: 70px; }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    button:hover { background: var(--accent-hover); }
+    button:active { transform: scale(0.99); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    #status {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 500;
+      min-height: 20px;
+    }
+
+    .success { color: #4ade80; }
+    .error { color: #f87171; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Customer Visit Entry</h1>
+    <p class="subtitle">Log meeting details directly to Google Sheets</p>
+
+    <form id="visitForm">
+      <div class="grid grid-2">
+        <div>
+          <label for="dateOfVisit">Date of Visit *</label>
+          <input type="date" id="dateOfVisit" required />
+        </div>
+        <div>
+          <label for="meetingType">Meeting Type *</label>
+          <select id="meetingType" required>
+            <option value="Introductory">Introductory</option>
+            <option value="Follow-up">Follow-up</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:14px;">
+        <div>
+          <label for="customerName">Name of the Customer *</label>
+          <input type="text" id="customerName" placeholder="e.g., ABC Exports Pvt Ltd" required />
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:14px;">
+        <div>
+          <label for="personMet">Name of Person Met *</label>
+          <input type="text" id="personMet" required />
+        </div>
+        <div>
+          <label for="designation">Designation</label>
+          <input type="text" id="designation" placeholder="e.g., Logistics Manager" />
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:14px;">
+        <div>
+          <label for="contactInfo">Contact No. & E-Mail Address</label>
+          <input type="text" id="contactInfo" placeholder="e.g., +91 9876543210 | name@company.com" />
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:14px;">
+        <div>
+          <label for="monthlyVolume">Total Monthly Volume (TEUs)</label>
+          <input type="number" id="monthlyVolume" min="0" step="1" placeholder="e.g., 40" />
+        </div>
+        <div>
+          <label for="sector">Sector</label>
+          <input type="text" id="sector" placeholder="e.g., Gulf / Europe / Far East" />
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:14px;">
+        <div>
+          <label for="coscoService">COSCO Service (Supportable)</label>
+          <select id="coscoService">
+            <option value="">Select or type below</option>
+            <option value="MINA">MINA</option>
+            <option value="AGI">AGI</option>
+            <option value="AGI2">AGI2</option>
+            <option value="CI1">CI1</option>
+            <option value="EPIC3">EPIC3</option>
+            <option value="AS1">AS1</option>
+            <option value="AIS">AIS</option>
+            <option value="Multiple / Other">Multiple / Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="containerSize">Primarily moves in</label>
+          <select id="containerSize">
+            <option value="20ft">20ft</option>
+            <option value="40ft">40ft</option>
+            <option value="Both (20ft & 40ft)">Both (20ft & 40ft)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:14px;">
+        <div>
+          <label for="cargoDescription">Cargo Description</label>
+          <input type="text" id="cargoDescription" placeholder="e.g., Tiles, Agro, Chemicals, Cotton" />
+        </div>
+        <div>
+          <label for="tradeLanes">Trade Lanes (descending volume order)</label>
+          <textarea id="tradeLanes" placeholder="1. Far East&#10;2. Middle East&#10;3. Europe"></textarea>
+        </div>
+        <div>
+          <label for="pods">PODs (descending volume order)</label>
+          <textarea id="pods" placeholder="e.g., Jebel Ali, Dammam, Rotterdam, Shanghai"></textarea>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:14px;">
+        <div>
+          <label for="freightRate">Indicative Freight Rate</label>
+          <input type="text" id="freightRate" placeholder="e.g., USD 1,200 / 40HQ" />
+        </div>
+        <div>
+          <label for="nextFollowup">Next Follow-up Visit Date</label>
+          <input type="date" id="nextFollowup" />
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:14px;">
+        <div>
+          <label for="currentCarriers">Current Carriers</label>
+          <input type="text" id="currentCarriers" placeholder="e.g., Maersk, MSC, Hapag" />
+        </div>
+        <div>
+          <label for="currentService">Current Service Loading On</label>
+          <input type="text" id="currentService" placeholder="e.g., ME2, IEX" />
+        </div>
+      </div>
+
+      <button type="submit" id="submitBtn">Save to Google Sheet</button>
+      <div id="status"></div>
+    </form>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "YOUR_APPS_SCRIPT_WEB_APP_URL";
+
+    // Default Date of Visit to today
+    document.getElementById("dateOfVisit").valueAsDate = new Date();
+
+    document.getElementById("visitForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      const status = document.getElementById("status");
+
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+      status.textContent = "";
+      status.className = "";
+
+      const payload = {
+        dateOfVisit: document.getElementById("dateOfVisit").value,
+        meetingType: document.getElementById("meetingType").value,
+        customerName: document.getElementById("customerName").value.trim(),
+        personMet: document.getElementById("personMet").value.trim(),
+        designation: document.getElementById("designation").value.trim(),
+        contactInfo: document.getElementById("contactInfo").value.trim(),
+        monthlyVolume: document.getElementById("monthlyVolume").value,
+        sector: document.getElementById("sector").value.trim(),
+        coscoService: document.getElementById("coscoService").value,
+        cargoDescription: document.getElementById("cargoDescription").value.trim(),
+        containerSize: document.getElementById("containerSize").value,
+        tradeLanes: document.getElementById("tradeLanes").value.trim(),
+        pods: document.getElementById("pods").value.trim(),
+        freightRate: document.getElementById("freightRate").value.trim(),
+        currentCarriers: document.getElementById("currentCarriers").value.trim(),
+        currentService: document.getElementById("currentService").value.trim(),
+        nextFollowup: document.getElementById("nextFollowup").value
+      };
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        status.textContent = "Saved to Google Sheet successfully!";
+        status.className = "success";
+        document.getElementById("visitForm").reset();
+        document.getElementById("dateOfVisit").valueAsDate = new Date();
+      } catch (err) {
+        status.textContent = "Error saving entry. Check your script URL.";
+        status.className = "error";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save to Google Sheet";
+      }
+    });
+  </script>
+</body>
+</html>

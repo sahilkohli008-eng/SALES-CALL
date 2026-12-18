@@ -852,7 +852,7 @@
 
       <div class="header-actions">
         <!-- iOS-style Share Button -->
-        <button type="button" class="icon-btn" id="shareBtn" title="Share Excel report by email" aria-label="Share Excel report">
+        <button type="button" class="icon-btn" id="shareBtn" title="Share report" aria-label="Share report">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
             <polyline points="16 6 12 2 8 6"></polyline>
@@ -1243,7 +1243,7 @@
   <div class="modal-backdrop" id="shareModal" aria-hidden="true">
     <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
       <div class="modal-header">
-        <div class="modal-title" id="shareModalTitle">Email Excel Report</div>
+        <div class="modal-title" id="shareModalTitle">Share report</div>
         <button type="button" class="modal-close" id="closeShareModal" aria-label="Close">&times;</button>
       </div>
       <div class="cal-body">
@@ -1263,7 +1263,7 @@
           <button type="button" class="chip-btn" id="calClearBtn">Clear</button>
         </div>
         <div class="share-summary" id="shareSummaryText">Select one or more dates to email to sahilkohli@dbclogistics.net</div>
-        <button type="button" class="primary-btn" id="confirmSendReportBtn">Send Excel to Email</button>
+        <button type="button" class="primary-btn" id="confirmSendReportBtn">Send</button>
         <div id="shareStatus" style="margin-top:8px;text-align:center;font-size:0.84rem;font-weight:600;min-height:18px;"></div>
       </div>
     </div>
@@ -2048,7 +2048,7 @@
       }
 
       confirmSendReportBtn.disabled = true;
-      confirmSendReportBtn.textContent = "Sending Excel...";
+      confirmSendReportBtn.textContent = "Sending...";
       shareStatus.textContent = "";
       shareStatus.className = "";
 
@@ -2063,14 +2063,14 @@
             dates: Array.from(selectedDates).sort()
           })
         });
-        shareStatus.textContent = "Excel report sent to " + REPORT_EMAIL;
+        shareStatus.textContent = "Shared.";
         shareStatus.className = "success";
       } catch (err) {
         shareStatus.textContent = "Error sending report. Check your script URL.";
         shareStatus.className = "error";
       } finally {
         confirmSendReportBtn.disabled = false;
-        confirmSendReportBtn.textContent = "Send Excel to Email";
+        confirmSendReportBtn.textContent = "Send";
       }
     });
 

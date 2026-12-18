@@ -667,7 +667,81 @@
         <div class="grid-2">
           <div class="field">
             <label for="currentCarriers">Current Carriers</label>
-            <input type="text" id="currentCarriers" autocomplete="off" />
+            <select id="currentCarriers">
+              <option value="">Select</option>
+              <optgroup label="MLOs / Global Carriers">
+                <option value="MSC">MSC</option>
+                <option value="Maersk">Maersk</option>
+                <option value="CMA CGM">CMA CGM</option>
+                <option value="COSCO Shipping">COSCO Shipping</option>
+                <option value="OOCL">OOCL</option>
+                <option value="Hapag-Lloyd">Hapag-Lloyd</option>
+                <option value="ONE (Ocean Network Express)">ONE (Ocean Network Express)</option>
+                <option value="Evergreen Line">Evergreen Line</option>
+                <option value="HMM">HMM</option>
+                <option value="Yang Ming">Yang Ming</option>
+                <option value="ZIM">ZIM</option>
+                <option value="Wan Hai Lines">Wan Hai Lines</option>
+                <option value="PIL (Pacific International Lines)">PIL (Pacific International Lines)</option>
+              </optgroup>
+              <optgroup label="Regional & Feeder Operators">
+                <option value="X-Press Feeders">X-Press Feeders</option>
+                <option value="Unifeeder / DP World">Unifeeder / DP World</option>
+                <option value="SITC">SITC</option>
+                <option value="KMTC">KMTC</option>
+                <option value="Global Feeder Shipping (GFS)">Global Feeder Shipping (GFS)</option>
+                <option value="Emirates Shipping Line (ESL)">Emirates Shipping Line (ESL)</option>
+                <option value="TS Lines">TS Lines</option>
+                <option value="Sinokor">Sinokor</option>
+                <option value="RCL (Regional Container Lines)">RCL (Regional Container Lines)</option>
+                <option value="CULines (China United Lines)">CULines (China United Lines)</option>
+                <option value="Interasia Lines">Interasia Lines</option>
+                <option value="SM Line">SM Line</option>
+                <option value="SCI (Shipping Corporation of India)">SCI (Shipping Corporation of India)</option>
+                <option value="IRISL / HDSL">IRISL / HDSL</option>
+                <option value="Milaha">Milaha</option>
+                <option value="QNL (Qatar Navigation)">QNL (Qatar Navigation)</option>
+                <option value="Bahri">Bahri</option>
+                <option value="Samudera Shipping Line">Samudera Shipping Line</option>
+                <option value="Heung-A Line">Heung-A Line</option>
+                <option value="Namsung Shipping">Namsung Shipping</option>
+                <option value="Bengal Tiger Line (BTL)">Bengal Tiger Line (BTL)</option>
+                <option value="Transworld / Shreyas Shipping">Transworld / Shreyas Shipping</option>
+                <option value="Avana / Unifeeder">Avana / Unifeeder</option>
+                <option value="Grimaldi Lines">Grimaldi Lines</option>
+                <option value="Sinotrans">Sinotrans</option>
+              </optgroup>
+              <optgroup label="Major NVOCCs (India)">
+                <option value="Econship">Econship</option>
+                <option value="Goodrich Maritime">Goodrich Maritime</option>
+                <option value="Perma Shipping Line">Perma Shipping Line</option>
+                <option value="Sarjak Container Lines">Sarjak Container Lines</option>
+                <option value="Lancer Container Lines">Lancer Container Lines</option>
+                <option value="Baggou / BTL">Baggou / BTL</option>
+                <option value="GGlobal Logistics">GGlobal Logistics</option>
+                <option value="AMI Global Logistics">AMI Global Logistics</option>
+                <option value="Forin Container Line">Forin Container Line</option>
+                <option value="MAGIK Cargo">MAGIK Cargo</option>
+                <option value="HUB & Links Logistics">HUB & Links Logistics</option>
+                <option value="Winwin Maritime">Winwin Maritime</option>
+                <option value="United Liner Shipping (ULSS)">United Liner Shipping (ULSS)</option>
+                <option value="King Star Freight">King Star Freight</option>
+                <option value="Teamworld / Teamglobal">Teamworld / Teamglobal</option>
+                <option value="SKY Bliss Shipping">SKY Bliss Shipping</option>
+                <option value="Matrix Freight Systems">Matrix Freight Systems</option>
+                <option value="KN Oceans">KN Oceans</option>
+                <option value="Seashell Logistics">Seashell Logistics</option>
+                <option value="Seaways Shipping & Logistics">Seaways Shipping & Logistics</option>
+                <option value="Sical Logistics">Sical Logistics</option>
+                <option value="Bay Lines">Bay Lines</option>
+                <option value="Blue Water Lines">Blue Water Lines</option>
+                <option value="Maxicon Container Line">Maxicon Container Line</option>
+                <option value="Sea Lead Shipping">Sea Lead Shipping</option>
+                <option value="M-Line">M-Line</option>
+                <option value="BTL / Feeders">BTL / Feeders</option>
+                <option value="Other / Multiple">Other / Multiple</option>
+              </optgroup>
+            </select>
           </div>
           <div class="field">
             <label for="currentService">Current Service</label>
@@ -1318,7 +1392,7 @@
         tradeLanes: tradeLanesSelect.value,
         pods: document.getElementById("pods").value.trim(),
         freightRate: document.getElementById("freightRate").value.trim(),
-        currentCarriers: document.getElementById("currentCarriers").value.trim(),
+        currentCarriers: document.getElementById("currentCarriers").value,
         currentService: document.getElementById("currentService").value.trim(),
         nextFollowup: document.getElementById("nextFollowup").value
       };

@@ -286,8 +286,9 @@
       gap: 8px;
     }
 
-    .phone-row input {
+    .phone-row .clearable-wrap {
       flex: 1 1 auto;
+      min-width: 0;
     }
 
     .contact-btn {
@@ -346,6 +347,56 @@
       -webkit-appearance: none;
       appearance: none;
       transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Small inline clear (×) button wrapper */
+    .clearable-wrap {
+      position: relative;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .clearable-wrap input {
+      padding-right: 32px;
+    }
+
+    .clearable-wrap input[type="search"]::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+      display: none;
+    }
+
+    .clear-x-btn {
+      position: absolute;
+      right: 7px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: var(--btn-surface-hover);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 4;
+      transition: opacity 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .clear-x-btn.show {
+      display: inline-flex;
+    }
+
+    .clear-x-btn:active,
+    .clear-x-btn:hover {
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.28);
     }
 
     input:-webkit-autofill,
@@ -913,7 +964,10 @@
           <div class="grid">
             <div class="field">
               <label for="customerName">Name of the Company<span class="req">*</span></label>
-              <input type="text" id="customerName" name="company_entry" autocomplete="off" data-lpignore="true" required />
+              <div class="clearable-wrap">
+                <input type="text" id="customerName" name="company_entry" autocomplete="off" data-lpignore="true" required />
+                <button type="button" class="clear-x-btn" data-clear="customerName" aria-label="Clear company name">&times;</button>
+              </div>
               <div class="suggestions-box" id="companySuggestions"></div>
               <div class="autofill-hint" id="autofillHint">Auto-filled from previous visit</div>
             </div>
@@ -921,7 +975,10 @@
           <div class="grid-2 mt-10">
             <div class="field">
               <label for="personMet">Person Met<span class="req">*</span></label>
-              <input type="text" id="personMet" name="person_met_entry" autocomplete="off" data-lpignore="true" required />
+              <div class="clearable-wrap">
+                <input type="text" id="personMet" name="person_met_entry" autocomplete="off" data-lpignore="true" required />
+                <button type="button" class="clear-x-btn" data-clear="personMet" aria-label="Clear person met">&times;</button>
+              </div>
             </div>
             <div class="field">
               <label for="designation">Designation</label>
@@ -936,7 +993,10 @@
             <div class="field">
               <label for="contactPhone">Contact No.</label>
               <div class="phone-row">
-                <input type="tel" id="contactPhone" inputmode="tel" autocomplete="tel" />
+                <div class="clearable-wrap">
+                  <input type="tel" id="contactPhone" inputmode="tel" autocomplete="tel" />
+                  <button type="button" class="clear-x-btn" data-clear="contactPhone" aria-label="Clear contact number">&times;</button>
+                </div>
                 <button type="button" class="contact-btn" id="pickContactBtn" title="Search and pick Contact No.">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
@@ -948,7 +1008,10 @@
             </div>
             <div class="field">
               <label for="contactEmail">E-Mail Address</label>
-              <input type="email" id="contactEmail" name="email_entry" inputmode="email" autocomplete="off" data-lpignore="true" />
+              <div class="clearable-wrap">
+                <input type="email" id="contactEmail" name="email_entry" inputmode="email" autocomplete="off" data-lpignore="true" />
+                <button type="button" class="clear-x-btn" data-clear="contactEmail" aria-label="Clear email address">&times;</button>
+              </div>
             </div>
           </div>
         </div>
@@ -959,7 +1022,10 @@
           <div class="grid-compact-left">
             <div class="field">
               <label for="monthlyVolume">Volume (TEUs)</label>
-              <input type="number" id="monthlyVolume" inputmode="numeric" pattern="[0-9]*" min="0" step="1" />
+              <div class="clearable-wrap">
+                <input type="number" id="monthlyVolume" inputmode="numeric" pattern="[0-9]*" min="0" step="1" />
+                <button type="button" class="clear-x-btn" data-clear="monthlyVolume" aria-label="Clear volume">&times;</button>
+              </div>
             </div>
             <div class="field">
               <label for="containerSize">Primarily moves in</label>
@@ -1007,7 +1073,10 @@
           <div class="grid mt-10">
             <div class="field">
               <label for="pods">Port of Delivery</label>
-              <input type="text" id="pods" autocomplete="off" />
+              <div class="clearable-wrap">
+                <input type="text" id="pods" autocomplete="off" />
+                <button type="button" class="clear-x-btn" data-clear="pods" aria-label="Clear port of delivery">&times;</button>
+              </div>
               <div class="suggestions-box" id="podSuggestions"></div>
             </div>
           </div>
@@ -1047,7 +1116,10 @@
             </div>
             <div class="field">
               <label for="cargoDescription">Cargo</label>
-              <input type="text" id="cargoDescription" autocomplete="off" />
+              <div class="clearable-wrap">
+                <input type="text" id="cargoDescription" autocomplete="off" />
+                <button type="button" class="clear-x-btn" data-clear="cargoDescription" aria-label="Clear cargo">&times;</button>
+              </div>
             </div>
           </div>
         </div>
@@ -1156,7 +1228,10 @@
           <div class="grid-compact-left mt-10">
             <div class="field">
               <label for="freightRate">Indicative Rate</label>
-              <input type="number" id="freightRate" inputmode="numeric" pattern="[0-9]*" min="0" step="1" />
+              <div class="clearable-wrap">
+                <input type="number" id="freightRate" inputmode="numeric" pattern="[0-9]*" min="0" step="1" />
+                <button type="button" class="clear-x-btn" data-clear="freightRate" aria-label="Clear indicative rate">&times;</button>
+              </div>
             </div>
             <div class="field">
               <label for="nextFollowup">Next Follow-up</label>
@@ -1182,7 +1257,10 @@
     <!-- VIEW 2: REPORT SUMMARY -->
     <div id="reportView" style="display:none;">
       <div class="field" style="margin-bottom: 12px;">
-        <input type="search" id="reportSearch" placeholder="Search company, port, sector, service..." autocomplete="off" />
+        <div class="clearable-wrap">
+          <input type="search" id="reportSearch" placeholder="Search company, port, sector, service..." autocomplete="off" />
+          <button type="button" class="clear-x-btn" data-clear="reportSearch" aria-label="Clear report search">&times;</button>
+        </div>
       </div>
 
       <div class="kpi-grid">
@@ -1233,7 +1311,10 @@
         <button type="button" class="modal-close" id="closeContactModal" aria-label="Close">&times;</button>
       </div>
       <div class="modal-search-wrap">
-        <input type="search" id="contactSearchInput" placeholder="Search name, company, or number..." autocomplete="off" />
+        <div class="clearable-wrap">
+          <input type="search" id="contactSearchInput" placeholder="Search name, company, or number..." autocomplete="off" />
+          <button type="button" class="clear-x-btn" data-clear="contactSearchInput" aria-label="Clear contact search">&times;</button>
+        </div>
       </div>
       <div class="modal-list" id="contactModalList"></div>
     </div>
@@ -1275,6 +1356,39 @@
     let companyList = [];
     let allRecords = [];
     let googleContactsList = [];
+
+    // Helper: Sync visibility of all inline clear (×) buttons
+    function syncClearButtons() {
+      document.querySelectorAll(".clear-x-btn").forEach((btn) => {
+        const input = document.getElementById(btn.dataset.clear);
+        if (!input) return;
+        btn.classList.toggle("show", input.value.length > 0);
+      });
+    }
+
+    document.querySelectorAll(".clear-x-btn").forEach((btn) => {
+      const targetId = btn.dataset.clear;
+      const input = document.getElementById(targetId);
+      if (!input) return;
+
+      input.addEventListener("input", () => {
+        btn.classList.toggle("show", input.value.length > 0);
+      });
+
+      btn.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        input.value = "";
+        btn.classList.remove("show");
+        if (targetId === "customerName") {
+          autofillHint.classList.remove("show");
+          suggestionsBox.classList.remove("open");
+        } else if (targetId === "pods") {
+          podBox.classList.remove("open");
+        }
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        input.focus();
+      });
+    });
 
     // Theme Toggle
     const htmlEl = document.documentElement;
@@ -1658,6 +1772,7 @@
       dateInput.valueAsDate = new Date();
       syncDateDisplay("dateOfVisit", "dateOfVisitDisplay", "Select date");
       syncDateDisplay("nextFollowup", "nextFollowupDisplay", "Select date");
+      syncClearButtons();
     }
 
     refreshBtn.addEventListener("click", () => {
@@ -1690,6 +1805,7 @@
           el.value = phoneFocusSnapshot[id];
         }
       });
+      syncClearButtons();
     }
 
     const phoneInput = document.getElementById("contactPhone");
@@ -1770,6 +1886,7 @@
         row.addEventListener("pointerdown", (e) => {
           e.preventDefault();
           phoneInput.value = c.phone;
+          syncClearButtons();
           closeContactModal();
         });
 
@@ -1779,6 +1896,7 @@
 
     function openContactModal() {
       contactSearchInput.value = "";
+      syncClearButtons();
       renderContactModalList("");
       contactModal.classList.add("open");
       contactModal.setAttribute("aria-hidden", "false");
@@ -1805,6 +1923,7 @@
           const picked = await navigator.contacts.select(["tel"], { multiple: false });
           if (picked && picked.length > 0 && picked[0].tel && picked[0].tel[0]) {
             phoneInput.value = picked[0].tel[0];
+            syncClearButtons();
           }
           return;
         } catch (err) {}
@@ -2113,6 +2232,7 @@
           document.getElementById("contactEmail").value = item.contactEmail || "";
           autofillHint.classList.add("show");
           suggestionsBox.classList.remove("open");
+          syncClearButtons();
         });
 
         suggestionsBox.appendChild(div);
@@ -2174,6 +2294,7 @@
           podInput.value = prefixParts.join(", ");
           if (sector) sectorSelect.value = sector;
           podBox.classList.remove("open");
+          syncClearButtons();
           podInput.focus();
         });
         podBox.appendChild(div);

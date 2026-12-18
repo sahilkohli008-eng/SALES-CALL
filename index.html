@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Sales Entry" />
-  <meta name="theme-color" content="#0b1120" />
+  <meta name="theme-color" id="themeColorMeta" content="#0b1120" />
   <title>Sales Entry</title>
   <style>
     :root {
@@ -16,12 +16,42 @@
       --border: rgba(255, 255, 255, 0.09);
       --border-focus: #38bdf8;
       --text: #f8fafc;
+      --heading: #ffffff;
       --muted: #94a3b8;
       --label: #cbd5e1;
       --accent: #38bdf8;
       --accent-hover: #0ea5e9;
+      --accent-text: #0b1120;
       --input-bg: #0f172a;
+      --dropdown-bg: #131f37;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      --btn-surface: rgba(255, 255, 255, 0.06);
+      --btn-surface-hover: rgba(255, 255, 255, 0.14);
+      --placeholder: #64748b;
       --radius: 12px;
+      --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    }
+
+    [data-theme="light"] {
+      --bg: #eef2f7;
+      --card: #ffffff;
+      --section-bg: #f8fafc;
+      --border: rgba(15, 23, 42, 0.12);
+      --border-focus: #0284c7;
+      --text: #0f172a;
+      --heading: #0f172a;
+      --muted: #475569;
+      --label: #334155;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-text: #ffffff;
+      --input-bg: #ffffff;
+      --dropdown-bg: #ffffff;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --btn-surface: rgba(15, 23, 42, 0.05);
+      --btn-surface-hover: rgba(15, 23, 42, 0.1);
+      --placeholder: #94a3b8;
+      --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
     }
 
     *, *::before, *::after {
@@ -32,6 +62,11 @@
     html {
       background-color: var(--bg);
       color-scheme: dark;
+      transition: background-color 0.25s ease;
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
     }
 
     html, body {
@@ -43,6 +78,7 @@
       color: var(--text);
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     body {
@@ -57,10 +93,15 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 18px 14px 20px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      box-shadow: var(--shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       margin-bottom: 14px;
     }
 
@@ -69,7 +110,51 @@
       font-size: 1.4rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: #ffffff;
+      color: var(--heading);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--btn-surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:hover,
+    .icon-btn:active {
+      background: var(--btn-surface-hover);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    @keyframes spinOnce {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .icon-btn.spinning svg {
+      animation: spinOnce 0.45s ease;
     }
 
     .section {
@@ -78,6 +163,7 @@
       border-radius: 15px;
       padding: 12px;
       margin-bottom: 12px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .section-title {
@@ -95,14 +181,12 @@
       gap: 10px;
     }
 
-    /* Always 2 compact columns even on mobile */
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
 
-    /* Weighted 2-column row: smaller left box for numeric/short text */
     .grid-compact-left {
       display: grid;
       grid-template-columns: 0.78fr 1.22fr;
@@ -166,7 +250,7 @@
     }
 
     .req {
-      color: #f87171;
+      color: #ef4444;
       margin-left: 2px;
     }
 
@@ -187,20 +271,18 @@
       outline: none;
       -webkit-appearance: none;
       appearance: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* Keep dark theme styling on iOS AutoFill instead of bright yellow */
     input:-webkit-autofill,
     input:-webkit-autofill:hover,
     input:-webkit-autofill:focus {
-      -webkit-box-shadow: 0 0 0 1000px #0f172a inset !important;
-      -webkit-text-fill-color: #f8fafc !important;
-      caret-color: #f8fafc;
+      -webkit-box-shadow: 0 0 0 1000px var(--input-bg) inset !important;
+      -webkit-text-fill-color: var(--text) !important;
+      caret-color: var(--text);
       transition: background-color 5000s ease-in-out 0s;
     }
 
-    /* Refined custom Date Picker wrapper for iOS */
     .date-wrapper {
       position: relative;
       display: flex;
@@ -212,7 +294,7 @@
       background: var(--input-bg);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
     }
 
     .date-wrapper:focus-within {
@@ -230,7 +312,7 @@
     }
 
     .date-display.placeholder {
-      color: #64748b;
+      color: var(--placeholder);
     }
 
     .date-icon {
@@ -254,17 +336,16 @@
       margin: 0;
     }
 
-    /* Custom dropdown arrow for select */
     select {
       padding-right: 30px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-image: var(--select-arrow);
       background-repeat: no-repeat;
       background-position: right 9px center;
       background-size: 15px;
     }
 
     input::placeholder {
-      color: #64748b;
+      color: var(--placeholder);
     }
 
     input:focus,
@@ -277,20 +358,19 @@
       margin-top: 10px;
     }
 
-    /* Custom Suggestion Dropdown (used for Company & Port of Delivery) */
     .suggestions-box {
       display: none;
       position: absolute;
       top: calc(100% + 4px);
       left: 0;
       right: 0;
-      background: #131f37;
+      background: var(--dropdown-bg);
       border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: var(--radius);
       max-height: 210px;
       overflow-y: auto;
       z-index: 50;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.3);
       -webkit-overflow-scrolling: touch;
     }
 
@@ -300,7 +380,7 @@
 
     .suggestion-item {
       padding: 10px 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid var(--border);
       cursor: pointer;
       transition: background 0.15s ease;
     }
@@ -311,7 +391,7 @@
 
     .suggestion-item:active,
     .suggestion-item:hover {
-      background: rgba(56, 189, 248, 0.15);
+      background: rgba(56, 189, 248, 0.14);
     }
 
     .suggestion-company {
@@ -329,7 +409,7 @@
     .autofill-hint {
       display: none;
       font-size: 0.72rem;
-      color: #4ade80;
+      color: #16a34a;
       margin-top: 4px;
     }
 
@@ -342,7 +422,7 @@
       height: 48px;
       margin-top: 4px;
       background: var(--accent);
-      color: #0b1120;
+      color: var(--accent-text);
       border: none;
       border-radius: var(--radius);
       font-size: 0.98rem;
@@ -372,8 +452,10 @@
       min-height: 20px;
     }
 
-    .success { color: #4ade80; }
-    .error { color: #f87171; }
+    .success { color: #16a34a; }
+    .error { color: #dc2626; }
+    html:not([data-theme="light"]) .success { color: #4ade80; }
+    html:not([data-theme="light"]) .error { color: #f87171; }
   </style>
 </head>
 <body>
@@ -381,6 +463,23 @@
   <div class="container">
     <div class="header">
       <h1>Sales Entry</h1>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="refreshBtn" title="Clear form" aria-label="Clear form">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+            <polyline points="21 3 21 9 15 9"></polyline>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="themeToggleBtn" title="Switch dark/light mode" aria-label="Switch dark or light mode">
+          <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg id="themeIconMoon" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
     </div>
 
     <form id="visitForm" autocomplete="off">
@@ -461,7 +560,6 @@
       <div class="section">
         <div class="section-title">Volume & Service Fit</div>
 
-        <!-- Row 1: Volume (compact) | Size -->
         <div class="grid-compact-left">
           <div class="field">
             <label for="monthlyVolume">Volume (TEUs)</label>
@@ -477,7 +575,6 @@
           </div>
         </div>
 
-        <!-- Row 2: COSCO Service | Trade Lane (auto-linked) -->
         <div class="grid-2 mt-10">
           <div class="field">
             <label for="coscoService">COSCO Service</label>
@@ -511,7 +608,6 @@
           </div>
         </div>
 
-        <!-- Row 3: Port of Delivery (full width for search) -->
         <div class="grid mt-10">
           <div class="field">
             <label for="pods">Port of Delivery</label>
@@ -520,7 +616,6 @@
           </div>
         </div>
 
-        <!-- Row 4: Sector (auto-linked) | Cargo Description -->
         <div class="grid-2 mt-10">
           <div class="field">
             <label for="sector">Sector</label>
@@ -604,6 +699,37 @@
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzm9TdVDMIPiEt2jTjWZA94UOwUMMp34pf_SJ-NCN5ZMjatHOqQggmK15BJypp94XEa/exec";
     let companyList = [];
 
+    // Theme Toggle (Dark / Light mode) with persistence
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const themeIconSun = document.getElementById("themeIconSun");
+    const themeIconMoon = document.getElementById("themeIconMoon");
+    const themeColorMeta = document.getElementById("themeColorMeta");
+
+    function applyTheme(theme) {
+      if (theme === "light") {
+        htmlEl.setAttribute("data-theme", "light");
+        themeIconSun.style.display = "none";
+        themeIconMoon.style.display = "block";
+        themeColorMeta.setAttribute("content", "#eef2f7");
+      } else {
+        htmlEl.removeAttribute("data-theme");
+        themeIconSun.style.display = "block";
+        themeIconMoon.style.display = "none";
+        themeColorMeta.setAttribute("content", "#0b1120");
+      }
+      try { localStorage.setItem("salesEntryTheme", theme); } catch (e) {}
+    }
+
+    let savedTheme = "dark";
+    try { savedTheme = localStorage.getItem("salesEntryTheme") || "dark"; } catch (e) {}
+    applyTheme(savedTheme);
+
+    themeToggleBtn.addEventListener("click", () => {
+      const nextTheme = htmlEl.getAttribute("data-theme") === "light" ? "dark" : "light";
+      applyTheme(nextTheme);
+    });
+
     // Service -> Trade Lane mapping from Excel sheet
     const SERVICE_TO_TRADE = {
       "IPE": "USEC",
@@ -626,11 +752,7 @@
 
     coscoServiceSelect.addEventListener("change", () => {
       const mappedTrade = SERVICE_TO_TRADE[coscoServiceSelect.value];
-      if (mappedTrade) {
-        tradeLanesSelect.value = mappedTrade;
-      } else {
-        tradeLanesSelect.value = "";
-      }
+      tradeLanesSelect.value = mappedTrade || "";
     });
 
     // Expanded Global Seaport Directory (Name | Country | UN/LOCODE | Sector)
@@ -901,7 +1023,6 @@
       ["Guanta", "Venezuela", "VEGUT", "West Coast South America"], ["Maracaibo", "Venezuela", "VEMAR", "West Coast South America"]
     ];
 
-    // Format YYYY-MM-DD as "18 Dec 2026"
     function formatDisplayDate(isoStr) {
       if (!isoStr) return "";
       const [y, m, d] = isoStr.split("-");
@@ -921,13 +1042,43 @@
       }
     }
 
-    // Initialize default date to today
     const dateInput = document.getElementById("dateOfVisit");
     dateInput.valueAsDate = new Date();
     syncDateDisplay("dateOfVisit", "dateOfVisitDisplay", "Select date");
 
     dateInput.addEventListener("change", () => syncDateDisplay("dateOfVisit", "dateOfVisitDisplay", "Select date"));
     document.getElementById("nextFollowup").addEventListener("change", () => syncDateDisplay("nextFollowup", "nextFollowupDisplay", "Select date"));
+
+    // Reset / Refresh helper to wipe all form inputs cleanly
+    const formEl = document.getElementById("visitForm");
+    const statusEl = document.getElementById("status");
+    const companyInput = document.getElementById("customerName");
+    const suggestionsBox = document.getElementById("companySuggestions");
+    const autofillHint = document.getElementById("autofillHint");
+    const podInput = document.getElementById("pods");
+    const podBox = document.getElementById("podSuggestions");
+    const sectorSelect = document.getElementById("sector");
+
+    function resetAllInputs() {
+      formEl.reset();
+      autofillHint.classList.remove("show");
+      suggestionsBox.classList.remove("open");
+      podBox.classList.remove("open");
+      statusEl.textContent = "";
+      statusEl.className = "";
+      phoneFocusSnapshot = null;
+      dateInput.valueAsDate = new Date();
+      syncDateDisplay("dateOfVisit", "dateOfVisitDisplay", "Select date");
+      syncDateDisplay("nextFollowup", "nextFollowupDisplay", "Select date");
+    }
+
+    const refreshBtn = document.getElementById("refreshBtn");
+    refreshBtn.addEventListener("click", () => {
+      refreshBtn.classList.remove("spinning");
+      void refreshBtn.offsetWidth;
+      refreshBtn.classList.add("spinning");
+      resetAllInputs();
+    });
 
     // Protect other fields from being overwritten by iOS Safari Contact AutoFill
     const protectedIds = ["customerName", "personMet", "designation", "contactEmail"];
@@ -958,7 +1109,6 @@
     });
     phoneInput.addEventListener("change", restoreIfOverwrittenByAutoFill);
 
-    // Contacts button: ONLY fills Contact No.
     document.getElementById("pickContactBtn").addEventListener("click", async () => {
       captureSnapshot();
       if ("contacts" in navigator && "ContactsManager" in window) {
@@ -975,7 +1125,6 @@
       phoneInput.focus();
     });
 
-    // Load previous companies from Google Sheet
     async function loadCompanies() {
       if (!SCRIPT_URL || SCRIPT_URL.includes("YOUR_APPS_SCRIPT")) return;
       try {
@@ -990,11 +1139,6 @@
     }
 
     loadCompanies();
-
-    // Custom live dropdown suggestions for Name of the Company
-    const companyInput = document.getElementById("customerName");
-    const suggestionsBox = document.getElementById("companySuggestions");
-    const autofillHint = document.getElementById("autofillHint");
 
     function renderSuggestions(query) {
       const q = query.trim().toLowerCase();
@@ -1057,11 +1201,6 @@
         renderSuggestions(companyInput.value);
       }
     });
-
-    // Auto-update Sector dropdown based on Port of Delivery
-    const podInput = document.getElementById("pods");
-    const podBox = document.getElementById("podSuggestions");
-    const sectorSelect = document.getElementById("sector");
 
     function updateSectorFromPodValue(rawVal) {
       const firstPort = rawVal.split(",")[0].trim().toLowerCase();
@@ -1134,7 +1273,6 @@
       if (podInput.value.trim()) renderPodSuggestions();
     });
 
-    // Close dropdowns when tapping outside
     document.addEventListener("click", (e) => {
       if (!e.target.closest("#customerName") && !e.target.closest("#companySuggestions")) {
         suggestionsBox.classList.remove("open");
@@ -1144,16 +1282,14 @@
       }
     });
 
-    // Submit form
-    document.getElementById("visitForm").addEventListener("submit", async (e) => {
+    formEl.addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("submitBtn");
-      const status = document.getElementById("status");
 
       btn.disabled = true;
       btn.textContent = "Saving...";
-      status.textContent = "";
-      status.className = "";
+      statusEl.textContent = "";
+      statusEl.className = "";
 
       const companyName = companyInput.value.trim();
       const personMet = document.getElementById("personMet").value.trim();
@@ -1200,18 +1336,12 @@
           companyList.push(updatedRecord);
         }
 
-        status.textContent = "Saved to Google Sheet successfully!";
-        status.className = "success";
-        document.getElementById("visitForm").reset();
-        autofillHint.classList.remove("show");
-        suggestionsBox.classList.remove("open");
-        podBox.classList.remove("open");
-        dateInput.valueAsDate = new Date();
-        syncDateDisplay("dateOfVisit", "dateOfVisitDisplay", "Select date");
-        syncDateDisplay("nextFollowup", "nextFollowupDisplay", "Select date");
+        resetAllInputs();
+        statusEl.textContent = "Saved to Google Sheet successfully!";
+        statusEl.className = "success";
       } catch (err) {
-        status.textContent = "Error saving entry. Check your script URL.";
-        status.className = "error";
+        statusEl.textContent = "Error saving entry. Check your script URL.";
+        statusEl.className = "error";
       } finally {
         btn.disabled = false;
         btn.textContent = "Save to Google Sheet";

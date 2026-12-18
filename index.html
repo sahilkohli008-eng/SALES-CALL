@@ -564,170 +564,272 @@
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzm9TdVDMIPiEt2jTjWZA94UOwUMMp34pf_SJ-NCN5ZMjatHOqQggmK15BJypp94XEa/exec";
     let companyList = [];
 
-    // Expanded Global Seaport Directory (Name | Country | UN/LOCODE)
+    // Expanded Global Seaport Directory (Name | Country | UN/LOCODE | Sector)
     const WORLD_PORTS = [
-      // Gulf / Middle East / Upper Gulf
-      ["Jebel Ali", "UAE", "AEJEA"], ["Abu Dhabi (Khalifa Port)", "UAE", "AEAUH"], ["Sharjah (Khalid)", "UAE", "AESHJ"], ["Khor Fakkan", "UAE", "AEKLF"],
-      ["Fujairah", "UAE", "AEFJR"], ["Ras Al Khaimah (Saqr)", "UAE", "AERKT"], ["Ajman", "UAE", "AEAJM"], ["Umm Al Quwain", "UAE", "AEQIW"],
-      ["Dammam", "Saudi Arabia", "SADMM"], ["Jubail", "Saudi Arabia", "SAJUB"], ["Ras Al Khair", "Saudi Arabia", "SARAK"],
-      ["Doha (Hamad)", "Qatar", "QADOH"], ["Mesaieed", "Qatar", "QAMES"], ["Ras Laffan", "Qatar", "QARLF"],
-      ["Bahrain (Khalifa Bin Salman)", "Bahrain", "BHBAH"], ["Mina Sulman", "Bahrain", "BHMIN"],
-      ["Shuwaikh", "Kuwait", "KWSWK"], ["Shuaiba", "Kuwait", "KWSAA"], ["Mina Al Ahmadi", "Kuwait", "KWMAA"],
-      ["Sohar", "Oman", "OMSOH"], ["Salalah", "Oman", "OMSLL"], ["Muscat (Sultan Qaboos)", "Oman", "OMMCT"], ["Duqm", "Oman", "OMDQM"],
-      ["Umm Qasr", "Iraq", "IQUQR"], ["Khor Al Zubair", "Iraq", "IQKAZ"], ["Bandar Abbas", "Iran", "IRBND"], ["Bandar Imam Khomeini", "Iran", "IRBKM"], ["Chabahar", "Iran", "IRZBR"], ["Bushehr", "Iran", "IRBUZ"],
+      // Gulf / Middle East
+      ["Jebel Ali", "UAE", "AEJEA", "Gulf / Middle East"], ["Abu Dhabi (Khalifa Port)", "UAE", "AEAUH", "Gulf / Middle East"],
+      ["Sharjah (Khalid)", "UAE", "AESHJ", "Gulf / Middle East"], ["Khor Fakkan", "UAE", "AEKLF", "Gulf / Middle East"],
+      ["Fujairah", "UAE", "AEFJR", "Gulf / Middle East"], ["Ras Al Khaimah (Saqr)", "UAE", "AERKT", "Gulf / Middle East"],
+      ["Ajman", "UAE", "AEAJM", "Gulf / Middle East"], ["Umm Al Quwain", "UAE", "AEQIW", "Gulf / Middle East"],
+      ["Sohar", "Oman", "OMSOH", "Gulf / Middle East"], ["Salalah", "Oman", "OMSLL", "Gulf / Middle East"],
+      ["Muscat (Sultan Qaboos)", "Oman", "OMMCT", "Gulf / Middle East"], ["Duqm", "Oman", "OMDQM", "Gulf / Middle East"],
+      ["Bandar Abbas", "Iran", "IRBND", "Gulf / Middle East"], ["Chabahar", "Iran", "IRZBR", "Gulf / Middle East"],
+
+      // Upper Gulf
+      ["Dammam", "Saudi Arabia", "SADMM", "Upper Gulf"], ["Jubail", "Saudi Arabia", "SAJUB", "Upper Gulf"], ["Ras Al Khair", "Saudi Arabia", "SARAK", "Upper Gulf"],
+      ["Doha (Hamad)", "Qatar", "QADOH", "Upper Gulf"], ["Mesaieed", "Qatar", "QAMES", "Upper Gulf"], ["Ras Laffan", "Qatar", "QARLF", "Upper Gulf"],
+      ["Bahrain (Khalifa Bin Salman)", "Bahrain", "BHBAH", "Upper Gulf"], ["Mina Sulman", "Bahrain", "BHMIN", "Upper Gulf"],
+      ["Shuwaikh", "Kuwait", "KWSWK", "Upper Gulf"], ["Shuaiba", "Kuwait", "KWSAA", "Upper Gulf"], ["Mina Al Ahmadi", "Kuwait", "KWMAA", "Upper Gulf"],
+      ["Umm Qasr", "Iraq", "IQUQR", "Upper Gulf"], ["Khor Al Zubair", "Iraq", "IQKAZ", "Upper Gulf"],
+      ["Bandar Imam Khomeini", "Iran", "IRBKM", "Upper Gulf"], ["Bushehr", "Iran", "IRBUZ", "Upper Gulf"],
 
       // Red Sea
-      ["Jeddah", "Saudi Arabia", "SAJED"], ["Yanbu", "Saudi Arabia", "SAYNB"], ["King Abdullah Port", "Saudi Arabia", "SAKAC"], ["Jizan", "Saudi Arabia", "SAGIZ"],
-      ["Aqaba", "Jordan", "JOAQJ"], ["Sokhna", "Egypt", "EGSOK"], ["Suez", "Egypt", "EGSUZ"], ["Port Sudan", "Sudan", "SDPZU"],
-      ["Aden", "Yemen", "YEADE"], ["Hodeidah", "Yemen", "YEHOD"], ["Djibouti", "Djibouti", "DJJIB"], ["Massawa", "Eritrea", "ERMSW"], ["Berbera", "Somalia", "SOBBO"],
+      ["Jeddah", "Saudi Arabia", "SAJED", "Red Sea"], ["Yanbu", "Saudi Arabia", "SAYNB", "Red Sea"],
+      ["King Abdullah Port", "Saudi Arabia", "SAKAC", "Red Sea"], ["Jizan", "Saudi Arabia", "SAGIZ", "Red Sea"],
+      ["Aqaba", "Jordan", "JOAQJ", "Red Sea"], ["Sokhna", "Egypt", "EGSOK", "Red Sea"], ["Suez", "Egypt", "EGSUZ", "Red Sea"],
+      ["Port Sudan", "Sudan", "SDPZU", "Red Sea"], ["Aden", "Yemen", "YEADE", "Red Sea"], ["Hodeidah", "Yemen", "YEHOD", "Red Sea"],
+      ["Djibouti", "Djibouti", "DJJIB", "Red Sea"], ["Massawa", "Eritrea", "ERMSW", "Red Sea"], ["Berbera", "Somalia", "SOBBO", "Red Sea"],
 
       // Indian Subcontinent
-      ["Mundra", "India", "INMUN"], ["Nhava Sheva (JNPT)", "India", "INNSA"], ["Mumbai", "India", "INBOM"], ["Pipavav", "India", "INPAV"],
-      ["Hazira", "India", "INHZA"], ["Kandla", "India", "INIXY"], ["Dahej", "India", "INDAJ"], ["Bhavnagar", "India", "INBHU"],
-      ["Chennai", "India", "INMAA"], ["Ennore (Kamarajar)", "India", "INENR"], ["Kattupalli", "India", "INKAT"], ["Tuticorin (VOC)", "India", "INTUT"],
-      ["Cochin", "India", "INCOK"], ["Mangalore", "India", "INIXE"], ["Mormugao (Goa)", "India", "INMRM"],
-      ["Visakhapatnam", "India", "INVTZ"], ["Krishnapatnam", "India", "INKRI"], ["Kakinada", "India", "INKAK"], ["Gangavaram", "India", "INGGV"],
-      ["Kolkata", "India", "INCCU"], ["Haldia", "India", "INHAL"], ["Paradip", "India", "INPRT"],
-      ["Colombo", "Sri Lanka", "LKCMB"], ["Hambantota", "Sri Lanka", "LKHBA"], ["Trincomalee", "Sri Lanka", "LKTRR"],
-      ["Chittagong (Chattogram)", "Bangladesh", "BDCGP"], ["Mongla", "Bangladesh", "BDMGL"], ["Pangaon", "Bangladesh", "BDPGN"],
-      ["Karachi", "Pakistan", "PKKHI"], ["Port Qasim", "Pakistan", "PKBQM"], ["Gwadar", "Pakistan", "PKGWD"], ["Male", "Maldives", "MVMLE"],
+      ["Mundra", "India", "INMUN", "Indian Subcontinent"], ["Nhava Sheva (JNPT)", "India", "INNSA", "Indian Subcontinent"],
+      ["Mumbai", "India", "INBOM", "Indian Subcontinent"], ["Pipavav", "India", "INPAV", "Indian Subcontinent"],
+      ["Hazira", "India", "INHZA", "Indian Subcontinent"], ["Kandla", "India", "INIXY", "Indian Subcontinent"],
+      ["Dahej", "India", "INDAJ", "Indian Subcontinent"], ["Bhavnagar", "India", "INBHU", "Indian Subcontinent"],
+      ["Chennai", "India", "INMAA", "Indian Subcontinent"], ["Ennore (Kamarajar)", "India", "INENR", "Indian Subcontinent"],
+      ["Kattupalli", "India", "INKAT", "Indian Subcontinent"], ["Tuticorin (VOC)", "India", "INTUT", "Indian Subcontinent"],
+      ["Cochin", "India", "INCOK", "Indian Subcontinent"], ["Mangalore", "India", "INIXE", "Indian Subcontinent"], ["Mormugao (Goa)", "India", "INMRM", "Indian Subcontinent"],
+      ["Visakhapatnam", "India", "INVTZ", "Indian Subcontinent"], ["Krishnapatnam", "India", "INKRI", "Indian Subcontinent"],
+      ["Kakinada", "India", "INKAK", "Indian Subcontinent"], ["Gangavaram", "India", "INGGV", "Indian Subcontinent"],
+      ["Kolkata", "India", "INCCU", "Indian Subcontinent"], ["Haldia", "India", "INHAL", "Indian Subcontinent"], ["Paradip", "India", "INPRT", "Indian Subcontinent"],
+      ["Colombo", "Sri Lanka", "LKCMB", "Indian Subcontinent"], ["Hambantota", "Sri Lanka", "LKHBA", "Indian Subcontinent"], ["Trincomalee", "Sri Lanka", "LKTRR", "Indian Subcontinent"],
+      ["Chittagong (Chattogram)", "Bangladesh", "BDCGP", "Indian Subcontinent"], ["Mongla", "Bangladesh", "BDMGL", "Indian Subcontinent"], ["Pangaon", "Bangladesh", "BDPGN", "Indian Subcontinent"],
+      ["Karachi", "Pakistan", "PKKHI", "Indian Subcontinent"], ["Port Qasim", "Pakistan", "PKBQM", "Indian Subcontinent"], ["Gwadar", "Pakistan", "PKGWD", "Indian Subcontinent"],
+      ["Male", "Maldives", "MVMLE", "Indian Subcontinent"],
 
       // China
-      ["Shanghai", "China", "CNSHA"], ["Ningbo-Zhoushan", "China", "CNNGB"], ["Shenzhen", "China", "CNSZX"], ["Yantian", "China", "CNYTN"],
-      ["Shekou", "China", "CNSHK"], ["Chiwan", "China", "CNCWN"], ["Da Chan Bay", "China", "CNDCB"],
-      ["Qingdao", "China", "CNTAO"], ["Tianjin (Xingang)", "China", "CNTXG"], ["Xiamen", "China", "CNXMN"],
-      ["Dalian", "China", "CNDLC"], ["Guangzhou (Nansha)", "China", "CNNSA"], ["Huangpu", "China", "CNHPU"],
-      ["Lianyungang", "China", "CNLYG"], ["Fuzhou", "China", "CNFOC"], ["Quanzhou", "China", "CNQZJ"], ["Shantou", "China", "CNSWA"],
-      ["Yantai", "China", "CNYNT"], ["Yingkou", "China", "CNYIK"], ["Rizhao", "China", "CNRZH"], ["Qinhuangdao", "China", "CNSHP"],
-      ["Beihai", "China", "CNBHY"], ["Qinzhou", "China", "CNQZH"], ["Fangcheng", "China", "CNFAN"], ["Zhanjiang", "China", "CNZHA"],
-      ["Zhuhai", "China", "CNZUH"], ["Zhongshan", "China", "CNZSN"], ["Foshan", "China", "CNFOS"], ["Dongguan", "China", "CNDGG"],
-      ["Wenzhou", "China", "CNWNZ"], ["Taizhou", "China", "CNTAZ"], ["Nantong", "China", "CNNTG"], ["Zhangjiagang", "China", "CNZJG"],
-      ["Jiangyin", "China", "CNJIA"], ["Nanjing", "China", "CNNKG"], ["Wuhan", "China", "CNWUH"], ["Chongqing", "China", "CNCKG"],
-      ["Haikou", "China", "CNHAK"], ["Hong Kong", "Hong Kong", "HKHKG"], ["Macau", "Macau", "MOMFM"],
+      ["Shanghai", "China", "CNSHA", "China"], ["Ningbo-Zhoushan", "China", "CNNGB", "China"], ["Shenzhen", "China", "CNSZX", "China"], ["Yantian", "China", "CNYTN", "China"],
+      ["Shekou", "China", "CNSHK", "China"], ["Chiwan", "China", "CNCWN", "China"], ["Da Chan Bay", "China", "CNDCB", "China"],
+      ["Qingdao", "China", "CNTAO", "China"], ["Tianjin (Xingang)", "China", "CNTXG", "China"], ["Xiamen", "China", "CNXMN", "China"],
+      ["Dalian", "China", "CNDLC", "China"], ["Guangzhou (Nansha)", "China", "CNNSA", "China"], ["Huangpu", "China", "CNHPU", "China"],
+      ["Lianyungang", "China", "CNLYG", "China"], ["Fuzhou", "China", "CNFOC", "China"], ["Quanzhou", "China", "CNQZJ", "China"], ["Shantou", "China", "CNSWA", "China"],
+      ["Yantai", "China", "CNYNT", "China"], ["Yingkou", "China", "CNYIK", "China"], ["Rizhao", "China", "CNRZH", "China"], ["Qinhuangdao", "China", "CNSHP", "China"],
+      ["Beihai", "China", "CNBHY", "China"], ["Qinzhou", "China", "CNQZH", "China"], ["Fangcheng", "China", "CNFAN", "China"], ["Zhanjiang", "China", "CNZHA", "China"],
+      ["Zhuhai", "China", "CNZUH", "China"], ["Zhongshan", "China", "CNZSN", "China"], ["Foshan", "China", "CNFOS", "China"], ["Dongguan", "China", "CNDGG", "China"],
+      ["Wenzhou", "China", "CNWNZ", "China"], ["Taizhou", "China", "CNTAZ", "China"], ["Nantong", "China", "CNNTG", "China"], ["Zhangjiagang", "China", "CNZJG", "China"],
+      ["Jiangyin", "China", "CNJIA", "China"], ["Nanjing", "China", "CNNKG", "China"], ["Wuhan", "China", "CNWUH", "China"], ["Chongqing", "China", "CNCKG", "China"],
+      ["Haikou", "China", "CNHAK", "China"], ["Hong Kong", "Hong Kong", "HKHKG", "China"], ["Macau", "Macau", "MOMFM", "China"],
 
       // Far East / North East Asia
-      ["Busan", "South Korea", "KRPUS"], ["Incheon", "South Korea", "KRINC"], ["Gwangyang", "South Korea", "KRKAN"], ["Pyeongtaek", "South Korea", "KRPTK"], ["Ulsan", "South Korea", "KRUSN"],
-      ["Tokyo", "Japan", "JPTYO"], ["Yokohama", "Japan", "JPYOK"], ["Osaka", "Japan", "JPOSA"], ["Kobe", "Japan", "JPUKB"], ["Nagoya", "Japan", "JPNGO"],
-      ["Hakata (Fukuoka)", "Japan", "JPHKT"], ["Moji (Kitakyushu)", "Japan", "JPMOJ"], ["Shimizu", "Japan", "JPSMZ"], ["Sendai", "Japan", "JPSDJ"],
-      ["Tomakomai", "Japan", "JPTMK"], ["Niigata", "Japan", "JPKIJ"], ["Hiroshima", "Japan", "JPHIJ"], ["Naha (Okinawa)", "Japan", "JPNAH"],
-      ["Kaohsiung", "Taiwan", "TWKHH"], ["Keelung", "Taiwan", "TWKEL"], ["Taichung", "Taiwan", "TWTXG"], ["Taipei", "Taiwan", "TWTPE"],
-      ["Vladivostok", "Russia", "RUVVO"], ["Vostochny", "Russia", "RUVYP"], ["Nakhodka", "Russia", "RUNJK"],
+      ["Busan", "South Korea", "KRPUS", "Far East / North East Asia"], ["Incheon", "South Korea", "KRINC", "Far East / North East Asia"],
+      ["Gwangyang", "South Korea", "KRKAN", "Far East / North East Asia"], ["Pyeongtaek", "South Korea", "KRPTK", "Far East / North East Asia"], ["Ulsan", "South Korea", "KRUSN", "Far East / North East Asia"],
+      ["Tokyo", "Japan", "JPTYO", "Far East / North East Asia"], ["Yokohama", "Japan", "JPYOK", "Far East / North East Asia"],
+      ["Osaka", "Japan", "JPOSA", "Far East / North East Asia"], ["Kobe", "Japan", "JPUKB", "Far East / North East Asia"], ["Nagoya", "Japan", "JPNGO", "Far East / North East Asia"],
+      ["Hakata (Fukuoka)", "Japan", "JPHKT", "Far East / North East Asia"], ["Moji (Kitakyushu)", "Japan", "JPMOJ", "Far East / North East Asia"],
+      ["Shimizu", "Japan", "JPSMZ", "Far East / North East Asia"], ["Sendai", "Japan", "JPSDJ", "Far East / North East Asia"],
+      ["Tomakomai", "Japan", "JPTMK", "Far East / North East Asia"], ["Niigata", "Japan", "JPKIJ", "Far East / North East Asia"],
+      ["Hiroshima", "Japan", "JPHIJ", "Far East / North East Asia"], ["Naha (Okinawa)", "Japan", "JPNAH", "Far East / North East Asia"],
+      ["Kaohsiung", "Taiwan", "TWKHH", "Far East / North East Asia"], ["Keelung", "Taiwan", "TWKEL", "Far East / North East Asia"],
+      ["Taichung", "Taiwan", "TWTXG", "Far East / North East Asia"], ["Taipei", "Taiwan", "TWTPE", "Far East / North East Asia"],
+      ["Vladivostok", "Russia", "RUVVO", "Far East / North East Asia"], ["Vostochny", "Russia", "RUVYP", "Far East / North East Asia"], ["Nakhodka", "Russia", "RUNJK", "Far East / North East Asia"],
 
       // South East Asia
-      ["Singapore", "Singapore", "SGSIN"],
-      ["Port Klang", "Malaysia", "MYPKG"], ["Tanjung Pelepas", "Malaysia", "MYTPP"], ["Penang", "Malaysia", "MYPEN"], ["Pasir Gudang", "Malaysia", "MYPGU"],
-      ["Kuantan", "Malaysia", "MYKUA"], ["Bintulu", "Malaysia", "MYBTU"], ["Kota Kinabalu", "Malaysia", "MYBKI"], ["Kuching", "Malaysia", "MYKCH"], ["Sibu", "Malaysia", "MYSBW"],
-      ["Laem Chabang", "Thailand", "THLCH"], ["Bangkok", "Thailand", "THBKK"], ["Songkhla", "Thailand", "THSGZ"], ["Lat Krabang", "Thailand", "THLKR"],
-      ["Ho Chi Minh (Cat Lai)", "Vietnam", "VNSGN"], ["Haiphong", "Vietnam", "VNHPH"], ["Cai Mep", "Vietnam", "VNCME"], ["Da Nang", "Vietnam", "VNDAD"], ["Quy Nhon", "Vietnam", "VNUIH"],
-      ["Jakarta (Tanjung Priok)", "Indonesia", "IDJKT"], ["Surabaya", "Indonesia", "IDSUB"], ["Semarang", "Indonesia", "IDSRG"], ["Belawan (Medan)", "Indonesia", "IDBLW"],
-      ["Makassar", "Indonesia", "IDMAK"], ["Panjang", "Indonesia", "IDPNJ"], ["Palembang", "Indonesia", "IDPLM"], ["Pontianak", "Indonesia", "IDPNK"], ["Batam", "Indonesia", "IDBTH"], ["Balikpapan", "Indonesia", "IDBPN"],
-      ["Manila North", "Philippines", "PHMNN"], ["Manila South", "Philippines", "PHMNS"], ["Manila", "Philippines", "PHMNL"],
-      ["Cebu", "Philippines", "PHCEB"], ["Davao", "Philippines", "PHDVO"], ["Subic Bay", "Philippines", "PHSFS"], ["Batangas", "Philippines", "PHBTG"], ["Cagayan de Oro", "Philippines", "PHCGY"], ["General Santos", "Philippines", "PHGES"],
-      ["Yangon", "Myanmar", "MMRGN"], ["Sihanoukville", "Cambodia", "KHSIH"], ["Phnom Penh", "Cambodia", "KHPNH"], ["Muara", "Brunei", "BNMUA"], ["Dili", "Timor-Leste", "TLDIL"],
+      ["Singapore", "Singapore", "SGSIN", "South East Asia"],
+      ["Port Klang", "Malaysia", "MYPKG", "South East Asia"], ["Tanjung Pelepas", "Malaysia", "MYTPP", "South East Asia"],
+      ["Penang", "Malaysia", "MYPEN", "South East Asia"], ["Pasir Gudang", "Malaysia", "MYPGU", "South East Asia"],
+      ["Kuantan", "Malaysia", "MYKUA", "South East Asia"], ["Bintulu", "Malaysia", "MYBTU", "South East Asia"],
+      ["Kota Kinabalu", "Malaysia", "MYBKI", "South East Asia"], ["Kuching", "Malaysia", "MYKCH", "South East Asia"], ["Sibu", "Malaysia", "MYSBW", "South East Asia"],
+      ["Laem Chabang", "Thailand", "THLCH", "South East Asia"], ["Bangkok", "Thailand", "THBKK", "South East Asia"],
+      ["Songkhla", "Thailand", "THSGZ", "South East Asia"], ["Lat Krabang", "Thailand", "THLKR", "South East Asia"],
+      ["Ho Chi Minh (Cat Lai)", "Vietnam", "VNSGN", "South East Asia"], ["Haiphong", "Vietnam", "VNHPH", "South East Asia"],
+      ["Cai Mep", "Vietnam", "VNCME", "South East Asia"], ["Da Nang", "Vietnam", "VNDAD", "South East Asia"], ["Quy Nhon", "Vietnam", "VNUIH", "South East Asia"],
+      ["Jakarta (Tanjung Priok)", "Indonesia", "IDJKT", "South East Asia"], ["Surabaya", "Indonesia", "IDSUB", "South East Asia"],
+      ["Semarang", "Indonesia", "IDSRG", "South East Asia"], ["Belawan (Medan)", "Indonesia", "IDBLW", "South East Asia"],
+      ["Makassar", "Indonesia", "IDMAK", "South East Asia"], ["Panjang", "Indonesia", "IDPNJ", "South East Asia"],
+      ["Palembang", "Indonesia", "IDPLM", "South East Asia"], ["Pontianak", "Indonesia", "IDPNK", "South East Asia"],
+      ["Batam", "Indonesia", "IDBTH", "South East Asia"], ["Balikpapan", "Indonesia", "IDBPN", "South East Asia"],
+      ["Manila North", "Philippines", "PHMNN", "South East Asia"], ["Manila South", "Philippines", "PHMNS", "South East Asia"], ["Manila", "Philippines", "PHMNL", "South East Asia"],
+      ["Cebu", "Philippines", "PHCEB", "South East Asia"], ["Davao", "Philippines", "PHDVO", "South East Asia"], ["Subic Bay", "Philippines", "PHSFS", "South East Asia"],
+      ["Batangas", "Philippines", "PHBTG", "South East Asia"], ["Cagayan de Oro", "Philippines", "PHCGY", "South East Asia"], ["General Santos", "Philippines", "PHGES", "South East Asia"],
+      ["Yangon", "Myanmar", "MMRGN", "South East Asia"], ["Sihanoukville", "Cambodia", "KHSIH", "South East Asia"],
+      ["Phnom Penh", "Cambodia", "KHPNH", "South East Asia"], ["Muara", "Brunei", "BNMUA", "South East Asia"], ["Dili", "Timor-Leste", "TLDIL", "South East Asia"],
 
       // Australia & New Zealand
-      ["Melbourne", "Australia", "AUMEL"], ["Sydney (Port Botany)", "Australia", "AUSYD"], ["Brisbane", "Australia", "AUBNE"],
-      ["Fremantle (Perth)", "Australia", "AUFRE"], ["Adelaide", "Australia", "AUADL"], ["Darwin", "Australia", "AUDRW"],
-      ["Townsville", "Australia", "AUTSV"], ["Burnie", "Australia", "AUBWT"], ["Bell Bay", "Australia", "AUBEL"], ["Hobart", "Australia", "AUHBA"], ["Port Kembla", "Australia", "AUPKL"],
-      ["Auckland", "New Zealand", "NZAKL"], ["Tauranga", "New Zealand", "NZTRG"], ["Lyttelton (Christchurch)", "New Zealand", "NZLYT"],
-      ["Wellington", "New Zealand", "NZWLG"], ["Napier", "New Zealand", "NZNPE"], ["Port Chalmers (Dunedin)", "New Zealand", "NZPOE"], ["Nelson", "New Zealand", "NZNSN"], ["New Plymouth", "New Zealand", "NZNPL"], ["Timaru", "New Zealand", "NZTIU"], ["Bluff", "New Zealand", "NZBLU"],
+      ["Melbourne", "Australia", "AUMEL", "Australia & New Zealand"], ["Sydney (Port Botany)", "Australia", "AUSYD", "Australia & New Zealand"],
+      ["Brisbane", "Australia", "AUBNE", "Australia & New Zealand"], ["Fremantle (Perth)", "Australia", "AUFRE", "Australia & New Zealand"],
+      ["Adelaide", "Australia", "AUADL", "Australia & New Zealand"], ["Darwin", "Australia", "AUDRW", "Australia & New Zealand"],
+      ["Townsville", "Australia", "AUTSV", "Australia & New Zealand"], ["Burnie", "Australia", "AUBWT", "Australia & New Zealand"],
+      ["Bell Bay", "Australia", "AUBEL", "Australia & New Zealand"], ["Hobart", "Australia", "AUHBA", "Australia & New Zealand"], ["Port Kembla", "Australia", "AUPKL", "Australia & New Zealand"],
+      ["Auckland", "New Zealand", "NZAKL", "Australia & New Zealand"], ["Tauranga", "New Zealand", "NZTRG", "Australia & New Zealand"],
+      ["Lyttelton (Christchurch)", "New Zealand", "NZLYT", "Australia & New Zealand"], ["Wellington", "New Zealand", "NZWLG", "Australia & New Zealand"],
+      ["Napier", "New Zealand", "NZNPE", "Australia & New Zealand"], ["Port Chalmers (Dunedin)", "New Zealand", "NZPOE", "Australia & New Zealand"],
+      ["Nelson", "New Zealand", "NZNSN", "Australia & New Zealand"], ["New Plymouth", "New Zealand", "NZNPL", "Australia & New Zealand"],
+      ["Timaru", "New Zealand", "NZTIU", "Australia & New Zealand"], ["Bluff", "New Zealand", "NZBLU", "Australia & New Zealand"],
 
       // Oceania & Pacific Islands
-      ["Suva", "Fiji", "FJSUV"], ["Lautoka", "Fiji", "FJLTK"], ["Port Moresby", "Papua New Guinea", "PGPOM"], ["Lae", "Papua New Guinea", "PGLAE"],
-      ["Noumea", "New Caledonia", "NCNOU"], ["Papeete", "French Polynesia", "PFPPT"], ["Apia", "Samoa", "WSAPW"], ["Pago Pago", "American Samoa", "ASPPG"],
-      ["Nuku'alofa", "Tonga", "TOTBU"], ["Port Vila", "Vanuatu", "VUVLI"], ["Honiara", "Solomon Islands", "SBHIR"], ["Apra (Guam)", "Guam", "GUGUM"],
+      ["Suva", "Fiji", "FJSUV", "Oceania & Pacific Islands"], ["Lautoka", "Fiji", "FJLTK", "Oceania & Pacific Islands"],
+      ["Port Moresby", "Papua New Guinea", "PGPOM", "Oceania & Pacific Islands"], ["Lae", "Papua New Guinea", "PGLAE", "Oceania & Pacific Islands"],
+      ["Noumea", "New Caledonia", "NCNOU", "Oceania & Pacific Islands"], ["Papeete", "French Polynesia", "PFPPT", "Oceania & Pacific Islands"],
+      ["Apia", "Samoa", "WSAPW", "Oceania & Pacific Islands"], ["Pago Pago", "American Samoa", "ASPPG", "Oceania & Pacific Islands"],
+      ["Nuku'alofa", "Tonga", "TOTBU", "Oceania & Pacific Islands"], ["Port Vila", "Vanuatu", "VUVLI", "Oceania & Pacific Islands"],
+      ["Honiara", "Solomon Islands", "SBHIR", "Oceania & Pacific Islands"], ["Apra (Guam)", "Guam", "GUGUM", "Oceania & Pacific Islands"],
 
       // North Europe & Europe
-      ["Rotterdam", "Netherlands", "NLRTM"], ["Amsterdam", "Netherlands", "NLAMS"], ["Vlissingen", "Netherlands", "NLVLI"],
-      ["Antwerp", "Belgium", "BEANR"], ["Zeebrugge", "Belgium", "BEZEE"], ["Ghent", "Belgium", "BEGNE"],
-      ["Hamburg", "Germany", "DEHAM"], ["Bremerhaven", "Germany", "DEBRV"], ["Wilhelmshaven", "Germany", "DEWVN"], ["Bremen", "Germany", "DEBRE"], ["Cuxhaven", "Germany", "DECUX"],
-      ["Felixstowe", "United Kingdom", "GBFXT"], ["London Gateway", "United Kingdom", "GBLGP"], ["Southampton", "United Kingdom", "GBSOU"],
-      ["Liverpool", "United Kingdom", "GBLIV"], ["Tilbury", "United Kingdom", "GBTIL"], ["Bristol", "United Kingdom", "GBBRS"], ["Grangemouth", "United Kingdom", "GBGRG"], ["Belfast", "United Kingdom", "GBBEL"], ["Teesport", "United Kingdom", "GBTEE"], ["Immingham", "United Kingdom", "GBIMM"], ["Hull", "United Kingdom", "GBHUL"],
-      ["Le Havre", "France", "FRLEH"], ["Dunkirk", "France", "FRDKK"], ["Montoir (Nantes)", "France", "FRMTX"], ["Bordeaux", "France", "FRBOD"], ["Rouen", "France", "FRURO"],
-      ["Dublin", "Ireland", "IEDUB"], ["Cork", "Ireland", "IEORK"], ["Waterford", "Ireland", "IEWAT"],
-      ["Gothenburg", "Sweden", "SEGOT"], ["Stockholm", "Sweden", "SESTO"], ["Helsingborg", "Sweden", "SEHEL"], ["Malmo", "Sweden", "SEMMA"], ["Gavle", "Sweden", "SEGVX"],
-      ["Aarhus", "Denmark", "DKAAR"], ["Copenhagen", "Denmark", "DKCPH"], ["Fredericia", "Denmark", "DKFRC"], ["Esbjerg", "Denmark", "DKEBJ"],
-      ["Oslo", "Norway", "NOOSL"], ["Bergen", "Norway", "NOBGO"], ["Stavanger", "Norway", "NOSVG"], ["Trondheim", "Norway", "NOTRD"], ["Kristiansand", "Norway", "NOKRS"],
-      ["Bilbao", "Spain", "ESBIO"], ["Vigo", "Spain", "ESVGO"], ["Gijon", "Spain", "ESGIJ"], ["Lisbon", "Portugal", "PTLIS"], ["Leixoes (Porto)", "Portugal", "PTLEI"], ["Sines", "Portugal", "PTSIE"], ["Setubal", "Portugal", "PTSET"], ["Reykjavik", "Iceland", "ISREY"],
+      ["Rotterdam", "Netherlands", "NLRTM", "North Europe"], ["Amsterdam", "Netherlands", "NLAMS", "North Europe"], ["Vlissingen", "Netherlands", "NLVLI", "North Europe"],
+      ["Antwerp", "Belgium", "BEANR", "North Europe"], ["Zeebrugge", "Belgium", "BEZEE", "North Europe"], ["Ghent", "Belgium", "BEGNE", "North Europe"],
+      ["Hamburg", "Germany", "DEHAM", "North Europe"], ["Bremerhaven", "Germany", "DEBRV", "North Europe"],
+      ["Wilhelmshaven", "Germany", "DEWVN", "North Europe"], ["Bremen", "Germany", "DEBRE", "North Europe"], ["Cuxhaven", "Germany", "DECUX", "North Europe"],
+      ["Felixstowe", "United Kingdom", "GBFXT", "North Europe"], ["London Gateway", "United Kingdom", "GBLGP", "North Europe"],
+      ["Southampton", "United Kingdom", "GBSOU", "North Europe"], ["Liverpool", "United Kingdom", "GBLIV", "North Europe"],
+      ["Tilbury", "United Kingdom", "GBTIL", "North Europe"], ["Bristol", "United Kingdom", "GBBRS", "North Europe"],
+      ["Grangemouth", "United Kingdom", "GBGRG", "North Europe"], ["Belfast", "United Kingdom", "GBBEL", "North Europe"],
+      ["Teesport", "United Kingdom", "GBTEE", "North Europe"], ["Immingham", "United Kingdom", "GBIMM", "North Europe"], ["Hull", "United Kingdom", "GBHUL", "North Europe"],
+      ["Le Havre", "France", "FRLEH", "North Europe"], ["Dunkirk", "France", "FRDKK", "North Europe"],
+      ["Montoir (Nantes)", "France", "FRMTX", "North Europe"], ["Bordeaux", "France", "FRBOD", "North Europe"], ["Rouen", "France", "FRURO", "North Europe"],
+      ["Dublin", "Ireland", "IEDUB", "Europe"], ["Cork", "Ireland", "IEORK", "Europe"], ["Waterford", "Ireland", "IEWAT", "Europe"],
+      ["Gothenburg", "Sweden", "SEGOT", "North Europe"], ["Stockholm", "Sweden", "SESTO", "North Europe"],
+      ["Helsingborg", "Sweden", "SEHEL", "North Europe"], ["Malmo", "Sweden", "SEMMA", "North Europe"], ["Gavle", "Sweden", "SEGVX", "North Europe"],
+      ["Aarhus", "Denmark", "DKAAR", "North Europe"], ["Copenhagen", "Denmark", "DKCPH", "North Europe"],
+      ["Fredericia", "Denmark", "DKFRC", "North Europe"], ["Esbjerg", "Denmark", "DKEBJ", "North Europe"],
+      ["Oslo", "Norway", "NOOSL", "North Europe"], ["Bergen", "Norway", "NOBGO", "North Europe"],
+      ["Stavanger", "Norway", "NOSVG", "North Europe"], ["Trondheim", "Norway", "NOTRD", "North Europe"], ["Kristiansand", "Norway", "NOKRS", "North Europe"],
+      ["Bilbao", "Spain", "ESBIO", "Europe"], ["Vigo", "Spain", "ESVGO", "Europe"], ["Gijon", "Spain", "ESGIJ", "Europe"],
+      ["Lisbon", "Portugal", "PTLIS", "Europe"], ["Leixoes (Porto)", "Portugal", "PTLEI", "Europe"],
+      ["Sines", "Portugal", "PTSIE", "Europe"], ["Setubal", "Portugal", "PTSET", "Europe"], ["Reykjavik", "Iceland", "ISREY", "Europe"],
 
       // Black Sea & Baltic
-      ["Gdansk", "Poland", "PLGDN"], ["Gdynia", "Poland", "PLGDY"], ["Szczecin", "Poland", "PLSZZ"],
-      ["Helsinki", "Finland", "FIHEL"], ["Kotka", "Finland", "FIKTK"], ["Turku", "Finland", "FITKU"], ["Rauma", "Finland", "FIRAU"],
-      ["Klaipeda", "Lithuania", "LTKLJ"], ["Riga", "Latvia", "LVRIX"], ["Ventspils", "Latvia", "LVVNT"], ["Tallinn (Muuga)", "Estonia", "EETLL"],
-      ["St. Petersburg", "Russia", "RULED"], ["Kaliningrad", "Russia", "RUKGD"], ["Novorossiysk", "Russia", "RUNVS"],
-      ["Constanta", "Romania", "ROCND"], ["Varna", "Bulgaria", "BGVAR"], ["Burgas", "Bulgaria", "BGBOJ"],
-      ["Odesa", "Ukraine", "UAODS"], ["Chornomorsk", "Ukraine", "UAILK"], ["Poti", "Georgia", "GEPTI"], ["Batumi", "Georgia", "GEBUS"], ["Samsun", "Turkey", "TRSSX"],
+      ["Gdansk", "Poland", "PLGDN", "Black Sea & Baltic"], ["Gdynia", "Poland", "PLGDY", "Black Sea & Baltic"], ["Szczecin", "Poland", "PLSZZ", "Black Sea & Baltic"],
+      ["Helsinki", "Finland", "FIHEL", "Black Sea & Baltic"], ["Kotka", "Finland", "FIKTK", "Black Sea & Baltic"],
+      ["Turku", "Finland", "FITKU", "Black Sea & Baltic"], ["Rauma", "Finland", "FIRAU", "Black Sea & Baltic"],
+      ["Klaipeda", "Lithuania", "LTKLJ", "Black Sea & Baltic"], ["Riga", "Latvia", "LVRIX", "Black Sea & Baltic"],
+      ["Ventspils", "Latvia", "LVVNT", "Black Sea & Baltic"], ["Tallinn (Muuga)", "Estonia", "EETLL", "Black Sea & Baltic"],
+      ["St. Petersburg", "Russia", "RULED", "Black Sea & Baltic"], ["Kaliningrad", "Russia", "RUKGD", "Black Sea & Baltic"], ["Novorossiysk", "Russia", "RUNVS", "Black Sea & Baltic"],
+      ["Constanta", "Romania", "ROCND", "Black Sea & Baltic"], ["Varna", "Bulgaria", "BGVAR", "Black Sea & Baltic"], ["Burgas", "Bulgaria", "BGBOJ", "Black Sea & Baltic"],
+      ["Odesa", "Ukraine", "UAODS", "Black Sea & Baltic"], ["Chornomorsk", "Ukraine", "UAILK", "Black Sea & Baltic"],
+      ["Poti", "Georgia", "GEPTI", "Black Sea & Baltic"], ["Batumi", "Georgia", "GEBUS", "Black Sea & Baltic"], ["Samsun", "Turkey", "TRSSX", "Black Sea & Baltic"],
 
       // Mediterranean
-      ["Valencia", "Spain", "ESVLC"], ["Barcelona", "Spain", "ESBCN"], ["Algeciras", "Spain", "ESALG"], ["Malaga", "Spain", "ESAGP"], ["Tarragona", "Spain", "ESTAR"], ["Alicante", "Spain", "ESALC"], ["Cartagena", "Spain", "ESCAR"],
-      ["Fos-sur-Mer", "France", "FRFOS"], ["Marseille", "France", "FRMRS"], ["Sete", "France", "FRSET"],
-      ["Genoa", "Italy", "ITGOA"], ["La Spezia", "Italy", "ITSPE"], ["Gioia Tauro", "Italy", "ITGIT"], ["Livorno", "Italy", "ITLIV"],
-      ["Trieste", "Italy", "ITTRS"], ["Venice", "Italy", "ITVCE"], ["Naples", "Italy", "ITNAP"], ["Salerno", "Italy", "ITSAL"], ["Ravenna", "Italy", "ITRAN"], ["Ancona", "Italy", "ITAOI"], ["Bari", "Italy", "ITBRI"], ["Cagliari", "Italy", "ITCAG"], ["Palermo", "Italy", "ITPMO"], ["Savona", "Italy", "ITSVN"],
-      ["Piraeus", "Greece", "GRPIR"], ["Thessaloniki", "Greece", "GRSKG"], ["Heraklion", "Greece", "GRHER"],
-      ["Mersin", "Turkey", "TRMER"], ["Ambarli (Istanbul)", "Turkey", "TRAMB"], ["Izmir", "Turkey", "TRIZM"], ["Gebze", "Turkey", "TRGEB"], ["Aliaga", "Turkey", "TRALI"], ["Iskenderun", "Turkey", "TRISK"], ["Antalya", "Turkey", "TRAYT"], ["Gemlik", "Turkey", "TRGEM"], ["Yarimca", "Turkey", "TRYAR"],
-      ["Port Said", "Egypt", "EGPSD"], ["Alexandria", "Egypt", "EGALY"], ["El Dekheila", "Egypt", "EGEDK"], ["Damietta", "Egypt", "EGDAM"],
-      ["Ashdod", "Israel", "ILASH"], ["Haifa", "Israel", "ILHFA"], ["Beirut", "Lebanon", "LBBEY"], ["Tripoli", "Lebanon", "LBKYE"], ["Lattakia", "Syria", "SYLTK"],
-      ["Koper", "Slovenia", "SIKOP"], ["Rijeka", "Croatia", "HRRJK"], ["Ploce", "Croatia", "HRPLE"], ["Bar", "Montenegro", "MEBAR"], ["Durres", "Albania", "ALDRZ"],
-      ["Limassol", "Cyprus", "CYLMS"], ["Malta (Marsaxlokk)", "Malta", "MTMAR"],
+      ["Valencia", "Spain", "ESVLC", "Mediterranean"], ["Barcelona", "Spain", "ESBCN", "Mediterranean"], ["Algeciras", "Spain", "ESALG", "Mediterranean"],
+      ["Malaga", "Spain", "ESAGP", "Mediterranean"], ["Tarragona", "Spain", "ESTAR", "Mediterranean"], ["Alicante", "Spain", "ESALC", "Mediterranean"], ["Cartagena", "Spain", "ESCAR", "Mediterranean"],
+      ["Fos-sur-Mer", "France", "FRFOS", "Mediterranean"], ["Marseille", "France", "FRMRS", "Mediterranean"], ["Sete", "France", "FRSET", "Mediterranean"],
+      ["Genoa", "Italy", "ITGOA", "Mediterranean"], ["La Spezia", "Italy", "ITSPE", "Mediterranean"], ["Gioia Tauro", "Italy", "ITGIT", "Mediterranean"],
+      ["Livorno", "Italy", "ITLIV", "Mediterranean"], ["Trieste", "Italy", "ITTRS", "Mediterranean"], ["Venice", "Italy", "ITVCE", "Mediterranean"],
+      ["Naples", "Italy", "ITNAP", "Mediterranean"], ["Salerno", "Italy", "ITSAL", "Mediterranean"], ["Ravenna", "Italy", "ITRAN", "Mediterranean"],
+      ["Ancona", "Italy", "ITAOI", "Mediterranean"], ["Bari", "Italy", "ITBRI", "Mediterranean"], ["Cagliari", "Italy", "ITCAG", "Mediterranean"],
+      ["Palermo", "Italy", "ITPMO", "Mediterranean"], ["Savona", "Italy", "ITSVN", "Mediterranean"],
+      ["Piraeus", "Greece", "GRPIR", "Mediterranean"], ["Thessaloniki", "Greece", "GRSKG", "Mediterranean"], ["Heraklion", "Greece", "GRHER", "Mediterranean"],
+      ["Mersin", "Turkey", "TRMER", "Mediterranean"], ["Ambarli (Istanbul)", "Turkey", "TRAMB", "Mediterranean"], ["Izmir", "Turkey", "TRIZM", "Mediterranean"],
+      ["Gebze", "Turkey", "TRGEB", "Mediterranean"], ["Aliaga", "Turkey", "TRALI", "Mediterranean"], ["Iskenderun", "Turkey", "TRISK", "Mediterranean"],
+      ["Antalya", "Turkey", "TRAYT", "Mediterranean"], ["Gemlik", "Turkey", "TRGEM", "Mediterranean"], ["Yarimca", "Turkey", "TRYAR", "Mediterranean"],
+      ["Port Said", "Egypt", "EGPSD", "Mediterranean"], ["Alexandria", "Egypt", "EGALY", "Mediterranean"], ["El Dekheila", "Egypt", "EGEDK", "Mediterranean"], ["Damietta", "Egypt", "EGDAM", "Mediterranean"],
+      ["Ashdod", "Israel", "ILASH", "Mediterranean"], ["Haifa", "Israel", "ILHFA", "Mediterranean"], ["Beirut", "Lebanon", "LBBEY", "Mediterranean"],
+      ["Tripoli", "Lebanon", "LBKYE", "Mediterranean"], ["Lattakia", "Syria", "SYLTK", "Mediterranean"],
+      ["Koper", "Slovenia", "SIKOP", "Mediterranean"], ["Rijeka", "Croatia", "HRRJK", "Mediterranean"], ["Ploce", "Croatia", "HRPLE", "Mediterranean"],
+      ["Bar", "Montenegro", "MEBAR", "Mediterranean"], ["Durres", "Albania", "ALDRZ", "Mediterranean"],
+      ["Limassol", "Cyprus", "CYLMS", "Mediterranean"], ["Malta (Marsaxlokk)", "Malta", "MTMAR", "Mediterranean"],
 
       // North Africa
-      ["Tangier Med", "Morocco", "MAPTM"], ["Casablanca", "Morocco", "MACAS"], ["Agadir", "Morocco", "MAAGA"],
-      ["Algiers", "Algeria", "DZALG"], ["Oran", "Algeria", "DZORN"], ["Bejaia", "Algeria", "DZBJA"], ["Skikda", "Algeria", "DZSKI"], ["Annaba", "Algeria", "DZAAE"],
-      ["Tunis (Rades)", "Tunisia", "TNRAD"], ["Sfax", "Tunisia", "TNSFA"], ["Sousse", "Tunisia", "TNSUS"],
-      ["Tripoli", "Libya", "LYTIP"], ["Misurata", "Libya", "LYMRA"], ["Benghazi", "Libya", "LYBEN"], ["Khoms", "Libya", "LYKHO"],
+      ["Tangier Med", "Morocco", "MAPTM", "North Africa"], ["Casablanca", "Morocco", "MACAS", "North Africa"], ["Agadir", "Morocco", "MAAGA", "North Africa"],
+      ["Algiers", "Algeria", "DZALG", "North Africa"], ["Oran", "Algeria", "DZORN", "North Africa"], ["Bejaia", "Algeria", "DZBJA", "North Africa"],
+      ["Skikda", "Algeria", "DZSKI", "North Africa"], ["Annaba", "Algeria", "DZAAE", "North Africa"],
+      ["Tunis (Rades)", "Tunisia", "TNRAD", "North Africa"], ["Sfax", "Tunisia", "TNSFA", "North Africa"], ["Sousse", "Tunisia", "TNSUS", "North Africa"],
+      ["Tripoli", "Libya", "LYTIP", "North Africa"], ["Misurata", "Libya", "LYMRA", "North Africa"], ["Benghazi", "Libya", "LYBEN", "North Africa"], ["Khoms", "Libya", "LYKHO", "North Africa"],
 
       // West Africa
-      ["Lagos (Apapa)", "Nigeria", "NGLOS"], ["Tin Can Island", "Nigeria", "NGTIN"], ["Onne", "Nigeria", "NGONN"], ["Lekki", "Nigeria", "NGLKE"], ["Calabar", "Nigeria", "NGCBQ"],
-      ["Tema", "Ghana", "GHTEM"], ["Takoradi", "Ghana", "GHTKD"], ["Abidjan", "Ivory Coast", "CIABJ"], ["San Pedro", "Ivory Coast", "CISPY"],
-      ["Dakar", "Senegal", "SNDKR"], ["Lome", "Togo", "TGLFW"], ["Cotonou", "Benin", "BJCOO"], ["Douala", "Cameroon", "CMDLA"], ["Kribi", "Cameroon", "CMKBI"],
-      ["Pointe-Noire", "Congo", "CGPNR"], ["Matadi", "DR Congo", "CDMAT"], ["Libreville (Owendo)", "Gabon", "GAOWE"], ["Malabo", "Equatorial Guinea", "GQSSG"],
-      ["Conakry", "Guinea", "GNCKY"], ["Freetown", "Sierra Leone", "SLFNA"], ["Monrovia", "Liberia", "LRMLW"], ["Banjul", "Gambia", "GMBJL"], ["Nouakchott", "Mauritania", "MRNKC"], ["Mindelo", "Cape Verde", "CVMIN"],
-      ["Luanda", "Angola", "AOLAD"], ["Lobito", "Angola", "AOLOB"], ["Namibe", "Angola", "AOMSZ"],
+      ["Lagos (Apapa)", "Nigeria", "NGLOS", "West Africa"], ["Tin Can Island", "Nigeria", "NGTIN", "West Africa"], ["Onne", "Nigeria", "NGONN", "West Africa"],
+      ["Lekki", "Nigeria", "NGLKE", "West Africa"], ["Calabar", "Nigeria", "NGCBQ", "West Africa"],
+      ["Tema", "Ghana", "GHTEM", "West Africa"], ["Takoradi", "Ghana", "GHTKD", "West Africa"],
+      ["Abidjan", "Ivory Coast", "CIABJ", "West Africa"], ["San Pedro", "Ivory Coast", "CISPY", "West Africa"],
+      ["Dakar", "Senegal", "SNDKR", "West Africa"], ["Lome", "Togo", "TGLFW", "West Africa"], ["Cotonou", "Benin", "BJCOO", "West Africa"],
+      ["Douala", "Cameroon", "CMDLA", "West Africa"], ["Kribi", "Cameroon", "CMKBI", "West Africa"],
+      ["Pointe-Noire", "Congo", "CGPNR", "West Africa"], ["Matadi", "DR Congo", "CDMAT", "West Africa"],
+      ["Libreville (Owendo)", "Gabon", "GAOWE", "West Africa"], ["Malabo", "Equatorial Guinea", "GQSSG", "West Africa"],
+      ["Conakry", "Guinea", "GNCKY", "West Africa"], ["Freetown", "Sierra Leone", "SLFNA", "West Africa"],
+      ["Monrovia", "Liberia", "LRMLW", "West Africa"], ["Banjul", "Gambia", "GMBJL", "West Africa"],
+      ["Nouakchott", "Mauritania", "MRNKC", "West Africa"], ["Mindelo", "Cape Verde", "CVMIN", "West Africa"],
+      ["Luanda", "Angola", "AOLAD", "West Africa"], ["Lobito", "Angola", "AOLOB", "West Africa"], ["Namibe", "Angola", "AOMSZ", "West Africa"],
 
       // East Africa
-      ["Mombasa", "Kenya", "KEMBA"], ["Dar es Salaam", "Tanzania", "TZDAR"], ["Tanga", "Tanzania", "TZTGT"], ["Zanzibar", "Tanzania", "TZZNZ"],
-      ["Mogadishu", "Somalia", "SOMGQ"], ["Beira", "Mozambique", "MZBEW"], ["Maputo", "Mozambique", "MZMPM"], ["Nacala", "Mozambique", "MZMNC"],
-      ["Toamasina", "Madagascar", "MGTMM"], ["Longoni", "Mayotte", "YTLON"], ["Pointe des Galets", "Reunion", "REPDG"], ["Port Louis", "Mauritius", "MUPLU"], ["Port Victoria", "Seychelles", "SCPOV"], ["Moroni", "Comoros", "KMYVA"],
+      ["Mombasa", "Kenya", "KEMBA", "East Africa"], ["Dar es Salaam", "Tanzania", "TZDAR", "East Africa"],
+      ["Tanga", "Tanzania", "TZTGT", "East Africa"], ["Zanzibar", "Tanzania", "TZZNZ", "East Africa"],
+      ["Mogadishu", "Somalia", "SOMGQ", "East Africa"], ["Beira", "Mozambique", "MZBEW", "East Africa"],
+      ["Maputo", "Mozambique", "MZMPM", "East Africa"], ["Nacala", "Mozambique", "MZMNC", "East Africa"],
+      ["Toamasina", "Madagascar", "MGTMM", "East Africa"], ["Longoni", "Mayotte", "YTLON", "East Africa"],
+      ["Pointe des Galets", "Reunion", "REPDG", "East Africa"], ["Port Louis", "Mauritius", "MUPLU", "East Africa"],
+      ["Port Victoria", "Seychelles", "SCPOV", "East Africa"], ["Moroni", "Comoros", "KMYVA", "East Africa"],
 
       // South Africa
-      ["Durban", "South Africa", "ZADUR"], ["Cape Town", "South Africa", "ZACPT"], ["Port Elizabeth (Gqeberha)", "South Africa", "ZAPLZ"], ["Ngqura (Coega)", "South Africa", "ZANGQ"], ["East London", "South Africa", "ZAELS"], ["Walvis Bay", "Namibia", "NAWVB"],
+      ["Durban", "South Africa", "ZADUR", "South Africa"], ["Cape Town", "South Africa", "ZACPT", "South Africa"],
+      ["Port Elizabeth (Gqeberha)", "South Africa", "ZAPLZ", "South Africa"], ["Ngqura (Coega)", "South Africa", "ZANGQ", "South Africa"],
+      ["East London", "South Africa", "ZAELS", "South Africa"], ["Walvis Bay", "Namibia", "NAWVB", "South Africa"],
 
-      // USA (East Coast / West Coast / Gulf / Inland)
-      ["New York / New Jersey", "USA", "USNYC"], ["Savannah", "USA", "USSAV"], ["Charleston", "USA", "USCHS"], ["Norfolk", "USA", "USORF"],
-      ["Baltimore", "USA", "USBAL"], ["Philadelphia", "USA", "USPHL"], ["Boston", "USA", "USBOS"], ["Wilmington", "USA", "USILM"], ["Jacksonville", "USA", "USJAX"], ["Miami", "USA", "USMIA"], ["Port Everglades", "USA", "USPEF"],
-      ["Houston", "USA", "USHOU"], ["New Orleans", "USA", "USMSY"], ["Mobile", "USA", "USMOB"], ["Tampa", "USA", "USTPA"], ["Galveston", "USA", "USGLS"],
-      ["Los Angeles", "USA", "USLAX"], ["Long Beach", "USA", "USLGB"], ["Oakland", "USA", "USOAK"], ["Seattle", "USA", "USSEA"], ["Tacoma", "USA", "USTIW"], ["Portland", "USA", "USPDX"], ["San Diego", "USA", "USSAN"], ["Honolulu", "USA", "USHNL"],
-      ["Chicago", "USA", "USCHI"], ["Dallas", "USA", "USDAL"], ["Atlanta", "USA", "USATL"], ["Memphis", "USA", "USMEM"], ["Kansas City", "USA", "USMKC"], ["Columbus", "USA", "USCMH"], ["Detroit", "USA", "USDET"], ["Minneapolis", "USA", "USMSP"],
+      // USA (East Coast / West Coast / Gulf)
+      ["New York / New Jersey", "USA", "USNYC", "USA (East Coast)"], ["Savannah", "USA", "USSAV", "USA (East Coast)"],
+      ["Charleston", "USA", "USCHS", "USA (East Coast)"], ["Norfolk", "USA", "USORF", "USA (East Coast)"],
+      ["Baltimore", "USA", "USBAL", "USA (East Coast)"], ["Philadelphia", "USA", "USPHL", "USA (East Coast)"],
+      ["Boston", "USA", "USBOS", "USA (East Coast)"], ["Wilmington", "USA", "USILM", "USA (East Coast)"],
+      ["Jacksonville", "USA", "USJAX", "USA (East Coast)"], ["Miami", "USA", "USMIA", "USA (East Coast)"], ["Port Everglades", "USA", "USPEF", "USA (East Coast)"],
+      ["Houston", "USA", "USHOU", "USA (Gulf)"], ["New Orleans", "USA", "USMSY", "USA (Gulf)"],
+      ["Mobile", "USA", "USMOB", "USA (Gulf)"], ["Tampa", "USA", "USTPA", "USA (Gulf)"], ["Galveston", "USA", "USGLS", "USA (Gulf)"],
+      ["Los Angeles", "USA", "USLAX", "USA (West Coast)"], ["Long Beach", "USA", "USLGB", "USA (West Coast)"],
+      ["Oakland", "USA", "USOAK", "USA (West Coast)"], ["Seattle", "USA", "USSEA", "USA (West Coast)"],
+      ["Tacoma", "USA", "USTIW", "USA (West Coast)"], ["Portland", "USA", "USPDX", "USA (West Coast)"],
+      ["San Diego", "USA", "USSAN", "USA (West Coast)"], ["Honolulu", "USA", "USHNL", "USA (West Coast)"],
+      ["Chicago", "USA", "USCHI", "USA (East Coast)"], ["Dallas", "USA", "USDAL", "USA (Gulf)"],
+      ["Atlanta", "USA", "USATL", "USA (East Coast)"], ["Memphis", "USA", "USMEM", "USA (Gulf)"],
+      ["Kansas City", "USA", "USMKC", "USA (West Coast)"], ["Columbus", "USA", "USCMH", "USA (East Coast)"],
+      ["Detroit", "USA", "USDET", "USA (East Coast)"], ["Minneapolis", "USA", "USMSP", "USA (East Coast)"],
 
       // Canada
-      ["Vancouver", "Canada", "CAVAN"], ["Prince Rupert", "Canada", "CAPRR"], ["Montreal", "Canada", "CAMTR"], ["Toronto", "Canada", "CATOR"],
-      ["Halifax", "Canada", "CAHAL"], ["Saint John", "Canada", "CASJB"], ["Calgary", "Canada", "CACAL"], ["Edmonton", "Canada", "CAEDM"],
+      ["Vancouver", "Canada", "CAVAN", "Canada"], ["Prince Rupert", "Canada", "CAPRR", "Canada"],
+      ["Montreal", "Canada", "CAMTR", "Canada"], ["Toronto", "Canada", "CATOR", "Canada"],
+      ["Halifax", "Canada", "CAHAL", "Canada"], ["Saint John", "Canada", "CASJB", "Canada"],
+      ["Calgary", "Canada", "CACAL", "Canada"], ["Edmonton", "Canada", "CAEDM", "Canada"],
 
-      // Central America & Mexico
-      ["Manzanillo", "Mexico", "MXZLO"], ["Lazaro Cardenas", "Mexico", "MXLZC"], ["Ensenada", "Mexico", "MXESE"], ["Veracruz", "Mexico", "MXVER"], ["Altamira", "Mexico", "MXATM"], ["Progreso", "Mexico", "MXPGO"], ["Coatzacoalcos", "Mexico", "MXCOA"],
-      ["Colon (Manzanillo)", "Panama", "PAMIT"], ["Balboa", "Panama", "PABLB"], ["Cristobal", "Panama", "PACTB"], ["Rodman", "Panama", "PAROD"],
-      ["Puerto Limon (Moin)", "Costa Rica", "CRLIO"], ["Caldera", "Costa Rica", "CRCAL"],
-      ["Puerto Quetzal", "Guatemala", "GTPRQ"], ["Santo Tomas de Castilla", "Guatemala", "GTSTC"],
-      ["Puerto Cortes", "Honduras", "HNPCR"], ["San Lorenzo", "Honduras", "HNSLO"], ["Acajutla", "El Salvador", "SVAQJ"], ["Corinto", "Nicaragua", "NICIO"], ["Belize City", "Belize", "BZBZE"],
+      // Central America
+      ["Manzanillo", "Mexico", "MXZLO", "Central America"], ["Lazaro Cardenas", "Mexico", "MXLZC", "Central America"],
+      ["Ensenada", "Mexico", "MXESE", "Central America"], ["Veracruz", "Mexico", "MXVER", "Central America"],
+      ["Altamira", "Mexico", "MXATM", "Central America"], ["Progreso", "Mexico", "MXPGO", "Central America"], ["Coatzacoalcos", "Mexico", "MXCOA", "Central America"],
+      ["Colon (Manzanillo)", "Panama", "PAMIT", "Central America"], ["Balboa", "Panama", "PABLB", "Central America"],
+      ["Cristobal", "Panama", "PACTB", "Central America"], ["Rodman", "Panama", "PAROD", "Central America"],
+      ["Puerto Limon (Moin)", "Costa Rica", "CRLIO", "Central America"], ["Caldera", "Costa Rica", "CRCAL", "Central America"],
+      ["Puerto Quetzal", "Guatemala", "GTPRQ", "Central America"], ["Santo Tomas de Castilla", "Guatemala", "GTSTC", "Central America"],
+      ["Puerto Cortes", "Honduras", "HNPCR", "Central America"], ["San Lorenzo", "Honduras", "HNSLO", "Central America"],
+      ["Acajutla", "El Salvador", "SVAQJ", "Central America"], ["Corinto", "Nicaragua", "NICIO", "Central America"], ["Belize City", "Belize", "BZBZE", "Central America"],
 
       // Caribbean
-      ["Kingston", "Jamaica", "JMKIN"], ["Montego Bay", "Jamaica", "JMMBJ"], ["Caucedo", "Dominican Republic", "DOCAU"], ["Rio Haina", "Dominican Republic", "DOHAI"],
-      ["Port of Spain", "Trinidad & Tobago", "TTPOS"], ["Point Lisas", "Trinidad & Tobago", "TTPTS"], ["Freeport", "Bahamas", "BSFPO"], ["Nassau", "Bahamas", "BSNAS"],
-      ["San Juan", "Puerto Rico", "PRSJU"], ["Havana", "Cuba", "CUHAV"], ["Mariel", "Cuba", "CUMRL"], ["Port-au-Prince", "Haiti", "HTPAP"],
-      ["Bridgetown", "Barbados", "BBBGI"], ["Castries", "St. Lucia", "LCSLU"], ["Willemstad", "Curacao", "CWWIL"], ["Oranjestad", "Aruba", "AWORJ"], ["Pointe-a-Pitre", "Guadeloupe", "GPPTP"], ["Fort-de-France", "Martinique", "MQFDF"], ["Georgetown", "Guyana", "GYGEO"], ["Paramaribo", "Suriname", "SRPBM"],
+      ["Kingston", "Jamaica", "JMKIN", "Caribbean"], ["Montego Bay", "Jamaica", "JMMBJ", "Caribbean"],
+      ["Caucedo", "Dominican Republic", "DOCAU", "Caribbean"], ["Rio Haina", "Dominican Republic", "DOHAI", "Caribbean"],
+      ["Port of Spain", "Trinidad & Tobago", "TTPOS", "Caribbean"], ["Point Lisas", "Trinidad & Tobago", "TTPTS", "Caribbean"],
+      ["Freeport", "Bahamas", "BSFPO", "Caribbean"], ["Nassau", "Bahamas", "BSNAS", "Caribbean"],
+      ["San Juan", "Puerto Rico", "PRSJU", "Caribbean"], ["Havana", "Cuba", "CUHAV", "Caribbean"], ["Mariel", "Cuba", "CUMRL", "Caribbean"],
+      ["Port-au-Prince", "Haiti", "HTPAP", "Caribbean"], ["Bridgetown", "Barbados", "BBBGI", "Caribbean"], ["Castries", "St. Lucia", "LCSLU", "Caribbean"],
+      ["Willemstad", "Curacao", "CWWIL", "Caribbean"], ["Oranjestad", "Aruba", "AWORJ", "Caribbean"],
+      ["Pointe-a-Pitre", "Guadeloupe", "GPPTP", "Caribbean"], ["Fort-de-France", "Martinique", "MQFDF", "Caribbean"],
+      ["Georgetown", "Guyana", "GYGEO", "Caribbean"], ["Paramaribo", "Suriname", "SRPBM", "Caribbean"],
 
       // East Coast South America
-      ["Santos", "Brazil", "BRSSZ"], ["Paranagua", "Brazil", "BRPNG"], ["Itajai", "Brazil", "BRITJ"], ["Navegantes", "Brazil", "BRNVT"], ["Itapoa", "Brazil", "BRIOA"],
-      ["Rio Grande", "Brazil", "BRRIG"], ["Rio de Janeiro", "Brazil", "BRRIO"], ["Sepetiba (Itaguai)", "Brazil", "BRSPB"], ["Vitoria", "Brazil", "BRVIX"],
-      ["Salvador", "Brazil", "BRSSA"], ["Suape", "Brazil", "BRSUA"], ["Pecem", "Brazil", "BRPEC"], ["Fortaleza", "Brazil", "BRFOR"], ["Manaus", "Brazil", "BRMAO"], ["Vila do Conde", "Brazil", "BRVDC"],
-      ["Buenos Aires", "Argentina", "ARBUE"], ["Zarate", "Argentina", "ARZAE"], ["Rosario", "Argentina", "ARROS"], ["Montevideo", "Uruguay", "UYMVD"], ["Asuncion", "Paraguay", "PYASU"],
+      ["Santos", "Brazil", "BRSSZ", "East Coast South America"], ["Paranagua", "Brazil", "BRPNG", "East Coast South America"],
+      ["Itajai", "Brazil", "BRITJ", "East Coast South America"], ["Navegantes", "Brazil", "BRNVT", "East Coast South America"], ["Itapoa", "Brazil", "BRIOA", "East Coast South America"],
+      ["Rio Grande", "Brazil", "BRRIG", "East Coast South America"], ["Rio de Janeiro", "Brazil", "BRRIO", "East Coast South America"],
+      ["Sepetiba (Itaguai)", "Brazil", "BRSPB", "East Coast South America"], ["Vitoria", "Brazil", "BRVIX", "East Coast South America"],
+      ["Salvador", "Brazil", "BRSSA", "East Coast South America"], ["Suape", "Brazil", "BRSUA", "East Coast South America"],
+      ["Pecem", "Brazil", "BRPEC", "East Coast South America"], ["Fortaleza", "Brazil", "BRFOR", "East Coast South America"],
+      ["Manaus", "Brazil", "BRMAO", "East Coast South America"], ["Vila do Conde", "Brazil", "BRVDC", "East Coast South America"],
+      ["Buenos Aires", "Argentina", "ARBUE", "East Coast South America"], ["Zarate", "Argentina", "ARZAE", "East Coast South America"],
+      ["Rosario", "Argentina", "ARROS", "East Coast South America"], ["Montevideo", "Uruguay", "UYMVD", "East Coast South America"], ["Asuncion", "Paraguay", "PYASU", "East Coast South America"],
 
-      // West Coast South America & North Coast South America
-      ["San Antonio", "Chile", "CLSAI"], ["Valparaiso", "Chile", "CLVAP"], ["Iquique", "Chile", "CLIQQ"], ["Antofagasta", "Chile", "CLANF"], ["Coronel", "Chile", "CLCNL"], ["San Vicente", "Chile", "CLSVE"], ["Arica", "Chile", "CLARI"],
-      ["Callao", "Peru", "PECLL"], ["Paita", "Peru", "PEPAI"], ["Chancay", "Peru", "PECHY"], ["Matarani", "Peru", "PEMRI"], ["Ilo", "Peru", "PEILO"],
-      ["Guayaquil", "Ecuador", "ECGYE"], ["Posorja", "Ecuador", "ECPSJ"], ["Puerto Bolivar", "Ecuador", "ECPBO"], ["Esmeraldas", "Ecuador", "ECESM"],
-      ["Buenaventura", "Colombia", "COBUN"], ["Cartagena", "Colombia", "COCTG"], ["Barranquilla", "Colombia", "COBAQ"], ["Santa Marta", "Colombia", "COSMR"],
-      ["La Guaira", "Venezuela", "VELAG"], ["Puerto Cabello", "Venezuela", "VEPBL"], ["Guanta", "Venezuela", "VEGUT"], ["Maracaibo", "Venezuela", "VEMAR"]
+      // West Coast South America
+      ["San Antonio", "Chile", "CLSAI", "West Coast South America"], ["Valparaiso", "Chile", "CLVAP", "West Coast South America"],
+      ["Iquique", "Chile", "CLIQQ", "West Coast South America"], ["Antofagasta", "Chile", "CLANF", "West Coast South America"],
+      ["Coronel", "Chile", "CLCNL", "West Coast South America"], ["San Vicente", "Chile", "CLSVE", "West Coast South America"], ["Arica", "Chile", "CLARI", "West Coast South America"],
+      ["Callao", "Peru", "PECLL", "West Coast South America"], ["Paita", "Peru", "PEPAI", "West Coast South America"],
+      ["Chancay", "Peru", "PECHY", "West Coast South America"], ["Matarani", "Peru", "PEMRI", "West Coast South America"], ["Ilo", "Peru", "PEILO", "West Coast South America"],
+      ["Guayaquil", "Ecuador", "ECGYE", "West Coast South America"], ["Posorja", "Ecuador", "ECPSJ", "West Coast South America"],
+      ["Puerto Bolivar", "Ecuador", "ECPBO", "West Coast South America"], ["Esmeraldas", "Ecuador", "ECESM", "West Coast South America"],
+      ["Buenaventura", "Colombia", "COBUN", "West Coast South America"], ["Cartagena", "Colombia", "COCTG", "West Coast South America"],
+      ["Barranquilla", "Colombia", "COBAQ", "West Coast South America"], ["Santa Marta", "Colombia", "COSMR", "West Coast South America"],
+      ["La Guaira", "Venezuela", "VELAG", "West Coast South America"], ["Puerto Cabello", "Venezuela", "VEPBL", "West Coast South America"],
+      ["Guanta", "Venezuela", "VEGUT", "West Coast South America"], ["Maracaibo", "Venezuela", "VEMAR", "West Coast South America"]
     ];
 
     // Format YYYY-MM-DD as "18 Dec 2026"
@@ -901,14 +1003,29 @@
       }
     });
 
-    // Custom live dropdown suggestions for Port of Delivery (supports multiple comma-separated ports)
+    // Auto-update Sector dropdown based on Port of Delivery
     const podInput = document.getElementById("pods");
     const podBox = document.getElementById("podSuggestions");
+    const sectorSelect = document.getElementById("sector");
+
+    function updateSectorFromPodValue(rawVal) {
+      const firstPort = rawVal.split(",")[0].trim().toLowerCase();
+      if (!firstPort) return;
+
+      const exactMatch = WORLD_PORTS.find(([name, , code]) =>
+        name.toLowerCase() === firstPort || code.toLowerCase() === firstPort
+      );
+      if (exactMatch && exactMatch[3]) {
+        sectorSelect.value = exactMatch[3];
+      }
+    }
 
     function renderPodSuggestions() {
       const fullVal = podInput.value;
       const parts = fullVal.split(",");
       const currentTerm = parts[parts.length - 1].trim().toLowerCase();
+
+      updateSectorFromPodValue(fullVal);
 
       podBox.innerHTML = "";
       if (!currentTerm) {
@@ -927,7 +1044,7 @@
         return;
       }
 
-      matches.forEach(([name, country, code]) => {
+      matches.forEach(([name, country, code, sector]) => {
         const div = document.createElement("div");
         div.className = "suggestion-item";
 
@@ -938,7 +1055,7 @@
 
         const meta = document.createElement("div");
         meta.className = "suggestion-meta";
-        meta.textContent = `${country} • ${code}`;
+        meta.textContent = `${country} • ${code} • ${sector}`;
         div.appendChild(meta);
 
         div.addEventListener("pointerdown", (e) => {
@@ -946,6 +1063,7 @@
           const prefixParts = podInput.value.split(",").slice(0, -1).map((p) => p.trim()).filter(Boolean);
           prefixParts.push(name);
           podInput.value = prefixParts.join(", ");
+          if (sector) sectorSelect.value = sector;
           podBox.classList.remove("open");
           podInput.focus();
         });
@@ -997,7 +1115,7 @@
         designation: designation,
         contactInfo: contactInfo,
         monthlyVolume: document.getElementById("monthlyVolume").value,
-        sector: document.getElementById("sector").value,
+        sector: sectorSelect.value,
         coscoService: document.getElementById("coscoService").value,
         cargoDescription: document.getElementById("cargoDescription").value.trim(),
         containerSize: document.getElementById("containerSize").value,

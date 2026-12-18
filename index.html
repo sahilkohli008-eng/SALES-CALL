@@ -745,13 +745,28 @@
           </div>
           <div class="field">
             <label for="currentService">Current Service</label>
-            <input type="text" id="currentService" autocomplete="off" />
+            <select id="currentService">
+              <option value="">Select</option>
+              <option value="IPE">IPE</option>
+              <option value="EAX8">EAX8</option>
+              <option value="AGI2">AGI2</option>
+              <option value="AGI">AGI</option>
+              <option value="PMX">PMX</option>
+              <option value="AIS">AIS</option>
+              <option value="AS1">AS1</option>
+              <option value="CI1">CI1</option>
+              <option value="CIX3">CIX3</option>
+              <option value="SEI1">SEI1</option>
+              <option value="SEI2">SEI2</option>
+              <option value="MINA">MINA</option>
+              <option value="EPIC3">EPIC3</option>
+            </select>
           </div>
         </div>
         <div class="grid-compact-left mt-10">
           <div class="field">
             <label for="freightRate">Indicative Rate</label>
-            <input type="text" id="freightRate" autocomplete="off" />
+            <input type="number" id="freightRate" inputmode="numeric" pattern="[0-9]*" min="0" step="1" />
           </div>
           <div class="field">
             <label for="nextFollowup">Next Follow-up</label>
@@ -769,7 +784,7 @@
         </div>
       </div>
 
-      <button type="submit" id="submitBtn">Save to Google Sheet</button>
+      <button type="submit" id="submitBtn">Save</button>
       <div id="status"></div>
     </form>
   </div>
@@ -1393,7 +1408,7 @@
         pods: document.getElementById("pods").value.trim(),
         freightRate: document.getElementById("freightRate").value.trim(),
         currentCarriers: document.getElementById("currentCarriers").value,
-        currentService: document.getElementById("currentService").value.trim(),
+        currentService: document.getElementById("currentService").value,
         nextFollowup: document.getElementById("nextFollowup").value
       };
 
@@ -1423,7 +1438,7 @@
         statusEl.className = "error";
       } finally {
         btn.disabled = false;
-        btn.textContent = "Save to Google Sheet";
+        btn.textContent = "Save";
       }
     });
   </script>

@@ -210,33 +210,34 @@
       text-overflow: ellipsis;
     }
 
-    .label-row {
+    /* Inline phone + compact Contacts button row */
+    .phone-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 4px;
+      gap: 8px;
     }
 
-    .label-row label {
-      margin-bottom: 0;
+    .phone-row input {
+      flex: 1 1 auto;
     }
 
     .contact-btn {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 2px 7px;
-      height: auto;
-      width: auto;
+      justify-content: center;
+      gap: 5px;
+      height: 42px;
+      padding: 0 12px;
+      flex-shrink: 0;
       margin: 0;
       background: rgba(56, 189, 248, 0.14);
       border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 7px;
+      border-radius: var(--radius);
       color: var(--accent);
-      font-size: 0.68rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, transform 0.1s ease;
     }
 
     .contact-btn:hover,
@@ -244,9 +245,13 @@
       background: rgba(56, 189, 248, 0.25);
     }
 
+    .contact-btn:active {
+      transform: scale(0.97);
+    }
+
     .contact-btn svg {
-      width: 12px;
-      height: 12px;
+      width: 15px;
+      height: 15px;
     }
 
     .req {
@@ -537,8 +542,9 @@
         </div>
         <div class="grid mt-10">
           <div class="field">
-            <div class="label-row">
-              <label for="contactPhone">Contact No.</label>
+            <label for="contactPhone">Contact No.</label>
+            <div class="phone-row">
+              <input type="tel" id="contactPhone" inputmode="tel" autocomplete="tel" />
               <button type="button" class="contact-btn" id="pickContactBtn" title="AutoFill Contact No. only">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
@@ -547,7 +553,6 @@
                 Contacts
               </button>
             </div>
-            <input type="tel" id="contactPhone" inputmode="tel" autocomplete="tel" />
           </div>
           <div class="field">
             <label for="contactEmail">E-Mail Address</label>

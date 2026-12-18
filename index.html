@@ -459,7 +459,18 @@
           </div>
           <div class="field">
             <label for="sector">Sector</label>
-            <input type="text" id="sector" autocomplete="off" />
+            <select id="sector">
+              <option value="">Select sector</option>
+              <option value="Gulf">Gulf</option>
+              <option value="Far East">Far East</option>
+              <option value="China">China</option>
+              <option value="Caribbean & Latin America">Caribbean & Latin America</option>
+              <option value="Australia & New Zealand">Australia & New Zealand</option>
+              <option value="Europe">Europe</option>
+              <option value="North Europe">North Europe</option>
+              <option value="Mediterranean">Mediterranean</option>
+              <option value="USA">USA</option>
+            </select>
           </div>
         </div>
         <div class="grid grid-2" style="margin-top: 12px;">
@@ -492,11 +503,11 @@
             <input type="text" id="cargoDescription" autocomplete="off" />
           </div>
           <div class="field">
-            <label for="tradeLanes">Trade Lanes (descending volume order)</label>
+            <label for="tradeLanes">Trade Lanes</label>
             <textarea id="tradeLanes"></textarea>
           </div>
           <div class="field">
-            <label for="pods">PODs (descending volume order)</label>
+            <label for="pods">Port of Delivery</label>
             <textarea id="pods"></textarea>
           </div>
         </div>
@@ -752,7 +763,7 @@
         designation: designation,
         contactInfo: contactInfo,
         monthlyVolume: document.getElementById("monthlyVolume").value,
-        sector: document.getElementById("sector").value.trim(),
+        sector: document.getElementById("sector").value,
         coscoService: document.getElementById("coscoService").value,
         cargoDescription: document.getElementById("cargoDescription").value.trim(),
         containerSize: document.getElementById("containerSize").value,

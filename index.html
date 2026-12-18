@@ -269,7 +269,7 @@
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
     }
 
-    /* Custom Company Suggestion Dropdown */
+    /* Custom Suggestion Dropdown (used for Company & Port of Delivery) */
     .suggestions-box {
       display: none;
       position: absolute;
@@ -508,7 +508,8 @@
           </div>
           <div class="field">
             <label for="pods">Port of Delivery</label>
-            <textarea id="pods"></textarea>
+            <textarea id="pods" autocomplete="off"></textarea>
+            <div class="suggestions-box" id="podSuggestions"></div>
           </div>
         </div>
       </div>
@@ -555,6 +556,75 @@
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzm9TdVDMIPiEt2jTjWZA94UOwUMMp34pf_SJ-NCN5ZMjatHOqQggmK15BJypp94XEa/exec";
     let companyList = [];
+
+    // Comprehensive Global Seaport Directory (Name | Country | UN/LOCODE)
+    const WORLD_PORTS = [
+      // Gulf / Middle East
+      ["Jebel Ali", "UAE", "AEJEA"], ["Abu Dhabi", "UAE", "AEAUH"], ["Sharjah", "UAE", "AESHJ"], ["Khor Fakkan", "UAE", "AEKLF"],
+      ["Dammam", "Saudi Arabia", "SADMM"], ["Jeddah", "Saudi Arabia", "SAJED"], ["Jubail", "Saudi Arabia", "SAJUB"], ["Yanbu", "Saudi Arabia", "SAYNB"],
+      ["Doha (Hamad)", "Qatar", "QADOH"], ["Bahrain (Khalifa Bin Salman)", "Bahrain", "BHBAH"],
+      ["Shuwaikh", "Kuwait", "KWSWK"], ["Shuaiba", "Kuwait", "KWSAA"],
+      ["Sohar", "Oman", "OMSOH"], ["Salalah", "Oman", "OMSLL"], ["Muscat", "Oman", "OMMCT"],
+      ["Umm Qasr", "Iraq", "IQUQR"], ["Bandar Abbas", "Iran", "IRBND"], ["Aqaba", "Jordan", "JOAQJ"],
+      // China
+      ["Shanghai", "China", "CNSHA"], ["Ningbo", "China", "CNNGB"], ["Shenzhen", "China", "CNSZX"], ["Yantian", "China", "CNYTN"],
+      ["Shekou", "China", "CNSHK"], ["Qingdao", "China", "CNTAO"], ["Tianjin (Xingang)", "China", "CNTXG"], ["Xiamen", "China", "CNXMN"],
+      ["Dalian", "China", "CNDLC"], ["Guangzhou (Nansha)", "China", "CNNSA"], ["Lianyungang", "China", "CNLYG"], ["Fuzhou", "China", "CNFOC"],
+      ["Hong Kong", "Hong Kong", "HKHKG"], ["Kaohsiung", "Taiwan", "TWKHH"], ["Keelung", "Taiwan", "TWKEL"], ["Taichung", "Taiwan", "TWTXG"],
+      // Far East / SE Asia
+      ["Singapore", "Singapore", "SGSIN"], ["Port Klang", "Malaysia", "MYPKG"], ["Tanjung Pelepas", "Malaysia", "MYTPP"], ["Penang", "Malaysia", "MYPEN"],
+      ["Busan", "South Korea", "KRPUS"], ["Incheon", "South Korea", "KRINC"], ["Gwangyang", "South Korea", "KRKAN"],
+      ["Tokyo", "Japan", "JPTYO"], ["Yokohama", "Japan", "JPYOK"], ["Osaka", "Japan", "JPOSA"], ["Kobe", "Japan", "JPUKB"], ["Nagoya", "Japan", "JPNGO"], ["Hakata", "Japan", "JPHKT"],
+      ["Laem Chabang", "Thailand", "THLCH"], ["Bangkok", "Thailand", "THBKK"],
+      ["Ho Chi Minh (Cat Lai)", "Vietnam", "VNSGN"], ["Haiphong", "Vietnam", "VNHPH"], ["Cai Mep", "Vietnam", "VNCME"], ["Da Nang", "Vietnam", "VNDAD"],
+      ["Jakarta", "Indonesia", "IDJKT"], ["Surabaya", "Indonesia", "IDSUB"], ["Semarang", "Indonesia", "IDSRG"], ["Belawan", "Indonesia", "IDBLW"],
+      ["Manila", "Philippines", "PHMNL"], ["Manila North", "Philippines", "PHMNN"], ["Manila South", "Philippines", "PHMNS"], ["Cebu", "Philippines", "PHCEB"], ["Davao", "Philippines", "PHDVO"], ["Subic Bay", "Philippines", "PHSFS"],
+      ["Yangon", "Myanmar", "MMRGN"], ["Sihanoukville", "Cambodia", "KHSIH"],
+      // North Europe & Europe
+      ["Rotterdam", "Netherlands", "NLRTM"], ["Antwerp", "Belgium", "BEANR"], ["Zeebrugge", "Belgium", "BEZEE"],
+      ["Hamburg", "Germany", "DEHAM"], ["Bremerhaven", "Germany", "DEBRV"], ["Wilhelmshaven", "Germany", "DEWVN"],
+      ["Felixstowe", "United Kingdom", "GBFXT"], ["London Gateway", "United Kingdom", "GBLGP"], ["Southampton", "United Kingdom", "GBSOU"], ["Liverpool", "United Kingdom", "GBLIV"],
+      ["Le Havre", "France", "FRLEH"], ["Dunkirk", "France", "FRDKK"], ["Fos-sur-Mer", "France", "FRFOS"], ["Marseille", "France", "FRMRS"],
+      ["Gdansk", "Poland", "PLGDN"], ["Gdynia", "Poland", "PLGDY"], ["Gothenburg", "Sweden", "SEGOT"], ["Aarhus", "Denmark", "DKAAR"],
+      ["Oslo", "Norway", "NOOSL"], ["Helsinki", "Finland", "FIHEL"], ["Dublin", "Ireland", "IEDUB"], ["Lisbon", "Portugal", "PTLIS"], ["Leixoes", "Portugal", "PTLEI"],
+      ["Bilbao", "Spain", "ESBIO"], ["Klaipeda", "Lithuania", "LTKLJ"], ["Riga", "Latvia", "LVRIX"], ["Tallinn", "Estonia", "EETLL"],
+      // Mediterranean
+      ["Valencia", "Spain", "ESVLC"], ["Barcelona", "Spain", "ESBCN"], ["Algeciras", "Spain", "ESALG"],
+      ["Genoa", "Italy", "ITGOA"], ["La Spezia", "Italy", "ITSPE"], ["Gioia Tauro", "Italy", "ITGIT"], ["Livorno", "Italy", "ITLIV"], ["Trieste", "Italy", "ITTRS"], ["Venice", "Italy", "ITVCE"], ["Naples", "Italy", "ITNAP"], ["Salerno", "Italy", "ITSAL"],
+      ["Piraeus", "Greece", "GRPIR"], ["Thessaloniki", "Greece", "GRSKG"],
+      ["Mersin", "Turkey", "TRMER"], ["Ambarli (Istanbul)", "Turkey", "TRAMB"], ["Izmir", "Turkey", "TRIZM"], ["Gebze", "Turkey", "TRGEB"], ["Aliaga", "Turkey", "TRALI"],
+      ["Port Said", "Egypt", "EGPSD"], ["Alexandria", "Egypt", "EGALY"], ["Damietta", "Egypt", "EGDAM"], ["Sokhna", "Egypt", "EGSOK"],
+      ["Ashdod", "Israel", "ILASH"], ["Haifa", "Israel", "ILHFA"], ["Beirut", "Lebanon", "LBBEY"],
+      ["Koper", "Slovenia", "SIKOP"], ["Rijeka", "Croatia", "HRRJK"], ["Constanta", "Romania", "ROCND"], ["Varna", "Bulgaria", "BGVAR"],
+      ["Tangier Med", "Morocco", "MAPTM"], ["Casablanca", "Morocco", "MACAS"], ["Algiers", "Algeria", "DZALG"], ["Tunis (Rades)", "Tunisia", "TNRAD"], ["Limassol", "Cyprus", "CYLMS"], ["Malta (Marsaxlokk)", "Malta", "MTMAR"],
+      // USA & Canada
+      ["New York / New Jersey", "USA", "USNYC"], ["Savannah", "USA", "USSAV"], ["Charleston", "USA", "USCHS"], ["Norfolk", "USA", "USORF"],
+      ["Houston", "USA", "USHOU"], ["New Orleans", "USA", "USMSY"], ["Miami", "USA", "USMIA"], ["Baltimore", "USA", "USBAL"], ["Jacksonville", "USA", "USJAX"],
+      ["Los Angeles", "USA", "USLAX"], ["Long Beach", "USA", "USLGB"], ["Oakland", "USA", "USOAK"], ["Seattle", "USA", "USSEA"], ["Tacoma", "USA", "USTIW"],
+      ["Chicago", "USA", "USCHI"], ["Dallas", "USA", "USDAL"], ["Atlanta", "USA", "USATL"], ["Memphis", "USA", "USMEM"],
+      ["Vancouver", "Canada", "CAVAN"], ["Prince Rupert", "Canada", "CAPRR"], ["Montreal", "Canada", "CAMTR"], ["Toronto", "Canada", "CATOR"], ["Halifax", "Canada", "CAHAL"],
+      // Caribbean & Latin America
+      ["Santos", "Brazil", "BRSSZ"], ["Paranagua", "Brazil", "BRPNG"], ["Itajai", "Brazil", "BRITJ"], ["Navegantes", "Brazil", "BRNVT"], ["Rio de Janeiro", "Brazil", "BRRIO"], ["Suape", "Brazil", "BRSUA"], ["Manaus", "Brazil", "BRMAO"],
+      ["Buenos Aires", "Argentina", "ARBUE"], ["Montevideo", "Uruguay", "UYMVD"], ["Asuncion", "Paraguay", "PYASU"],
+      ["San Antonio", "Chile", "CLSAI"], ["Valparaiso", "Chile", "CLVAP"], ["Callao", "Peru", "PECLL"], ["Guayaquil", "Ecuador", "ECGYE"],
+      ["Cartagena", "Colombia", "COCTG"], ["Buenaventura", "Colombia", "COBUN"], ["Barranquilla", "Colombia", "COBAQ"],
+      ["Manzanillo", "Mexico", "MXZLO"], ["Lazaro Cardenas", "Mexico", "MXLZC"], ["Veracruz", "Mexico", "MXVER"], ["Altamira", "Mexico", "MXATM"],
+      ["Colon (Manzanillo)", "Panama", "PAMIT"], ["Balboa", "Panama", "PABLB"], ["Cristobal", "Panama", "PACTB"],
+      ["Kingston", "Jamaica", "JMKIN"], ["Caucedo", "Dominican Republic", "DOCAU"], ["Port of Spain", "Trinidad & Tobago", "TTPOS"],
+      ["Freeport", "Bahamas", "BSFPO"], ["San Juan", "Puerto Rico", "PRSJU"], ["Havana", "Cuba", "CUHAV"], ["Puerto Limon", "Costa Rica", "CRLIO"], ["Puerto Quetzal", "Guatemala", "GTPRQ"], ["Puerto Cortes", "Honduras", "HNPCR"],
+      // Australia & New Zealand
+      ["Melbourne", "Australia", "AUMEL"], ["Sydney (Port Botany)", "Australia", "AUSYD"], ["Brisbane", "Australia", "AUBNE"],
+      ["Fremantle (Perth)", "Australia", "AUFRE"], ["Adelaide", "Australia", "AUADL"], ["Darwin", "Australia", "AUDRW"], ["Townsville", "Australia", "AUTSV"],
+      ["Auckland", "New Zealand", "NZAKL"], ["Tauranga", "New Zealand", "NZTRG"], ["Lyttelton", "New Zealand", "NZLYT"], ["Wellington", "New Zealand", "NZWLG"], ["Napier", "New Zealand", "NZNPE"], ["Port Chalmers", "New Zealand", "NZPOE"],
+      // Africa
+      ["Durban", "South Africa", "ZADUR"], ["Cape Town", "South Africa", "ZACPT"], ["Port Elizabeth (Ngqura)", "South Africa", "ZANGQ"],
+      ["Mombasa", "Kenya", "KEMBA"], ["Dar es Salaam", "Tanzania", "TZDAR"], ["Djibouti", "Djibouti", "DJJIB"], ["Beira", "Mozambique", "MZBEW"], ["Maputo", "Mozambique", "MZMPM"],
+      ["Lagos (Apapa)", "Nigeria", "NGLOS"], ["Tin Can Island", "Nigeria", "NGTIN"], ["Tema", "Ghana", "GHTEM"], ["Abidjan", "Ivory Coast", "CIABJ"], ["Dakar", "Senegal", "SNDKR"], ["Luanda", "Angola", "AOLAD"], ["Walvis Bay", "Namibia", "NAWVB"], ["Port Louis", "Mauritius", "MUPLU"],
+      // India & Subcontinent
+      ["Mundra", "India", "INMUN"], ["Nhava Sheva (JNPT)", "India", "INNSA"], ["Pipavav", "India", "INPAV"], ["Hazira", "India", "INHZA"], ["Kandla", "India", "INIXY"],
+      ["Chennai", "India", "INMAA"], ["Ennore", "India", "INENR"], ["Tuticorin", "India", "INTUT"], ["Cochin", "India", "INCOK"], ["Visakhapatnam", "India", "INVTZ"], ["Kolkata", "India", "INCCU"], ["Krishnapatnam", "India", "INKRI"],
+      ["Colombo", "Sri Lanka", "LKCMB"], ["Chittagong", "Bangladesh", "BDCGP"], ["Karachi", "Pakistan", "PKKHI"], ["Port Qasim", "Pakistan", "PKBQM"]
+    ];
 
     // Format YYYY-MM-DD as "18 Dec 2026"
     function formatDisplayDate(isoStr) {
@@ -621,13 +691,12 @@
     const phoneInput = document.getElementById("contactPhone");
     phoneInput.addEventListener("focus", captureSnapshot);
     phoneInput.addEventListener("input", () => {
-      // iOS Safari may apply AutoFill to adjacent fields just after the phone input fires
       setTimeout(restoreIfOverwrittenByAutoFill, 0);
       setTimeout(restoreIfOverwrittenByAutoFill, 120);
     });
     phoneInput.addEventListener("change", restoreIfOverwrittenByAutoFill);
 
-    // Contacts button: ONLY fills Contact No. (never touches company, person, designation, or email)
+    // Contacts button: ONLY fills Contact No.
     document.getElementById("pickContactBtn").addEventListener("click", async () => {
       captureSnapshot();
       if ("contacts" in navigator && "ContactsManager" in window) {
@@ -641,7 +710,6 @@
           // User canceled or unsupported
         }
       }
-      // iOS Safari fallback: focus the telephone field to surface "AutoFill Contact" above the keyboard
       phoneInput.focus();
     });
 
@@ -661,7 +729,7 @@
 
     loadCompanies();
 
-    // Custom live dropdown suggestions (auto-fills ONLY when clicked/tapped)
+    // Custom live dropdown suggestions for Name of the Company
     const companyInput = document.getElementById("customerName");
     const suggestionsBox = document.getElementById("companySuggestions");
     const autofillHint = document.getElementById("autofillHint");
@@ -700,7 +768,6 @@
           div.appendChild(meta);
         }
 
-        // Only auto-fill when user explicitly taps/clicks a suggestion
         div.addEventListener("pointerdown", (e) => {
           e.preventDefault();
           companyInput.value = item.companyName;
@@ -730,10 +797,73 @@
       }
     });
 
-    // Close dropdown when tapping outside
+    // Custom live dropdown suggestions for Port of Delivery (supports multiple comma-separated ports)
+    const podInput = document.getElementById("pods");
+    const podBox = document.getElementById("podSuggestions");
+
+    function renderPodSuggestions() {
+      const fullVal = podInput.value;
+      const parts = fullVal.split(",");
+      const currentTerm = parts[parts.length - 1].trim().toLowerCase();
+
+      podBox.innerHTML = "";
+      if (!currentTerm) {
+        podBox.classList.remove("open");
+        return;
+      }
+
+      const matches = WORLD_PORTS.filter(([name, country, code]) =>
+        name.toLowerCase().includes(currentTerm) ||
+        country.toLowerCase().includes(currentTerm) ||
+        code.toLowerCase().includes(currentTerm)
+      ).slice(0, 12);
+
+      if (matches.length === 0) {
+        podBox.classList.remove("open");
+        return;
+      }
+
+      matches.forEach(([name, country, code]) => {
+        const div = document.createElement("div");
+        div.className = "suggestion-item";
+
+        const title = document.createElement("div");
+        title.className = "suggestion-company";
+        title.textContent = name;
+        div.appendChild(title);
+
+        const meta = document.createElement("div");
+        meta.className = "suggestion-meta";
+        meta.textContent = `${country} • ${code}`;
+        div.appendChild(meta);
+
+        div.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          const prefixParts = podInput.value.split(",").slice(0, -1).map((p) => p.trim()).filter(Boolean);
+          prefixParts.push(name);
+          podInput.value = prefixParts.join(", ");
+          podBox.classList.remove("open");
+          podInput.focus();
+        });
+
+        podBox.appendChild(div);
+      });
+
+      podBox.classList.add("open");
+    }
+
+    podInput.addEventListener("input", renderPodSuggestions);
+    podInput.addEventListener("focus", () => {
+      if (podInput.value.trim()) renderPodSuggestions();
+    });
+
+    // Close dropdowns when tapping outside
     document.addEventListener("click", (e) => {
       if (!e.target.closest("#customerName") && !e.target.closest("#companySuggestions")) {
         suggestionsBox.classList.remove("open");
+      }
+      if (!e.target.closest("#pods") && !e.target.closest("#podSuggestions")) {
+        podBox.classList.remove("open");
       }
     });
 
@@ -783,7 +913,6 @@
           body: JSON.stringify(payload)
         });
 
-        // Update local suggestion list immediately
         const existingIdx = companyList.findIndex(
           (item) => item.companyName.toLowerCase() === companyName.toLowerCase()
         );
@@ -799,6 +928,7 @@
         document.getElementById("visitForm").reset();
         autofillHint.classList.remove("show");
         suggestionsBox.classList.remove("open");
+        podBox.classList.remove("open");
         dateInput.valueAsDate = new Date();
         syncDateDisplay("dateOfVisit", "dateOfVisitDisplay", "Select date");
         syncDateDisplay("nextFollowup", "nextFollowupDisplay", "Select date");

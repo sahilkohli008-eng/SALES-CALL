@@ -226,6 +226,55 @@
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
     }
 
+    /* Custom Company Suggestion Dropdown */
+    .suggestions-box {
+      display: none;
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: #131f37;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: var(--radius);
+      max-height: 210px;
+      overflow-y: auto;
+      z-index: 50;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .suggestions-box.open {
+      display: block;
+    }
+
+    .suggestion-item {
+      padding: 11px 13px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .suggestion-item:last-child {
+      border-bottom: none;
+    }
+
+    .suggestion-item:active,
+    .suggestion-item:hover {
+      background: rgba(56, 189, 248, 0.15);
+    }
+
+    .suggestion-company {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .suggestion-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
     .autofill-hint {
       display: none;
       font-size: 0.75rem;
@@ -318,8 +367,8 @@
         <div class="grid">
           <div class="field">
             <label for="customerName">Name of the Company<span class="req">*</span></label>
-            <input type="text" id="customerName" list="companySuggestions" autocomplete="off" placeholder="e.g., ABC Exports Pvt Ltd" required />
-            <datalist id="companySuggestions"></datalist>
+            <input type="text" id="customerName" autocomplete="off" placeholder="e.g., ABC Exports Pvt Ltd" required />
+            <div class="suggestions-box" id="companySuggestions"></div>
             <div class="autofill-hint" id="autofillHint">Auto-filled from previous visit</div>
           </div>
         </div>
@@ -435,7 +484,7 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzm9TdVDMIPiEt2jTjWZA94UOwUMMp34pf_SJ-NCN5ZMjatHOqQggmK15BJypp94XEa/exec";
-    const companyDirectory = {};
+    let companyList = [];
 
     // Format YYYY-MM-DD as "18 Dec 2026"
     function formatDisplayDate(isoStr) {
@@ -465,23 +514,15 @@
     dateInput.addEventListener("change", () => syncDateDisplay("dateOfVisit", "dateOfVisitDisplay", "Select date"));
     document.getElementById("nextFollowup").addEventListener("change", () => syncDateDisplay("nextFollowup", "nextFollowupDisplay", "Select date"));
 
-    // Load previous companies from Google Sheet for autofill
+    // Load previous companies from Google Sheet
     async function loadCompanies() {
       if (!SCRIPT_URL || SCRIPT_URL.includes("YOUR_APPS_SCRIPT")) return;
       try {
         const res = await fetch(SCRIPT_URL);
         const data = await res.json();
-        if (data.result !== "success" || !Array.isArray(data.companies)) return;
-
-        const datalist = document.getElementById("companySuggestions");
-        datalist.innerHTML = "";
-        data.companies.forEach((item) => {
-          const key = item.companyName.toLowerCase();
-          companyDirectory[key] = item;
-          const opt = document.createElement("option");
-          opt.value = item.companyName;
-          datalist.appendChild(opt);
-        });
+        if (data.result === "success" && Array.isArray(data.companies)) {
+          companyList = data.companies;
+        }
       } catch (err) {
         // Silent fail so the form remains usable offline
       }
@@ -489,19 +530,77 @@
 
     loadCompanies();
 
-    // Auto-fill person met, designation, and contact when an existing company matches
+    // Custom live dropdown suggestions (auto-fills ONLY when clicked/tapped)
     const companyInput = document.getElementById("customerName");
+    const suggestionsBox = document.getElementById("companySuggestions");
     const autofillHint = document.getElementById("autofillHint");
 
+    function renderSuggestions(query) {
+      const q = query.trim().toLowerCase();
+      suggestionsBox.innerHTML = "";
+
+      if (!q) {
+        suggestionsBox.classList.remove("open");
+        return;
+      }
+
+      const matches = companyList.filter((item) =>
+        item.companyName.toLowerCase().includes(q)
+      );
+
+      if (matches.length === 0) {
+        suggestionsBox.classList.remove("open");
+        return;
+      }
+
+      matches.forEach((item) => {
+        const div = document.createElement("div");
+        div.className = "suggestion-item";
+
+        const title = document.createElement("div");
+        title.className = "suggestion-company";
+        title.textContent = item.companyName;
+        div.appendChild(title);
+
+        if (item.personMet || item.designation) {
+          const meta = document.createElement("div");
+          meta.className = "suggestion-meta";
+          meta.textContent = [item.personMet, item.designation].filter(Boolean).join(" • ");
+          div.appendChild(meta);
+        }
+
+        // Only auto-fill when user explicitly taps/clicks a suggestion
+        div.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          companyInput.value = item.companyName;
+          document.getElementById("personMet").value = item.personMet || "";
+          document.getElementById("designation").value = item.designation || "";
+          document.getElementById("contactInfo").value = item.contactInfo || "";
+          autofillHint.classList.add("show");
+          suggestionsBox.classList.remove("open");
+        });
+
+        suggestionsBox.appendChild(div);
+      });
+
+      suggestionsBox.classList.add("open");
+    }
+
     companyInput.addEventListener("input", () => {
-      const match = companyDirectory[companyInput.value.trim().toLowerCase()];
-      if (match) {
-        if (match.personMet) document.getElementById("personMet").value = match.personMet;
-        if (match.designation) document.getElementById("designation").value = match.designation;
-        if (match.contactInfo) document.getElementById("contactInfo").value = match.contactInfo;
-        autofillHint.classList.add("show");
-      } else {
-        autofillHint.classList.remove("show");
+      autofillHint.classList.remove("show");
+      renderSuggestions(companyInput.value);
+    });
+
+    companyInput.addEventListener("focus", () => {
+      if (companyInput.value.trim()) {
+        renderSuggestions(companyInput.value);
+      }
+    });
+
+    // Close dropdown when tapping outside
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("#customerName") && !e.target.closest("#companySuggestions")) {
+        suggestionsBox.classList.remove("open");
       }
     });
 
@@ -549,13 +648,22 @@
           body: JSON.stringify(payload)
         });
 
-        // Cache newly submitted company immediately for instant autofill
-        companyDirectory[companyName.toLowerCase()] = { companyName, personMet, designation, contactInfo };
+        // Update local suggestion list immediately
+        const existingIdx = companyList.findIndex(
+          (item) => item.companyName.toLowerCase() === companyName.toLowerCase()
+        );
+        const updatedRecord = { companyName, personMet, designation, contactInfo };
+        if (existingIdx >= 0) {
+          companyList[existingIdx] = updatedRecord;
+        } else {
+          companyList.push(updatedRecord);
+        }
 
         status.textContent = "Saved to Google Sheet successfully!";
         status.className = "success";
         document.getElementById("visitForm").reset();
         autofillHint.classList.remove("show");
+        suggestionsBox.classList.remove("open");
         dateInput.valueAsDate = new Date();
         syncDateDisplay("dateOfVisit", "dateOfVisitDisplay", "Select date");
         syncDateDisplay("nextFollowup", "nextFollowupDisplay", "Select date");

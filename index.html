@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Sales Entry" />
+  <meta name="theme-color" content="#0b1120" />
   <title>Sales Entry</title>
   <style>
     :root {
@@ -25,18 +29,24 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
     }
 
+    html {
+      background-color: var(--bg);
+      color-scheme: dark;
+    }
+
     html, body {
       margin: 0;
       padding: 0;
-      background: radial-gradient(circle at top center, #172544 0%, var(--bg) 55%);
-      color: var(--text);
       min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      color: var(--text);
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
     body {
-      padding: 16px 14px 48px;
+      padding: calc(16px + env(safe-area-inset-top)) 14px calc(48px + env(safe-area-inset-bottom));
     }
 
     .container {
@@ -279,7 +289,7 @@
         <div class="grid grid-2">
           <div class="field">
             <label for="monthlyVolume">Total Monthly Volume (TEUs)</label>
-            <input type="number" id="monthlyVolume" min="0" step="1" placeholder="e.g., 40" />
+            <input type="number" id="monthlyVolume" inputmode="numeric" pattern="[0-9]*" min="0" step="1" placeholder="e.g., 40" />
           </div>
           <div class="field">
             <label for="sector">Sector</label>

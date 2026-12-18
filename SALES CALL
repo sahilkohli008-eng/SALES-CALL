@@ -243,7 +243,7 @@
   </div>
 
   <script>
-    const SCRIPT_URL = "YOUR_APPS_SCRIPT_WEB_APP_URL";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby2L9sD50jmtRkwhtSNS9Yzpc-VicumKHPHcoqMDLKhcjhKM79DZoVpe05Ca1z06JGy/exec";
 
     // Default Date of Visit to today
     document.getElementById("dateOfVisit").valueAsDate = new Date();

@@ -65,17 +65,11 @@
     }
 
     h1 {
-      margin: 0 0 4px;
+      margin: 0;
       font-size: 1.5rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: #ffffff;
-    }
-
-    .subtitle {
-      margin: 0;
-      font-size: 0.85rem;
-      color: var(--muted);
     }
 
     .section {
@@ -330,7 +324,6 @@
   <div class="container">
     <div class="header">
       <h1>Sales Entry</h1>
-      <p class="subtitle">Log visit details directly to Google Sheets</p>
     </div>
 
     <form id="visitForm">
@@ -367,7 +360,7 @@
         <div class="grid">
           <div class="field">
             <label for="customerName">Name of the Company<span class="req">*</span></label>
-            <input type="text" id="customerName" autocomplete="off" placeholder="e.g., ABC Exports Pvt Ltd" required />
+            <input type="text" id="customerName" autocomplete="off" required />
             <div class="suggestions-box" id="companySuggestions"></div>
             <div class="autofill-hint" id="autofillHint">Auto-filled from previous visit</div>
           </div>
@@ -375,17 +368,17 @@
         <div class="grid grid-2" style="margin-top: 12px;">
           <div class="field">
             <label for="personMet">Name of Person Met<span class="req">*</span></label>
-            <input type="text" id="personMet" placeholder="e.g., Rajesh Sharma" required />
+            <input type="text" id="personMet" required />
           </div>
           <div class="field">
             <label for="designation">Designation</label>
-            <input type="text" id="designation" placeholder="e.g., Logistics Manager" />
+            <input type="text" id="designation" />
           </div>
         </div>
         <div class="grid" style="margin-top: 12px;">
           <div class="field">
             <label for="contactInfo">Contact No. & E-Mail Address</label>
-            <input type="text" id="contactInfo" placeholder="e.g., +91 9876543210 | name@company.com" />
+            <input type="text" id="contactInfo" />
           </div>
         </div>
       </div>
@@ -396,11 +389,11 @@
         <div class="grid grid-2">
           <div class="field">
             <label for="monthlyVolume">Total Monthly Volume (TEUs)</label>
-            <input type="number" id="monthlyVolume" inputmode="numeric" pattern="[0-9]*" min="0" step="1" placeholder="e.g., 40" />
+            <input type="number" id="monthlyVolume" inputmode="numeric" pattern="[0-9]*" min="0" step="1" />
           </div>
           <div class="field">
             <label for="sector">Sector</label>
-            <input type="text" id="sector" placeholder="e.g., Gulf / Europe / Far East" />
+            <input type="text" id="sector" />
           </div>
         </div>
         <div class="grid grid-2" style="margin-top: 12px;">
@@ -430,15 +423,15 @@
         <div class="grid" style="margin-top: 12px;">
           <div class="field">
             <label for="cargoDescription">Cargo Description</label>
-            <input type="text" id="cargoDescription" placeholder="e.g., Tiles, Agro, Chemicals, Cotton" />
+            <input type="text" id="cargoDescription" />
           </div>
           <div class="field">
             <label for="tradeLanes">Trade Lanes (descending volume order)</label>
-            <textarea id="tradeLanes" placeholder="1. Far East&#10;2. Middle East&#10;3. Europe"></textarea>
+            <textarea id="tradeLanes"></textarea>
           </div>
           <div class="field">
             <label for="pods">PODs (descending volume order)</label>
-            <textarea id="pods" placeholder="e.g., Jebel Ali, Dammam, Rotterdam, Shanghai"></textarea>
+            <textarea id="pods"></textarea>
           </div>
         </div>
       </div>
@@ -449,17 +442,17 @@
         <div class="grid grid-2">
           <div class="field">
             <label for="currentCarriers">Current Carriers</label>
-            <input type="text" id="currentCarriers" placeholder="e.g., Maersk, MSC, Hapag" />
+            <input type="text" id="currentCarriers" />
           </div>
           <div class="field">
             <label for="currentService">Current Service Loading On</label>
-            <input type="text" id="currentService" placeholder="e.g., ME2, IEX" />
+            <input type="text" id="currentService" />
           </div>
         </div>
         <div class="grid grid-2" style="margin-top: 12px;">
           <div class="field">
             <label for="freightRate">Indicative Freight Rate</label>
-            <input type="text" id="freightRate" placeholder="e.g., USD 1,200 / 40HQ" />
+            <input type="text" id="freightRate" />
           </div>
           <div class="field">
             <label for="nextFollowup">Next Follow-up Visit Date</label>

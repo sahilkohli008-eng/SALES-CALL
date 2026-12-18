@@ -61,9 +61,7 @@
     }
 
     .header {
-      margin-bottom: 20px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
     }
 
     h1 {
@@ -112,6 +110,7 @@
     .field {
       width: 100%;
       min-width: 0;
+      position: relative;
     }
 
     label {
@@ -148,18 +147,55 @@
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    /* Fix iOS Safari date input overflow & alignment */
-    input[type="date"] {
-      text-align: left;
-      padding-right: 12px;
-      min-height: 46px;
+    /* Refined custom Date Picker wrapper for iOS */
+    .date-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      height: 46px;
+      padding: 0 13px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    input[type="date"]::-webkit-date-and-time-value {
-      text-align: left;
-      margin: 0;
+    .date-wrapper:focus-within {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+
+    .date-display {
+      font-size: 0.95rem;
+      color: var(--text);
+      pointer-events: none;
+    }
+
+    .date-display.placeholder {
+      color: #64748b;
+    }
+
+    .date-icon {
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      pointer-events: none;
+      flex-shrink: 0;
+    }
+
+    .date-wrapper input[type="date"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      border: none;
+      background: transparent;
       padding: 0;
-      min-height: 1.4em;
+      margin: 0;
     }
 
     /* Custom dropdown arrow for select */
@@ -188,6 +224,17 @@
     textarea:focus {
       border-color: var(--border-focus);
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+
+    .autofill-hint {
+      display: none;
+      font-size: 0.75rem;
+      color: #4ade80;
+      margin-top: 5px;
+    }
+
+    .autofill-hint.show {
+      display: block;
     }
 
     button {
@@ -244,7 +291,16 @@
         <div class="grid grid-2">
           <div class="field">
             <label for="dateOfVisit">Date of Visit<span class="req">*</span></label>
-            <input type="date" id="dateOfVisit" required />
+            <div class="date-wrapper">
+              <span class="date-display" id="dateOfVisitDisplay"></span>
+              <svg class="date-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <input type="date" id="dateOfVisit" required />
+            </div>
           </div>
           <div class="field">
             <label for="meetingType">Meeting Type<span class="req">*</span></label>
@@ -261,8 +317,10 @@
         <div class="section-title">Customer & Contact</div>
         <div class="grid">
           <div class="field">
-            <label for="customerName">Name of the Customer<span class="req">*</span></label>
-            <input type="text" id="customerName" placeholder="e.g., ABC Exports Pvt Ltd" required />
+            <label for="customerName">Name of the Company<span class="req">*</span></label>
+            <input type="text" id="customerName" list="companySuggestions" autocomplete="off" placeholder="e.g., ABC Exports Pvt Ltd" required />
+            <datalist id="companySuggestions"></datalist>
+            <div class="autofill-hint" id="autofillHint">Auto-filled from previous visit</div>
           </div>
         </div>
         <div class="grid grid-2" style="margin-top: 12px;">
@@ -356,7 +414,16 @@
           </div>
           <div class="field">
             <label for="nextFollowup">Next Follow-up Visit Date</label>
-            <input type="date" id="nextFollowup" />
+            <div class="date-wrapper">
+              <span class="date-display placeholder" id="nextFollowupDisplay">Select date</span>
+              <svg class="date-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <input type="date" id="nextFollowup" />
+            </div>
           </div>
         </div>
       </div>
@@ -367,11 +434,78 @@
   </div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby2L9sD50jmtRkwhtSNS9Yzpc-VicumKHPHcoqMDLKhcjhKM79DZoVpe05Ca1z06JGy/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzm9TdVDMIPiEt2jTjWZA94UOwUMMp34pf_SJ-NCN5ZMjatHOqQggmK15BJypp94XEa/exec";
+    const companyDirectory = {};
 
-    // Default Date of Visit to today
-    document.getElementById("dateOfVisit").valueAsDate = new Date();
+    // Format YYYY-MM-DD as "18 Dec 2026"
+    function formatDisplayDate(isoStr) {
+      if (!isoStr) return "";
+      const [y, m, d] = isoStr.split("-");
+      const dt = new Date(Number(y), Number(m) - 1, Number(d));
+      return dt.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+    }
 
+    function syncDateDisplay(inputId, displayId, fallbackText) {
+      const input = document.getElementById(inputId);
+      const display = document.getElementById(displayId);
+      if (input.value) {
+        display.textContent = formatDisplayDate(input.value);
+        display.classList.remove("placeholder");
+      } else {
+        display.textContent = fallbackText;
+        display.classList.add("placeholder");
+      }
+    }
+
+    // Initialize default date to today
+    const dateInput = document.getElementById("dateOfVisit");
+    dateInput.valueAsDate = new Date();
+    syncDateDisplay("dateOfVisit", "dateOfVisitDisplay", "Select date");
+
+    dateInput.addEventListener("change", () => syncDateDisplay("dateOfVisit", "dateOfVisitDisplay", "Select date"));
+    document.getElementById("nextFollowup").addEventListener("change", () => syncDateDisplay("nextFollowup", "nextFollowupDisplay", "Select date"));
+
+    // Load previous companies from Google Sheet for autofill
+    async function loadCompanies() {
+      if (!SCRIPT_URL || SCRIPT_URL.includes("YOUR_APPS_SCRIPT")) return;
+      try {
+        const res = await fetch(SCRIPT_URL);
+        const data = await res.json();
+        if (data.result !== "success" || !Array.isArray(data.companies)) return;
+
+        const datalist = document.getElementById("companySuggestions");
+        datalist.innerHTML = "";
+        data.companies.forEach((item) => {
+          const key = item.companyName.toLowerCase();
+          companyDirectory[key] = item;
+          const opt = document.createElement("option");
+          opt.value = item.companyName;
+          datalist.appendChild(opt);
+        });
+      } catch (err) {
+        // Silent fail so the form remains usable offline
+      }
+    }
+
+    loadCompanies();
+
+    // Auto-fill person met, designation, and contact when an existing company matches
+    const companyInput = document.getElementById("customerName");
+    const autofillHint = document.getElementById("autofillHint");
+
+    companyInput.addEventListener("input", () => {
+      const match = companyDirectory[companyInput.value.trim().toLowerCase()];
+      if (match) {
+        if (match.personMet) document.getElementById("personMet").value = match.personMet;
+        if (match.designation) document.getElementById("designation").value = match.designation;
+        if (match.contactInfo) document.getElementById("contactInfo").value = match.contactInfo;
+        autofillHint.classList.add("show");
+      } else {
+        autofillHint.classList.remove("show");
+      }
+    });
+
+    // Submit form
     document.getElementById("visitForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("submitBtn");
@@ -382,13 +516,18 @@
       status.textContent = "";
       status.className = "";
 
+      const companyName = companyInput.value.trim();
+      const personMet = document.getElementById("personMet").value.trim();
+      const designation = document.getElementById("designation").value.trim();
+      const contactInfo = document.getElementById("contactInfo").value.trim();
+
       const payload = {
         dateOfVisit: document.getElementById("dateOfVisit").value,
         meetingType: document.getElementById("meetingType").value,
-        customerName: document.getElementById("customerName").value.trim(),
-        personMet: document.getElementById("personMet").value.trim(),
-        designation: document.getElementById("designation").value.trim(),
-        contactInfo: document.getElementById("contactInfo").value.trim(),
+        customerName: companyName,
+        personMet: personMet,
+        designation: designation,
+        contactInfo: contactInfo,
         monthlyVolume: document.getElementById("monthlyVolume").value,
         sector: document.getElementById("sector").value.trim(),
         coscoService: document.getElementById("coscoService").value,
@@ -410,10 +549,16 @@
           body: JSON.stringify(payload)
         });
 
+        // Cache newly submitted company immediately for instant autofill
+        companyDirectory[companyName.toLowerCase()] = { companyName, personMet, designation, contactInfo };
+
         status.textContent = "Saved to Google Sheet successfully!";
         status.className = "success";
         document.getElementById("visitForm").reset();
-        document.getElementById("dateOfVisit").valueAsDate = new Date();
+        autofillHint.classList.remove("show");
+        dateInput.valueAsDate = new Date();
+        syncDateDisplay("dateOfVisit", "dateOfVisitDisplay", "Select date");
+        syncDateDisplay("nextFollowup", "nextFollowupDisplay", "Select date");
       } catch (err) {
         status.textContent = "Error saving entry. Check your script URL.";
         status.className = "error";

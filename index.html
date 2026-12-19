@@ -6,30 +6,30 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Sales Entry" />
-  <meta name="theme-color" id="themeColorMeta" content="#0b1120" />
+  <meta name="theme-color" id="themeColorMeta" content="#000000" />
   <title>Sales Entry</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --card: rgba(20, 29, 47, 0.88);
-      --section-bg: rgba(15, 23, 42, 0.55);
-      --border: rgba(255, 255, 255, 0.09);
+      --bg: #000000;
+      --card: #0c0c0c;
+      --section-bg: #141414;
+      --border: rgba(255, 255, 255, 0.16);
       --border-focus: #38bdf8;
-      --text: #f8fafc;
+      --text: #ffffff;
       --heading: #ffffff;
-      --muted: #94a3b8;
-      --label: #cbd5e1;
+      --muted: #b0b0b0;
+      --label: #e5e5e5;
       --accent: #38bdf8;
-      --accent-hover: #0ea5e9;
-      --accent-text: #0b1120;
-      --input-bg: #0f172a;
-      --dropdown-bg: #131f37;
-      --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-      --btn-surface: rgba(255, 255, 255, 0.06);
-      --btn-surface-hover: rgba(255, 255, 255, 0.14);
-      --placeholder: #64748b;
+      --accent-hover: #7dd3fc;
+      --accent-text: #000000;
+      --input-bg: #000000;
+      --dropdown-bg: #121212;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+      --btn-surface: #1f1f1f;
+      --btn-surface-hover: #2e2e2e;
+      --placeholder: #808080;
       --radius: 12px;
-      --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%23d4d4d4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
     }
 
     [data-theme="light"] {
@@ -143,9 +143,9 @@
       left: 0;
       min-width: 165px;
       background: var(--dropdown-bg);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(56, 189, 248, 0.45);
       border-radius: 13px;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.65);
       z-index: 80;
       overflow: hidden;
     }
@@ -176,7 +176,7 @@
 
     .title-menu-item:active,
     .title-menu-item:hover {
-      background: rgba(56, 189, 248, 0.14);
+      background: rgba(56, 189, 248, 0.16);
     }
 
     .title-menu-item.active {
@@ -300,8 +300,8 @@
       padding: 0 12px;
       flex-shrink: 0;
       margin: 0;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
       border-radius: var(--radius);
       color: var(--accent);
       font-size: 0.78rem;
@@ -312,7 +312,7 @@
 
     .contact-btn:hover,
     .contact-btn:active {
-      background: rgba(56, 189, 248, 0.25);
+      background: rgba(56, 189, 248, 0.28);
     }
 
     .contact-btn:active {
@@ -325,7 +325,7 @@
     }
 
     .req {
-      color: #ef4444;
+      color: #f87171;
       margin-left: 2px;
     }
 
@@ -377,7 +377,7 @@
       border: none;
       border-radius: 50%;
       background: var(--btn-surface-hover);
-      color: var(--muted);
+      color: var(--text);
       font-size: 13px;
       font-weight: 700;
       line-height: 1;
@@ -396,7 +396,7 @@
     .clear-x-btn:active,
     .clear-x-btn:hover {
       color: var(--text);
-      background: rgba(56, 189, 248, 0.28);
+      background: rgba(56, 189, 248, 0.35);
     }
 
     input:-webkit-autofill,
@@ -424,7 +424,7 @@
 
     .date-wrapper:focus-within {
       border-color: var(--border-focus);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
     }
 
     .date-display {
@@ -476,7 +476,7 @@
     input:focus,
     select:focus {
       border-color: var(--border-focus);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
     }
 
     .mt-10 {
@@ -490,12 +490,12 @@
       left: 0;
       right: 0;
       background: var(--dropdown-bg);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(56, 189, 248, 0.45);
       border-radius: var(--radius);
       max-height: 210px;
       overflow-y: auto;
       z-index: 50;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.7);
       -webkit-overflow-scrolling: touch;
     }
 
@@ -516,7 +516,7 @@
 
     .suggestion-item:active,
     .suggestion-item:hover {
-      background: rgba(56, 189, 248, 0.14);
+      background: rgba(56, 189, 248, 0.18);
     }
 
     .suggestion-company {
@@ -534,8 +534,12 @@
     .autofill-hint {
       display: none;
       font-size: 0.72rem;
-      color: #16a34a;
+      color: #4ade80;
       margin-top: 4px;
+    }
+
+    [data-theme="light"] .autofill-hint {
+      color: #16a34a;
     }
 
     .autofill-hint.show {
@@ -673,7 +677,7 @@
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 6px;
-      background: rgba(56, 189, 248, 0.14);
+      background: rgba(56, 189, 248, 0.16);
       color: var(--accent);
       white-space: nowrap;
     }
@@ -690,7 +694,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.6);
+      background: rgba(0, 0, 0, 0.78);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       z-index: 100;
@@ -714,7 +718,7 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.85);
     }
 
     .modal-header {
@@ -764,7 +768,7 @@
 
     .contact-row:active,
     .contact-row:hover {
-      background: rgba(56, 189, 248, 0.14);
+      background: rgba(56, 189, 248, 0.16);
     }
 
     .contact-row-name {
@@ -1407,7 +1411,7 @@
         htmlEl.removeAttribute("data-theme");
         themeIconSun.style.display = "block";
         themeIconMoon.style.display = "none";
-        themeColorMeta.setAttribute("content", "#0b1120");
+        themeColorMeta.setAttribute("content", "#000000");
       }
       try { localStorage.setItem("salesEntryTheme", theme); } catch (e) {}
     }
